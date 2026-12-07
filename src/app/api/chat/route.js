@@ -26,7 +26,7 @@ export async function POST(request) {
     return Response.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
   }
 
-  const { message, mode = "general", history = [], knowledge: fallbackKnowledge } = (await readBody(request)) || {}
+  const { message, mode = "general", history = [] } = (await readBody(request)) || {}
 
   if (!message || typeof message !== "string" || message.length > MAX_MESSAGE_LENGTH) {
     return Response.json({ error: "A valid message is required." }, { status: 400 })
@@ -37,7 +37,7 @@ export async function POST(request) {
   }
 
   try {
-    const knowledge = await loadKnowledge(request, fallbackKnowledge)
+    const knowledge = await loadKnowledge()
     const retrieved = retrieveKnowledge(knowledge, message)
 
     if (!retrieved.length) {

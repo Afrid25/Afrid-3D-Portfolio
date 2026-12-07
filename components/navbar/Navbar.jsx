@@ -7,14 +7,13 @@ import { FaBars, FaXmark } from "react-icons/fa6"
 
 import useActiveSection from "@/hooks/useActiveSection"
 import { navLinks } from "@/lib/data/navigation"
-import { siteConfig } from "@/lib/data/site"
 
 const PANEL_ID = "site-menu"
 const sectionIds = navLinks.map(({ id }) => id)
 
 // Header: logo left; "Video Editing" + "Menu" right. Every section link and the
 // resume live in the dropdown under Menu (a disclosure, not a modal).
-export default function Navbar() {
+export default function Navbar({ resumeUrl, showVideoPage = false }) {
   const navRef = useRef(null)
   const buttonRef = useRef(null)
   const panelRef = useRef(null)
@@ -58,10 +57,12 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <Link href="/video" className="btn-secondary" aria-current={pathname.startsWith("/video") ? "page" : undefined}>
-            <span className="md:hidden">Video</span>
-            <span className="hidden md:inline">Video Editing</span>
-          </Link>
+          {showVideoPage ? (
+            <Link href="/video" className="btn-secondary" aria-current={pathname.startsWith("/video") ? "page" : undefined}>
+              <span className="md:hidden">Video</span>
+              <span className="hidden md:inline">Video Editing</span>
+            </Link>
+            ) : null}
           <button
             ref={buttonRef}
             type="button"
@@ -96,11 +97,13 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-2 border-t border-border pt-2">
-            <a href={siteConfig.resume.downloadUrl} download onClick={closeMenu} className="btn-primary w-full">
-              Download resume
-            </a>
-          </div>
+          {resumeUrl ? (
+            <div className="mt-2 border-t border-border pt-2">
+              <a href={resumeUrl} download onClick={closeMenu} className="btn-primary w-full">
+                Download resume
+              </a>
+            </div>
+          ) : null}
         </div>
       </div>
     </nav>

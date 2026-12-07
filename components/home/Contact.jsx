@@ -7,7 +7,6 @@ import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/shared/Reveal";
 import Section from "@/components/shared/Section";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { siteConfig, socialLinks } from "@/lib/data/site";
 
 const initialFormState = {
   name: "",
@@ -15,42 +14,19 @@ const initialFormState = {
   message: "",
 };
 
-const contactSocialLinks = [
-  { name: "LinkedIn", href: siteConfig.linkedInUrl, Icon: FaLinkedin },
-  {
-    name: "GitHub",
-    href: socialLinks.find((link) => link.name === "GitHub")?.href || "https://github.com/Afrid25",
-    Icon: FaGithub,
-  },
-  {
-    name: "Facebook",
-    href:
-      socialLinks.find((link) => link.name === "Facebook")?.href || "https://www.facebook.com",
-    Icon: FaFacebookF,
-  },
-  {
-    name: "Twitter",
-    href: socialLinks.find((link) => link.name === "Twitter")?.href || "https://x.com",
-    Icon: FaXTwitter,
-  },
-  {
-    name: "WhatsApp",
-    href: socialLinks.find((link) => link.name === "WhatsApp")?.href || "https://wa.me/8801849667752",
-    Icon: FaWhatsapp,
-  },
-  {
-    name: "Telegram",
-    href: socialLinks.find((link) => link.name === "Telegram")?.href || "https://t.me/+8801849667752",
-    Icon: FaTelegramPlane,
-  },
-  {
-    name: "YouTube",
-    href: socialLinks.find((link) => link.name === "YouTube")?.href,
-    Icon: FaYoutube,
-  },
+// Order of the "Follow me" icons; links come from settings.socials (edited in /admin/settings).
+const CONTACT_SOCIALS = [
+  { key: "linkedin", name: "LinkedIn", Icon: FaLinkedin },
+  { key: "github", name: "GitHub", Icon: FaGithub },
+  { key: "facebook", name: "Facebook", Icon: FaFacebookF },
+  { key: "x", name: "X", Icon: FaXTwitter },
+  { key: "whatsapp", name: "WhatsApp", Icon: FaWhatsapp },
+  { key: "telegram", name: "Telegram", Icon: FaTelegramPlane },
+  { key: "youtube", name: "YouTube", Icon: FaYoutube },
 ];
 
-const Contact = () => {
+const Contact = ({ socials = {} }) => {
+  const contactSocialLinks = CONTACT_SOCIALS.filter(({ key }) => socials[key]).map((link) => ({ ...link, href: socials[link.key] }));
   const [form, setForm] = useState(initialFormState);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: "idle", message: "" });

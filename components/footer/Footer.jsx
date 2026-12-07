@@ -1,26 +1,29 @@
 import { FaLinkedin } from "react-icons/fa6"
 
-import { ROLE_LINE, siteConfig } from "@/lib/data/site"
+const linkClass = "inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover"
 
-export default function Footer() {
+export default function Footer({ settings }) {
   const year = new Date().getFullYear()
+  const socials = settings?.socials || {}
 
   return (
     <footer className="border-t border-border bg-surface">
       <div className="portfolio-wrap flex flex-wrap items-center justify-between gap-5 py-10">
         <p>
-          © {year} {siteConfig.name}
+          © {year} {settings?.name}
           <br />
-          <span className="text-sm text-muted">{ROLE_LINE}</span>
+          <span className="text-sm text-muted">{settings?.roleLine}</span>
         </p>
         <div className="flex flex-wrap gap-x-5 text-accent">
-          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href="https://github.com/Afrid25">GitHub</a>
-          <a href={siteConfig.linkedInUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-accent-hover">
-            <FaLinkedin aria-hidden="true" />
-            LinkedIn
-          </a>
-          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href={`mailto:${siteConfig.email}`}>Email</a>
-          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href="https://wa.me/8801849667752">WhatsApp</a>
+          {socials.github ? <a className={linkClass} href={socials.github}>GitHub</a> : null}
+          {socials.linkedin ? (
+            <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className={`${linkClass} gap-1.5`}>
+              <FaLinkedin aria-hidden="true" />
+              LinkedIn
+            </a>
+          ) : null}
+          {socials.email ? <a className={linkClass} href={`mailto:${socials.email}`}>Email</a> : null}
+          {socials.whatsapp ? <a className={linkClass} href={socials.whatsapp}>WhatsApp</a> : null}
         </div>
       </div>
     </footer>

@@ -30,9 +30,12 @@ components/
   chatbot/          ChatLauncher (lazy loader) + PortfolioChatbot
   navbar/  footer/  site chrome, rendered by the root layout
   shared/           Section, SectionHeading, Reveal
-  ui/               small primitives (Card)
+  ui/               small primitives (Card, Modal, LiteYouTube)
+  admin/            admin shell, collection manager, forms
 lib/
-  data/             content: site, navigation, home, projects, certificates, seo
+  content/          MongoDB content: schemas, queries (cached), repo (writes), admin API helpers
+  data/             static config only: navigation, admin sections, SEO constants
+  knowledge/        static chatbot JSON (FAQ, education, experience, achievements, updates)
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
 public/             images, certificates, CV, knowledge JSON, SEO files
@@ -43,7 +46,7 @@ public/             images, certificates, CV, knowledge JSON, SEO files
 - In each file, define functions, constants and logic at the top; JSX and design go below.
 - Server components by default. Add `"use client"` only when a file uses state, effects, refs, browser APIs or event handlers.
 - Initial HTML must contain all section text. Never render `opacity: 0` (or hidden text) from the server: use `components/shared/Reveal.jsx`, which only hides below-the-fold blocks after hydration.
-- Content lives in `lib/data/*`, not hard-coded in components.
+- Content lives in MongoDB (see Content below), not in components or `lib/data`.
 - Images: `next/image` with real `width`/`height` and a correct `sizes`; only the hero portrait gets `priority`. Keep project posters around 800px wide and under 150 KB.
 - In-page links use `/#id` so they work from every route. Sections keep the `hash-span` anchor offset under the fixed navbar.
 - Use named constants instead of magic numbers; no `console.log`.
@@ -70,6 +73,18 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
 - Motion: only `Reveal` and the "Up next" ticker. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
+
+## Content (MongoDB)
+
+All site content lives in MongoDB (database `portfolio`) and is edited at `/admin`. Never hard-code content in components or `lib/data`; only layout and static UI text (section headings, button labels) stay in code.
+
+- Collections: `settings` (one doc, `_id: "site"`), `projects`, `skills`, `journey`, `certificates`, `testimonials`. Schemas: `lib/content/schemas.js` (zod), used by the admin forms and re-checked on every write.
+- Reads: `lib/content/queries.js` (`unstable_cache` + one tag per collection). Writes: `lib/content/repo.js`, only via the admin API (`src/app/api/admin/content/*`, `/api/admin/settings`), each wrapped in `adminHandler` (admin session, same-origin writes, validation) and followed by `revalidateContent(tag)`.
+- Admin UI: `components/admin/CollectionManager.jsx` + `ContentForm.jsx`, driven by `lib/content/fields.js`. Add a field = schema + field definition + where it renders.
+- Images: no uploads. Image fields take a `/public` path or an ImgBB direct link (`https://i.ibb.co/...`); allowed hosts live in `lib/content/images.js` (also feeds `next.config.mjs`).
+- Chatbot: profile, projects, skills and certificates come from the database (`lib/content/knowledge.js`, served at `/api/knowledge`); FAQ, education, experience, achievements and updates are static JSON in `lib/knowledge/`.
+- `npm run seed` imports the original content from `scripts/seed-data.json`. It only inserts missing items, so it never overwrites admin edits.
+- Admins: `npm run admin:add -- email`, `admin:remove`, `admin:list`.
 
 ## Rules
 

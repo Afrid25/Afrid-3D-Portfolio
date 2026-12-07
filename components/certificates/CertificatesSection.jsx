@@ -22,7 +22,6 @@ import {
 import Reveal from "@/components/shared/Reveal"
 import Section from "@/components/shared/Section"
 import Modal from "@/components/ui/Modal"
-import { certificateGroups } from "@/lib/data/certificates"
 import { styles } from "@/lib/styles"
 
 const iconMap = {
@@ -176,7 +175,7 @@ function TimelineCertificateItem({ certificate, isLast, onOpen }) {
                 <FaCheckCircle aria-hidden="true" /> Verified
               </span>
             ) : null}
-            {certificate.id === "bteb-computer-office" ? <span className={accentPill}>BTEB</span> : null}
+            {certificate.legacyId === "bteb-computer-office" ? <span className={accentPill}>BTEB</span> : null}
           </div>
 
           <h3 className="text-[20px] font-bold leading-tight tracking-[-0.02em] text-text">{certificate.title}</h3>
@@ -345,12 +344,15 @@ function CertificateModalBody({ certificate, onClose }) {
   )
 }
 
-export default function CertificatesSection() {
+// groups: [{ id, title, description, certificates }] built from MongoDB (lib/content/queries.js).
+export default function CertificatesSection({ groups = [] }) {
   const [openCategory, setOpenCategory] = useState(null)
   const [selectedCertificate, setSelectedCertificate] = useState(null)
 
   const toggleCategory = (id) => setOpenCategory((current) => (current === id ? null : id))
   const closeCertificate = () => setSelectedCertificate(null)
+
+  if (!groups.length) return null
 
   return (
     <MotionConfig reducedMotion="user">
@@ -367,7 +369,7 @@ export default function CertificatesSection() {
         </Reveal>
 
         <div className="mt-8 grid gap-3 sm:block sm:space-y-5">
-          {certificateGroups.map((group) => (
+          {groups.map((group) => (
             <CategoryAccordionCard
               key={group.id}
               group={group}
