@@ -7,16 +7,24 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "start": "next start"
+    "start": "next start",
+    "admin:add": "node --env-file=.env scripts/admin.mjs add",
+    "admin:remove": "node --env-file=.env scripts/admin.mjs remove",
+    "admin:list": "node --env-file=.env scripts/admin.mjs list",
+    "seed": "node --env-file=.env scripts/seed.mjs"
   },
   "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.30",
     "@emailjs/browser": "^4.4.1",
     "@google/genai": "^2.6.0",
+    "better-auth": "^1.7.30",
     "framer-motion": "^12.34.0",
+    "mongodb": "^7.10.0",
     "next": "^16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-icons": "^5.6.0"
+    "react-icons": "^5.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
