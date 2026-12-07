@@ -1,9 +1,11 @@
+import { REMOTE_IMAGE_HOSTS } from "./lib/content/images.js"
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // YouTube thumbnails for components/ui/LiteYouTube.jsx
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+    // Same list the admin forms and zod schemas accept: ImgBB direct links and YouTube thumbnails.
+    remotePatterns: REMOTE_IMAGE_HOSTS.map((hostname) => ({ protocol: "https", hostname })),
   },
 }
 
