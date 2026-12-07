@@ -1,4 +1,7 @@
 import Link from "next/link"
+import { notFound } from "next/navigation"
+
+import { getSettings } from "@/lib/content/queries"
 
 export const metadata = {
   title: "Video Editing | MD Afrid Foisal Opu",
@@ -7,7 +10,11 @@ export const metadata = {
   robots: { index: false, follow: true },
 }
 
-export default function VideoPage() {
+// Hidden entirely when "Show the Video Editing page" is off in /admin/settings.
+export default async function VideoPage() {
+  const settings = await getSettings()
+  if (!settings?.showVideoPage) notFound()
+
   return (
     <main id="main-content" className="portfolio-wrap flex min-h-[70vh] flex-col items-start justify-center pb-16 pt-32">
       <p className="eyebrow !text-video">Video editing</p>

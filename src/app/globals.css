@@ -52,7 +52,6 @@ html {
 
 body {
   min-height: 100vh;
-  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
   background: rgb(var(--color-bg));
   color: rgb(var(--color-text));
 }
@@ -210,6 +209,11 @@ textarea {
 }
 
 /* ---------- Mobile bottom tab bar ---------- */
+
+/* Space so the last content isn't hidden behind the tab bar (public site only) */
+.site-shell {
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+}
 
 .tab-bar {
   position: fixed;
