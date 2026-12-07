@@ -15,6 +15,7 @@ import {
   settingsSchema,
   skillSchema,
   testimonialSchema,
+  videoSchema,
 } from "../lib/content/schemas.js"
 
 const SETTINGS_ID = "site"
@@ -25,6 +26,7 @@ const COLLECTIONS = [
   { name: "skills", schema: skillSchema, key: "name" },
   { name: "journey", schema: journeySchema, key: "title" },
   { name: "certificates", schema: certificateSchema, key: "legacyId" },
+  { name: "videos", schema: videoSchema, key: "youtubeId" },
   { name: "testimonials", schema: testimonialSchema, key: "name" },
 ]
 

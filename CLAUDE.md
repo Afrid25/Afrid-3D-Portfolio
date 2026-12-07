@@ -78,10 +78,11 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 
 All site content lives in MongoDB (database `portfolio`) and is edited at `/admin`. Never hard-code content in components or `lib/data`; only layout and static UI text (section headings, button labels) stay in code.
 
-- Collections: `settings` (one doc, `_id: "site"`), `projects`, `skills`, `journey`, `certificates`, `testimonials`. Schemas: `lib/content/schemas.js` (zod), used by the admin forms and re-checked on every write.
+- Collections: `settings` (one doc, `_id: "site"`), `projects`, `skills`, `journey`, `certificates`, `videos`, `testimonials`. Schemas: `lib/content/schemas.js` (zod), used by the admin forms and re-checked on every write.
 - Reads: `lib/content/queries.js` (`unstable_cache` + one tag per collection). Writes: `lib/content/repo.js`, only via the admin API (`src/app/api/admin/content/*`, `/api/admin/settings`), each wrapped in `adminHandler` (admin session, same-origin writes, validation) and followed by `revalidateContent(tag)`.
 - Admin UI: `components/admin/CollectionManager.jsx` + `ContentForm.jsx`, driven by `lib/content/fields.js`. Add a field = schema + field definition + where it renders.
 - Images: no uploads. Image fields take a `/public` path or an ImgBB direct link (`https://i.ibb.co/...`); allowed hosts live in `lib/content/images.js` (also feeds `next.config.mjs`).
+- Videos: store only the 11-character YouTube ID (`lib/content/youtube.js` parses links, Shorts, embed code). Titles auto-fill via `/api/admin/oembed`; thumbnails are YouTube's own. `/video` plays them in a modal; the amber `video` token is used only there.
 - Chatbot: profile, projects, skills and certificates come from the database (`lib/content/knowledge.js`, served at `/api/knowledge`); FAQ, education, experience, achievements and updates are static JSON in `lib/knowledge/`.
 - `npm run seed` imports the original content from `scripts/seed-data.json`. It only inserts missing items, so it never overwrites admin edits.
 - Admins: `npm run admin:add -- email`, `admin:remove`, `admin:list`.

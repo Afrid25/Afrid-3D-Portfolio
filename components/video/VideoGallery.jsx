@@ -1,0 +1,133 @@
+"use client"
+
+import Image from "next/image"
+import { useState } from "react"
+import { FaArrowUpRightFromSquare, FaPlay } from "react-icons/fa6"
+
+import Modal from "@/components/ui/Modal"
+
+const ALL = "All"
+const MODAL_TITLE_ID = "video-modal-title"
+
+function thumbnailUrl(id) {
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+}
+
+function embedUrl(id) {
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
+}
+
+function watchUrl(video) {
+  return video.ratio === "9:16" ? `https://www.youtube.com/shorts/${video.youtubeId}` : `https://www.youtube.com/watch?v=${video.youtubeId}`
+}
+
+function categoriesOf(videos) {
+  return [...new Set(videos.map((video) => video.category).filter(Boolean))]
+}
+
+function VideoCard({ video, onPlay }) {
+  const isShort = video.ratio === "9:16"
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onPlay(video)}
+        aria-label={`Play ${video.title}`}
+        className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-video"
+      >
+        <span className={`relative block ${isShort ? "aspect-[9/16]" : "aspect-video"} bg-raised`}>
+          <Image src={thumbnailUrl(video.youtubeId)} alt="" fill sizes={isShort ? "(max-width: 639px) 50vw, 240px" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"} className="object-cover" />
+          <span className="absolute inset-0 grid place-items-center bg-bg/20">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-video text-lg text-on-accent">
+              <FaPlay aria-hidden="true" className="translate-x-0.5" />
+            </span>
+          </span>
+        </span>
+        <span className="block p-4">
+          {video.category ? <span className="text-xs font-semibold uppercase tracking-[0.16em] text-video">{video.category}</span> : null}
+          <span className="mt-1 block font-semibold text-text">{video.title}</span>
+          {video.description && !isShort ? <span className="mt-1 line-clamp-2 block text-sm text-muted">{video.description}</span> : null}
+        </span>
+      </button>
+    </li>
+  )
+}
+
+function VideoGrid({ title, videos, isShort, onPlay }) {
+  if (!videos.length) return null
+  return (
+    <section className="mt-10" aria-label={title}>
+      <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">{title}</h2>
+      <ul className={`mt-4 grid gap-4 ${isShort ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
+        {videos.map((video) => (
+          <VideoCard key={video.id} video={video} onPlay={onPlay} />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default function VideoGallery({ videos }) {
+  const [category, setCategory] = useState(ALL)
+  const [playing, setPlaying] = useState(null)
+
+  const categories = categoriesOf(videos)
+  const visible = category === ALL ? videos : videos.filter((video) => video.category === category)
+  const isShort = playing?.ratio === "9:16"
+
+  return (
+    <>
+      {categories.length > 1 ? (
+        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+          {[ALL, ...categories].map((name) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => setCategory(name)}
+              aria-pressed={category === name}
+              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${
+                category === name ? "border-video bg-video text-on-accent" : "border-border bg-raised text-muted hover:text-text"
+              }`}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      <VideoGrid title="Videos" videos={visible.filter((video) => video.ratio !== "9:16")} onPlay={setPlaying} />
+      <VideoGrid title="Shorts" videos={visible.filter((video) => video.ratio === "9:16")} isShort onPlay={setPlaying} />
+
+      <Modal isOpen={Boolean(playing)} onClose={() => setPlaying(null)} labelledBy={MODAL_TITLE_ID} className={isShort ? "!max-w-sm" : "!max-w-4xl"}>
+        {playing ? (
+          <div>
+            <div className={`relative w-full bg-bg ${isShort ? "aspect-[9/16] max-h-[70dvh]" : "aspect-video"}`}>
+              <iframe
+                src={embedUrl(playing.youtubeId)}
+                title={playing.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+            <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
+              <div className="min-w-0">
+                <h2 id={MODAL_TITLE_ID} className="font-semibold text-text">{playing.title}</h2>
+                {playing.description ? <p className="mt-1 text-sm text-muted">{playing.description}</p> : null}
+              </div>
+              <div className="flex gap-2">
+                <a href={watchUrl(playing)} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  Watch on YouTube <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs" />
+                </a>
+                <button type="button" onClick={() => setPlaying(null)} className="btn-secondary">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+    </>
+  )
+}

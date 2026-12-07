@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 
+import YouTubeField from "@/components/admin/fields/YouTubeField"
 import { fileSrcError, imageSrcError } from "@/lib/content/images"
 import { parseYouTubeId } from "@/lib/content/youtube"
 
@@ -48,7 +49,7 @@ function describedBy(id, field, error) {
   return [field.help ? `${id}-help` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined
 }
 
-export default function FieldInput({ field, path, value, error, onChange, onBlur, values, optionsByName }) {
+export default function FieldInput({ field, path, value, error, onChange, onBlur, onAutofill, values, optionsByName }) {
   const id = `field-${path.join("-")}`
   const handleBlur = () => {
     const normalized = field.normalize ? NORMALIZERS[field.normalize]?.(value) : null
@@ -70,7 +71,9 @@ export default function FieldInput({ field, path, value, error, onChange, onBlur
   }
 
   let control
-  if (field.type === "textarea") {
+  if (field.type === "youtube") {
+    control = <YouTubeField id={id} inputClass={inputClass} a11y={a11y} value={value} onChange={onChange} onAutofill={onAutofill} />
+  } else if (field.type === "textarea") {
     control = <textarea {...a11y} rows={field.rows || 4} value={value ?? ""} onChange={(event) => onChange(event.target.value)} className={inputClass} />
   } else if (field.type === "list") {
     const text = Array.isArray(value) ? value.join("\n") : ""

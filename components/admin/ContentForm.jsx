@@ -127,6 +127,21 @@ export default function ContentForm({ fields, sections, initialValues, schema, e
     if (slugTargets.some((target) => target.name === key)) setIsSlugManual(true)
   }
 
+  // Suggestions from a field (e.g. the YouTube title): fill a field only if it is still empty,
+  // except values marked as defaults the admin hasn't changed (ratio).
+  const autofill = (patch) => {
+    setValues((current) => {
+      let next = current
+      for (const [key, suggestion] of Object.entries(patch)) {
+        if (suggestion === undefined || suggestion === "") continue
+        const isEmpty = current[key] === "" || current[key] === undefined
+        const isDefaultRatio = key === "ratio" && current[key] === "16:9"
+        if (isEmpty || isDefaultRatio) next = setIn(next, [key], suggestion)
+      }
+      return next
+    })
+  }
+
   const errorFor = (key) => serverErrors[key] || ((hasSubmitted || touched[key]) && clientErrors[key]) || ""
 
   const renderField = (field, path) => {
@@ -147,6 +162,7 @@ export default function ContentForm({ fields, sections, initialValues, schema, e
         error={errorFor(key)}
         optionsByName={optionsByName}
         onChange={(value) => change(path, value)}
+        onAutofill={autofill}
         onBlur={() => setTouched((current) => ({ ...current, [key]: true }))}
       />
     )
