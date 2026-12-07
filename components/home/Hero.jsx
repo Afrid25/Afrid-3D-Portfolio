@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa"
 
-import { siteConfig, socialLinks } from "@/lib/data/site"
+import { ROLE_LINE, siteConfig, socialLinks } from "@/lib/data/site"
 
 const facebookUrl = socialLinks.find((link) => link.name === "Facebook").href
 
@@ -10,15 +10,15 @@ export default function Hero() {
     <section id="top" aria-labelledby="intro-title" className="bg-bg">
       <div className="hero-layout portfolio-wrap grid items-center gap-10 pb-14 pt-28 md:grid-cols-[1.6fr_1fr] md:py-32">
         <div className="hero-copy">
-          <p className="eyebrow">Full-stack developer and CSE student</p>
+          <p className="eyebrow">Hi, I’m Afrid</p>
           <h1 id="intro-title" className="mt-6 text-5xl font-semibold tracking-tight sm:text-7xl">
-            Hi, I’m Afrid.
+            MD Afrid Foisal Opu
           </h1>
-          <p className="mt-4 text-2xl sm:text-4xl">I build web applications.</p>
+          <p className="mt-4 text-xl text-text sm:text-3xl">{ROLE_LINE}</p>
           <p className="mt-2 text-xs text-muted md:hidden">CSE at IIUC</p>
           <p className="mt-5 hidden max-w-xl leading-7 text-muted md:block">
-            I’m MD Afrid Foisal Opu, a Computer Science and Engineering student at International Islamic University
-            Chattogram. I work with React, Next.js, Node.js, Express.js and MongoDB.
+            Computer Science and Engineering student at International Islamic University Chittagong (IIUC). I build web
+            apps with React, Next.js, Node.js, Express.js and MongoDB, and I edit videos.
           </p>
         </div>
 

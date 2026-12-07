@@ -1,6 +1,6 @@
 import { FaLinkedin } from "react-icons/fa6"
 
-import { siteConfig } from "@/lib/data/site"
+import { ROLE_LINE, siteConfig } from "@/lib/data/site"
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -11,7 +11,7 @@ export default function Footer() {
         <p>
           © {year} {siteConfig.name}
           <br />
-          <span className="text-sm text-muted">Full-stack developer</span>
+          <span className="text-sm text-muted">{ROLE_LINE}</span>
         </p>
         <div className="flex flex-wrap gap-x-5 text-accent">
           <a className="inline-flex min-h-11 items-center hover:text-accent-hover" href="https://github.com/Afrid25">GitHub</a>

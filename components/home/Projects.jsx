@@ -1,7 +1,13 @@
 import Image from "next/image"
 
 import { Card } from "@/components/ui/Card"
-import { projects } from "@/lib/data/projects"
+import { PROJECT_STATUS, projects } from "@/lib/data/projects"
+
+const STATUS_STYLES = {
+  live: "border-accent/40 bg-accent/10 text-accent",
+  "in-progress": "border-border bg-raised text-text",
+  planned: "border-border bg-raised text-muted",
+}
 
 const POSTER_SIZES = "(max-width: 639px) 50vw, (max-width: 1023px) 45vw, 360px"
 
@@ -15,6 +21,15 @@ function ProjectPoster({ project, alt }) {
       sizes={POSTER_SIZES}
       className="project-poster"
     />
+  )
+}
+
+function StatusLabel({ status }) {
+  if (!status) return null
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[status]}`}>
+      {PROJECT_STATUS[status]}
+    </span>
   )
 }
 
@@ -49,7 +64,10 @@ export default function Projects() {
 
             <div className="hidden sm:block">
               <ProjectPoster project={project} alt={`${project.name} poster`} />
-              <h3 className="project-name">{project.name}</h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="project-name">{project.name}</h3>
+                <StatusLabel status={project.status} />
+              </div>
               <ProjectDetails project={project} />
             </div>
 
