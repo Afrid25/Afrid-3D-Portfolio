@@ -28,7 +28,7 @@ function SkillCard({ technology, index }) {
 export default function Skills() {
   return (
     <Section id="skills">
-      <SectionHeading eyebrow="Core Stack" title="Technologies." />
+      <SectionHeading eyebrow="Skills" title="Technologies." />
 
       <Reveal as="p" delay={0.1} className="mt-4 max-w-3xl text-[16px] leading-8 text-muted">
         A focused toolkit for building responsive interfaces, smooth product flows, and practical web applications

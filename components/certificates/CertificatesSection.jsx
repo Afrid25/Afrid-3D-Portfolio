@@ -138,12 +138,12 @@ function TimelineCertificateItem({ certificate, isLast, onOpen }) {
   const Icon = iconMap[certificate.icon] || FaAward
 
   return (
-    <div className="cert-item relative min-w-0 md:grid md:grid-cols-[72px_minmax(0,1fr)] md:gap-6">
+    <div className="relative w-[72%] min-w-0 shrink-0 snap-start md:grid md:w-auto md:grid-cols-[72px_minmax(0,1fr)] md:gap-6">
       <button
         type="button"
         onClick={() => onOpen(certificate)}
         aria-label={certificate.title}
-        className="flex h-full min-h-11 w-full flex-col items-start gap-2 rounded-lg border border-border bg-raised p-3 text-left text-sm text-text md:hidden"
+        className="flex h-full min-h-24 w-full flex-col items-start gap-2 rounded-lg border border-border bg-raised p-4 text-left text-sm text-text md:hidden"
       >
         <Icon aria-hidden="true" className="text-accent" />
         {certificate.shortTitle || certificate.title}
@@ -209,7 +209,7 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
   return (
     <section
       data-expanded={isOpen}
-      className={`cert-category overflow-hidden rounded-2xl border bg-surface data-[expanded=true]:col-span-2 ${isOpen ? "border-accent/60" : "border-border"}`}
+      className={`overflow-hidden rounded-2xl border bg-surface ${isOpen ? "border-accent/60" : "border-border"}`}
     >
       <button
         type="button"
@@ -218,10 +218,13 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
         onClick={onToggle}
         className="flex min-h-11 w-full flex-col gap-5 p-5 text-left sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
-        <div className="flex flex-col items-start gap-2 sm:hidden">
-          <Icon aria-hidden="true" className="text-accent" />
-          <strong>{shortGroupTitle(group.title)}</strong>
-          <small className="text-muted">{countLabel(count)}</small>
+        <div className="flex w-full items-center gap-3 sm:hidden">
+          <Icon aria-hidden="true" className="shrink-0 text-xl text-accent" />
+          <span className="flex-1">
+            <strong className="block">{shortGroupTitle(group.title)}</strong>
+            <small className="text-muted">{countLabel(count)}</small>
+          </span>
+          <FaChevronDown aria-hidden="true" className={`shrink-0 text-muted ${isOpen ? "rotate-180" : ""}`} />
         </div>
 
         <div className="hidden min-w-0 gap-4 sm:flex">
@@ -259,7 +262,7 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
             transition={{ type: "spring", stiffness: 120, damping: 24 }}
             className="overflow-hidden"
           >
-            <div className="cert-items grid grid-cols-2 gap-2 border-t border-border px-5 pb-6 pt-6 sm:px-6 md:block md:space-y-7 lg:px-8">
+            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto border-t border-border px-5 pb-6 pt-6 sm:px-6 md:block md:space-y-7 md:overflow-visible lg:px-8">
               {group.certificates.map((certificate, index) => (
                 <TimelineCertificateItem
                   key={certificate.id}
@@ -377,7 +380,7 @@ export default function CertificatesSection() {
         <Reveal className="text-center sm:text-left">
           <p className={styles.sectionSubText}>Verified Credentials</p>
           <h2 className={styles.sectionHeadText}>Certificates & Achievements.</h2>
-          <div className="mt-5 h-1 w-32 rounded-full bg-accent" />
+          <div className="mx-auto mt-5 h-1 w-32 rounded-full bg-accent sm:mx-0" />
         </Reveal>
 
         <Reveal as="p" delay={0.1} className="mt-5 max-w-3xl text-[16px] leading-8 text-muted">
@@ -385,7 +388,7 @@ export default function CertificatesSection() {
           Choose a category to expand the achievement timeline and verify each certificate.
         </Reveal>
 
-        <div className="certificate-groups mt-8 grid grid-cols-2 items-start gap-3 sm:block sm:space-y-5">
+        <div className="mt-8 grid gap-3 sm:block sm:space-y-5">
           {certificateGroups.map((group) => (
             <CategoryAccordionCard
               key={group.id}

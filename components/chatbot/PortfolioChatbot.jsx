@@ -491,7 +491,7 @@ const PortfolioChatbot = () => {
     <MotionConfig reducedMotion="user">
       <div
         className="chat-dock pointer-events-none fixed inset-x-3 z-30 flex flex-col items-end sm:inset-x-auto sm:right-6"
-        style={{ bottom: "calc(var(--chat-bottom, 0.75rem) + var(--keyboard-offset, 0px))" }}
+        style={{ bottom: "calc(var(--chat-bottom) + var(--keyboard-offset, 0px))" }}
       >
         <AnimatePresence>
           {open && (
@@ -503,7 +503,7 @@ const PortfolioChatbot = () => {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               aria-label="Portfolio assistant chat"
               role="dialog"
-              className="chat-panel pointer-events-auto mb-4 flex h-[min(720px,calc(var(--chat-height,100vh)-88px))] w-[calc(100vw-24px)] min-w-0 max-w-[440px] flex-col overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-black/60 sm:w-[420px]"
+              className="chat-panel pointer-events-auto mb-4 flex w-[calc(100vw-24px)] min-w-0 max-w-[440px] flex-col overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-black/60 sm:w-[420px]"
             >
               {/* ---------- HEADER ---------- */}
               <header className="border-b border-border bg-raised px-4 py-4">

@@ -4,6 +4,7 @@ import Script from "next/script"
 import "./globals.css"
 import ChatLauncher from "@/components/chatbot/ChatLauncher"
 import Footer from "@/components/footer/Footer"
+import MobileTabBar from "@/components/navbar/MobileTabBar"
 import Navbar from "@/components/navbar/Navbar"
 import {
   CLARITY_ID,
@@ -60,6 +61,7 @@ export const metadata = {
 
 export const viewport = {
   themeColor: THEME_COLOR,
+  viewportFit: "cover",
 }
 
 export default function RootLayout({ children }) {
@@ -76,7 +78,7 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
           <ChatLauncher />
-          <div className="h-20 sm:h-0" aria-hidden="true" />
+          <MobileTabBar />
         </div>
 
         <Script id="clarity" strategy="afterInteractive">

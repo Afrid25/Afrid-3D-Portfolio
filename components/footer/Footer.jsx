@@ -14,13 +14,13 @@ export default function Footer() {
           <span className="text-sm text-muted">{ROLE_LINE}</span>
         </p>
         <div className="flex flex-wrap gap-x-5 text-accent">
-          <a className="inline-flex min-h-11 items-center hover:text-accent-hover" href="https://github.com/Afrid25">GitHub</a>
-          <a href={siteConfig.linkedInUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent-hover">
+          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href="https://github.com/Afrid25">GitHub</a>
+          <a href={siteConfig.linkedInUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-accent-hover">
             <FaLinkedin aria-hidden="true" />
             LinkedIn
           </a>
-          <a className="inline-flex min-h-11 items-center hover:text-accent-hover" href={`mailto:${siteConfig.email}`}>Email</a>
-          <a className="inline-flex min-h-11 items-center hover:text-accent-hover" href="https://wa.me/8801849667752">WhatsApp</a>
+          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href={`mailto:${siteConfig.email}`}>Email</a>
+          <a className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-accent-hover" href="https://wa.me/8801849667752">WhatsApp</a>
         </div>
       </div>
     </footer>

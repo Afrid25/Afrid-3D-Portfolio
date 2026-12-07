@@ -4,58 +4,43 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
+import useActiveSection from "@/hooks/useActiveSection"
 import { navLinks } from "@/lib/data/navigation"
 import { siteConfig } from "@/lib/data/site"
 
-const ACTIVE_OFFSET_PX = 130
 const DESKTOP_QUERY = "(min-width: 1024px)"
+const sectionIds = navLinks.map(({ id }) => id)
 
-// The section whose top has scrolled past the navbar is the active one.
-function findActiveSection() {
-  const current = navLinks
-    .map(({ id }) => document.getElementById(id))
-    .filter(Boolean)
-    .filter((element) => element.getBoundingClientRect().top <= ACTIVE_OFFSET_PX)
-    .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]
-  return current?.id || "top"
-}
-
+// Below 768px this is a compact header bar (the tab bar handles the main jumps);
+// from 768px it is the floating top navbar.
 export default function Navbar() {
   const sheet = useRef(null)
   const pathname = usePathname()
-  const isHome = pathname === "/"
-  const [active, setActive] = useState("top")
+  const active = useActiveSection(sectionIds, pathname === "/")
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
-    if (!isHome) return undefined
-    const update = () => setActive(findActiveSection())
     const wide = window.matchMedia(DESKTOP_QUERY)
     const closeOnDesktop = () => {
       if (wide.matches) sheet.current?.close()
     }
-    window.addEventListener("scroll", update, { passive: true })
     wide.addEventListener("change", closeOnDesktop)
-    return () => {
-      window.removeEventListener("scroll", update)
-      wide.removeEventListener("change", closeOnDesktop)
-    }
-  }, [isHome])
+    return () => wide.removeEventListener("change", closeOnDesktop)
+  }, [])
 
   const closeSheet = () => sheet.current?.close()
   const openSheet = () => {
     sheet.current?.showModal()
     setIsMenuOpen(true)
   }
-  const currentFor = (id) => (isHome && active === id ? "location" : undefined)
 
   const links = navLinks.map(({ id, title }) => (
     <Link
       key={id}
       href={`/#${id}`}
       onClick={closeSheet}
-      aria-current={currentFor(id)}
-      className="flex min-h-11 items-center text-sm text-muted hover:text-text aria-[current=location]:text-accent"
+      aria-current={active === id ? "location" : undefined}
+      className="flex min-h-11 min-w-11 items-center text-sm text-muted hover:text-text aria-[current=location]:text-accent"
     >
       {title}
     </Link>
@@ -68,7 +53,7 @@ export default function Navbar() {
 
   return (
     <nav aria-label="Primary" className="site-nav fixed z-40">
-      <div className="nav-inner flex min-h-16 items-center justify-between">
+      <div className="nav-inner flex min-h-14 items-center justify-between md:min-h-16">
         <Link href="/#top" className="brand flex min-h-11 items-center">
           AFRID
         </Link>
@@ -91,13 +76,13 @@ export default function Navbar() {
           id="nav-sheet"
           aria-label="Navigation"
           onClose={() => setIsMenuOpen(false)}
-          className="ml-auto mr-0 h-dvh max-h-none w-72 border-l border-border bg-surface p-6 text-text backdrop:bg-bg/80"
+          className="ml-auto mr-0 h-dvh max-h-none w-72 max-w-[85vw] border-l border-border bg-surface p-6 text-text backdrop:bg-bg/80"
         >
           <button type="button" className="btn-secondary mb-3" onClick={closeSheet}>
             Close menu
           </button>
           {links}
-          {resume}
+          <div className="mt-4">{resume}</div>
         </dialog>
       </div>
     </nav>
