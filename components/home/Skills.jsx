@@ -12,7 +12,7 @@ export default function Skills() {
     <Section id="skills">
       <SectionHeading eyebrow="Core Stack" title="Technologies." />
 
-      <Reveal as="p" delay={0.1} className="mt-4 max-w-3xl text-[16px] leading-8 text-white/60">
+      <Reveal as="p" delay={0.1} className="mt-4 max-w-3xl text-[16px] leading-8 text-muted">
         A focused toolkit for building responsive interfaces, smooth product flows, and practical web applications
         without unnecessary complexity.
       </Reveal>
@@ -23,10 +23,10 @@ export default function Skills() {
             as="article"
             key={technology.name}
             delay={index * STAGGER_SECONDS}
-            className="rounded-[24px] border border-white/10 bg-white/[0.04] px-4 py-5 text-center shadow-[0_20px_60px_-50px_rgba(56,189,248,0.28)]"
+            className="rounded-2xl border border-border bg-surface px-4 py-5 text-center"
           >
             <Image src={technology.icon} alt="" width={240} height={240} sizes="44px" className="mx-auto h-11 w-11 object-contain" />
-            <p className="mt-4 text-sm font-medium text-white">{technology.name}</p>
+            <p className="mt-4 text-sm font-medium text-text">{technology.name}</p>
           </Reveal>
         ))}
       </div>

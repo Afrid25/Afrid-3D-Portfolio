@@ -12,7 +12,7 @@ Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC
 ## Stack
 
 - Next.js 16 App Router, React 19, JavaScript (`.jsx` for components, `.js` for logic). No TypeScript.
-- Tailwind CSS 3 + `src/app/globals.css`
+- Tailwind CSS 3 + `src/app/globals.css` (theme tokens live there)
 - framer-motion only in client components that need it (certificates accordion and modal, chatbot)
 - react-icons for icons, `next/image` for every image, `next/font` for Inter
 - Contact form: EmailJS from the browser (`NEXT_PUBLIC_EMAILJS_*`)
@@ -49,22 +49,27 @@ public/             images, certificates, CV, knowledge JSON, SEO files
 - Use named constants instead of magic numbers; no `console.log`.
 - Secrets stay server-only. Never prefix a secret with `NEXT_PUBLIC_`.
 
-## Theme tokens (current: Midnight Navy + Electric Blue)
+## Theme tokens (dark professional)
 
-Defined in `src/app/globals.css` (`:root`) and `tailwind.config.js`:
+Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, stored as RGB channels). `tailwind.config.js` reads the same variables, so use the Tailwind names in components (`bg-surface`, `text-muted`, `bg-accent text-on-accent`). No raw hex in components.
 
-| Token | Value | Use |
-|---|---|---|
-| `--color-bg` / `primary` | #0b1120 | page background |
-| `--color-surface` | #111827 | surfaces |
-| `--color-raised` / `tertiary` | #172033 | raised surfaces |
-| `--color-accent` | #38bdf8 | accent, focus ring, primary action |
-| `--color-hover` | #7dd3fc | accent hover |
-| `--color-text` | #f8fafc | body text |
-| `--color-muted` / `secondary` | #94a3b8 | secondary text |
-| `--color-border` | #263449 | borders |
+| Token | Tailwind | Value | Use |
+|---|---|---|---|
+| `--color-bg` | `bg` | #070B14 | page background |
+| `--color-surface` | `surface` | #0D1322 | cards, panels, navbar |
+| `--color-raised` | `raised` | #131B2E | inputs, chips, nested panels |
+| `--color-border` | `border` | #1E2A3F | borders, dividers |
+| `--color-text` | `text` | #E6EDF7 | body text |
+| `--color-muted` | `muted` | #94A3B8 | secondary text |
+| `--color-accent` | `accent` | #22D3EE | primary actions, active nav, focus ring, key highlights |
+| `--color-accent-hover` | `accent-hover` | #67E8F9 | hover on accent |
+| `--color-on-accent` | `on-accent` | #04111A | text/icons on accent (never white on accent) |
+| `--color-video` | `video` | #F5A524 | only on /video |
 
-The redesign prompt will replace these. When it does, update this table and do not add other colours without asking.
+- Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
+- Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
+- Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
+- Motion: only `Reveal` and the "Up next" ticker. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
 
 ## Rules
 

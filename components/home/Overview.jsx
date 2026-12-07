@@ -7,7 +7,7 @@ export default function Overview() {
       {capabilities.map(([title, detail]) => (
         <Card key={title}>
           <h2 className="text-lg font-semibold">{title}</h2>
-          <p className="mt-3 leading-7 text-secondary">{detail}</p>
+          <p className="mt-3 leading-7 text-muted">{detail}</p>
         </Card>
       ))}
     </section>

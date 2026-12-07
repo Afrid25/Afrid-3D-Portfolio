@@ -13,6 +13,7 @@ import {
   SITE_DESCRIPTION,
   SITE_TITLE,
   SITE_URL,
+  THEME_COLOR,
 } from "@/lib/data/seo"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
@@ -39,7 +40,7 @@ export const metadata = {
   icons: { icon: { url: "/logo.svg", type: "image/svg+xml" }, apple: "/logo.svg" },
   manifest: "/site.webmanifest",
   appleWebApp: { capable: true, title: "Afrid Portfolio", statusBarStyle: "black-translucent" },
-  other: { "msapplication-TileColor": "#0b1120", "msapplication-config": "/browserconfig.xml" },
+  other: { "msapplication-TileColor": THEME_COLOR, "msapplication-config": "/browserconfig.xml" },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -58,7 +59,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: "#0b1120",
+  themeColor: THEME_COLOR,
 }
 
 export default function RootLayout({ children }) {
@@ -70,7 +71,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
 
-        <div className="relative z-0 bg-primary">
+        <div className="relative z-0 bg-bg">
           <Navbar />
           {children}
           <Footer />

@@ -21,10 +21,10 @@ function ProjectPoster({ project, alt }) {
 function ProjectDetails({ project }) {
   return (
     <>
-      <p className="my-3 text-sm leading-relaxed text-secondary">{project.description}</p>
+      <p className="my-3 text-sm leading-relaxed text-muted">{project.description}</p>
       <ul className="mb-3 flex flex-wrap gap-1" aria-label="Technologies">
         {project.tags.map((tag) => (
-          <li className="rounded border border-slate-700 px-2 text-xs" key={tag.name}>{tag.name}</li>
+          <li className="rounded-full border border-border px-2.5 py-0.5 text-xs text-text" key={tag.name}>{tag.name}</li>
         ))}
       </ul>
     </>
@@ -54,9 +54,9 @@ export default function Projects() {
             </div>
 
             <div className="project-actions">
-              <a href={project.live_link} aria-label={`${project.name} live demo`}>Live demo</a>
+              <a className="btn-primary" href={project.live_link} aria-label={`${project.name} live demo`}>Live demo</a>
               {project.source_code_link && (
-                <a href={project.source_code_link} aria-label={`${project.name} source on GitHub`}>Source code</a>
+                <a className="btn-secondary" href={project.source_code_link} aria-label={`${project.name} source on GitHub`}>Source code</a>
               )}
             </div>
           </Card>

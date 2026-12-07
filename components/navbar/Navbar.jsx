@@ -25,6 +25,7 @@ export default function Navbar() {
   const pathname = usePathname()
   const isHome = pathname === "/"
   const [active, setActive] = useState("top")
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
     if (!isHome) return undefined
@@ -42,7 +43,10 @@ export default function Navbar() {
   }, [isHome])
 
   const closeSheet = () => sheet.current?.close()
-  const openSheet = () => sheet.current?.showModal()
+  const openSheet = () => {
+    sheet.current?.showModal()
+    setIsMenuOpen(true)
+  }
   const currentFor = (id) => (isHome && active === id ? "location" : undefined)
 
   const links = navLinks.map(({ id, title }) => (
@@ -51,36 +55,45 @@ export default function Navbar() {
       href={`/#${id}`}
       onClick={closeSheet}
       aria-current={currentFor(id)}
-      className="block py-3 text-sm text-secondary hover:text-white aria-[current=location]:text-sky-300"
+      className="flex min-h-11 items-center text-sm text-muted hover:text-text aria-[current=location]:text-accent"
     >
       {title}
     </Link>
   ))
   const resume = (
-    <a href={siteConfig.resume.downloadUrl} download className="action">
+    <a href={siteConfig.resume.downloadUrl} download className="btn-secondary">
       Resume
     </a>
   )
 
   return (
-    <nav aria-label="Primary" className="glass-nav fixed z-40">
+    <nav aria-label="Primary" className="site-nav fixed z-40">
       <div className="nav-inner flex min-h-16 items-center justify-between">
-        <Link href="/#top" className="rgb-brand font-bold tracking-[.22em]">
+        <Link href="/#top" className="brand flex min-h-11 items-center">
           AFRID
         </Link>
         <div className="hidden items-center gap-5 lg:flex">
           {links}
           {resume}
         </div>
-        <button className="action lg:hidden" onClick={openSheet} aria-haspopup="dialog">
+        <button
+          type="button"
+          className="btn-secondary lg:hidden"
+          onClick={openSheet}
+          aria-haspopup="dialog"
+          aria-expanded={isMenuOpen}
+          aria-controls="nav-sheet"
+        >
           Menu
         </button>
         <dialog
           ref={sheet}
+          id="nav-sheet"
           aria-label="Navigation"
-          className="ml-auto mr-0 h-dvh max-h-none w-72 bg-slate-900 p-6 text-white backdrop:bg-black/60"
+          onClose={() => setIsMenuOpen(false)}
+          className="ml-auto mr-0 h-dvh max-h-none w-72 border-l border-border bg-surface p-6 text-text backdrop:bg-bg/80"
         >
-          <button className="action mb-3" onClick={closeSheet}>
+          <button type="button" className="btn-secondary mb-3" onClick={closeSheet}>
             Close menu
           </button>
           {links}

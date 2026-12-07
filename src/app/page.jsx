@@ -10,7 +10,7 @@ import Skills from "@/components/home/Skills"
 export default function HomePage() {
   return (
     <>
-      <div className="bg-primary">
+      <div className="bg-bg">
         <Hero />
         <Overview />
       </div>
