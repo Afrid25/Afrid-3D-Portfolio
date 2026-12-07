@@ -230,9 +230,16 @@ textarea {
 
 /* ---------- Hero ---------- */
 
+/* The "Up next" ticker sits in the hero grid, directly under the links, so it is on the first screen. */
 .hero-layout {
-  grid-template-areas: "copy portrait" "links portrait";
+  grid-template-areas: "copy portrait" "links portrait" "ticker portrait";
   row-gap: 1.25rem;
+}
+
+.hero-layout .update-strip {
+  grid-area: ticker;
+  align-self: start;
+  margin-bottom: 0;
 }
 
 .hero-copy {
@@ -353,7 +360,7 @@ textarea {
 @media (max-width: 767px) {
   .hero-layout {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    grid-template-areas: "copy portrait" "links links";
+    grid-template-areas: "copy portrait" "links links" "ticker ticker";
     gap: 1rem 0.75rem;
     padding-block: 5.25rem 1.6rem;
   }

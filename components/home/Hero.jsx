@@ -8,7 +8,7 @@ const facebookUrl = socialLinks.find((link) => link.name === "Facebook").href
 export default function Hero() {
   return (
     <section id="top" aria-labelledby="intro-title" className="bg-bg">
-      <div className="hero-layout portfolio-wrap grid items-center gap-10 pb-14 pt-28 md:grid-cols-[1.6fr_1fr] md:py-32">
+      <div className="hero-layout portfolio-wrap grid items-center gap-10 pb-10 pt-28 md:grid-cols-[1.6fr_1fr] md:pb-12 md:pt-28">
         <div className="hero-copy">
           <p className="eyebrow">Hi, I’m Afrid</p>
           <h1 id="intro-title" className="mt-6 text-5xl font-semibold tracking-tight sm:text-7xl">
@@ -45,14 +45,14 @@ export default function Hero() {
             className="mx-auto aspect-[4/5] w-full max-w-xs bg-raised object-cover object-top"
           />
         </div>
-      </div>
 
-      <aside className="update-strip portfolio-wrap" aria-label="Upcoming updates">
-        <strong>Up next</strong>
-        <div className="update-window">
-          <span>Bookeeds development updates · Portfolio video-editing showcase</span>
-        </div>
-      </aside>
+        <aside className="update-strip" aria-label="Upcoming updates">
+          <strong>Up next</strong>
+          <div className="update-window">
+            <span>Bookeeds development updates · Portfolio video-editing showcase</span>
+          </div>
+        </aside>
+      </div>
     </section>
   )
 }
