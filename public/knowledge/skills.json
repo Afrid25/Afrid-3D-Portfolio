@@ -2,19 +2,51 @@
   "groups": [
     {
       "name": "Frontend",
-      "skills": ["React JS", "JavaScript", "TypeScript", "HTML 5", "CSS 3", "Tailwind CSS", "Redux Toolkit"]
+      "skills": [
+        "React JS",
+        "Next.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML 5",
+        "CSS 3",
+        "Tailwind CSS",
+        "Three JS"
+      ]
     },
     {
       "name": "Backend & Data",
-      "skills": ["Node JS", "MongoDB", "PHP", "SQL", "API integration"]
-    },
-    {
-      "name": "Creative & Product",
-      "skills": ["Figma", "Responsive UI Design", "Product Thinking", "Framer Motion", "Three JS"]
+      "skills": [
+        "Node JS",
+        "Express.js",
+        "MongoDB",
+        "PHP",
+        "SQL",
+        "API integration"
+      ]
     },
     {
       "name": "Tools & Workflow",
-      "skills": ["Git", "Docker", "Vite", "EmailJS", "AI-assisted development"]
+      "skills": [
+        "Git",
+        "Vite",
+        "EmailJS",
+        "AI-assisted development"
+      ]
+    },
+    {
+      "name": "Familiar",
+      "skills": [
+        "Figma"
+      ]
+    },
+    {
+      "name": "Creative",
+      "skills": [
+        "Video editing",
+        "Responsive UI Design",
+        "Product Thinking",
+        "Framer Motion"
+      ]
     }
   ]
 }

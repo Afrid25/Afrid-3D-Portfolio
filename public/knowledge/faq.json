@@ -79,7 +79,7 @@
       "bookeeds startup",
       "bookeeds founder"
     ],
-    "answer": "Bookeeds is a student-focused platform founded by Afrid that helps learners organize goals, manage tasks, discover resources, and reduce distractions from conventional social media. It combines product thinking with practical engineering to improve student productivity.",
+    "answer": "Bookeeds is Afrid's startup project and is still in progress. A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
     "tags": [
       "project",
       "startup"
@@ -93,7 +93,7 @@
       "why did you build bookeeds",
       "problem bookeeds solves"
     ],
-    "answer": "Bookeeds was created to offer students a purpose-driven digital environment where academic resources, opportunities, and goal tracking are prioritized over distracting social feeds. The aim is to make learning more intentional and productive.",
+    "answer": "Bookeeds was created because students lose time to social media and lack guidance. It replaces the entertainment feed with a professional, LinkedIn-style feed, adds AI mentorship, and connects learning progress with the student's university.",
     "tags": [
       "project",
       "product-market-fit"
@@ -356,7 +356,7 @@
       "bookeeds stack",
       "bookeeds tech"
     ],
-    "answer": "Bookeeds uses a React frontend, lightweight Node/Firebase backend patterns, and Vercel for hosting prototypes.",
+    "answer": "The current Bookeeds build uses PHP, JavaScript, HTML and CSS. The live version is at https://bookofdeeds.great-site.net/ and the code is on GitHub at https://github.com/Afrid25/BOOK-OF-DEEDS-update-.",
     "tags": [
       "project",
       "bookeeds"
@@ -4519,7 +4519,7 @@
       "founded",
       "founder"
     ],
-    "answer": "He founded Bookeeds, a student productivity startup designed to help learners manage goals, tasks, and study resources more intentionally.",
+    "answer": "He founded Bookeeds, which is still in progress. A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
     "tags": [
       "founder",
       "startup"
@@ -4533,7 +4533,7 @@
       "startup",
       "startup status"
     ],
-    "answer": "Yes, Bookeeds is a startup project focused on building a niche product for student productivity and learning support.",
+    "answer": "Yes, Bookeeds is Afrid's startup project. It is in progress: a student platform with AI mentorship, a professional feed and university-connected progress tracking.",
     "tags": [
       "startup"
     ]
@@ -4600,7 +4600,7 @@
       "bookeeds",
       "solving"
     ],
-    "answer": "Bookeeds addresses the problem of unproductive time and scattered resources for students by giving them a single place to manage learning goals and tools.",
+    "answer": "Bookeeds addresses social-media misuse and missing guidance for students: a professional feed instead of an entertainment feed, AI mentorship, and progress tracking connected to the university.",
     "tags": [
       "product"
     ]
@@ -4892,7 +4892,7 @@
       "investors",
       "bookeeds"
     ],
-    "answer": "He would pitch Bookeeds as a student productivity platform solving distraction and resource management, with a lean, feedback-driven roadmap.",
+    "answer": "He would pitch Bookeeds like this: A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
     "tags": [
       "startup",
       "pitch"
@@ -5122,7 +5122,7 @@
       "education technology",
       "edtech"
     ],
-    "answer": "Yes, Bookeeds is positioned as an edtech product focusing on student productivity and learning support.",
+    "answer": "Yes, Bookeeds is an edtech project: AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
     "tags": [
       "startup",
       "edtech"
@@ -5160,7 +5160,7 @@
       "elevator pitch",
       "pitch"
     ],
-    "answer": "Bookeeds is a student productivity platform that helps learners set goals, organize study resources, and avoid distraction in a single focused environment.",
+    "answer": "A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
     "tags": [
       "pitch"
     ]
