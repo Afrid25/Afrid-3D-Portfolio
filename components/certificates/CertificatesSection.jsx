@@ -2,7 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import Image from "next/image"
-import { useEffect, useMemo, useState } from "react"
+import { useState } from "react"
 import {
   FaAward,
   FaBrain,
@@ -21,6 +21,7 @@ import {
 
 import Reveal from "@/components/shared/Reveal"
 import Section from "@/components/shared/Section"
+import Modal from "@/components/ui/Modal"
 import { certificateGroups } from "@/lib/data/certificates"
 import { styles } from "@/lib/styles"
 
@@ -279,42 +280,19 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
   )
 }
 
-function CertificateModal({ certificate, onClose }) {
-  const details = useMemo(() => certificateDetails(certificate), [certificate])
+const MODAL_TITLE_ID = "certificate-modal-title"
 
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [onClose])
+function CertificateModalBody({ certificate, onClose }) {
+  const details = certificateDetails(certificate)
 
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="relative max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <CertificateModalBody certificate={certificate} details={details} onClose={onClose} />
-      </div>
-    </motion.div>
-  )
-}
-
-function CertificateModalBody({ certificate, details, onClose }) {
   return (
     <>
       <div className="flex items-start justify-between gap-4 border-b border-border p-5 sm:p-6">
         <div>
           <span className={accentPill}>{certificate.badge}</span>
-          <h3 className="mt-4 text-2xl font-bold leading-tight text-text sm:text-3xl">{certificate.title}</h3>
+          <h3 id={MODAL_TITLE_ID} className="mt-4 text-2xl font-bold leading-tight text-text sm:text-3xl">
+            {certificate.title}
+          </h3>
           <p className="mt-2 text-sm text-muted">{certificate.caption}</p>
         </div>
         <button
@@ -400,11 +378,9 @@ export default function CertificatesSection() {
           ))}
         </div>
 
-        <AnimatePresence>
-          {selectedCertificate ? (
-            <CertificateModal certificate={selectedCertificate} onClose={closeCertificate} />
-          ) : null}
-        </AnimatePresence>
+        <Modal isOpen={Boolean(selectedCertificate)} onClose={closeCertificate} labelledBy={MODAL_TITLE_ID}>
+          {selectedCertificate ? <CertificateModalBody certificate={selectedCertificate} onClose={closeCertificate} /> : null}
+        </Modal>
       </Section>
     </MotionConfig>
   )

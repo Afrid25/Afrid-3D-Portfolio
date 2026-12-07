@@ -466,3 +466,8 @@ textarea {
     transition: none;
   }
 }
+
+/* Set by components/ui/Modal.jsx while a modal is open */
+html.modal-open {
+  overflow: hidden;
+}

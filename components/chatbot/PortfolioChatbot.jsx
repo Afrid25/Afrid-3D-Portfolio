@@ -149,6 +149,7 @@ const PortfolioChatbot = () => {
 
   const requestTimes = useRef([]);
   const scrollContainerRef = useRef(null);
+  const panelRef = useRef(null);
   const textareaRef = useRef(null);
   const recognitionRef = useRef(null);
   const abortRef = useRef(null);
@@ -256,6 +257,13 @@ const PortfolioChatbot = () => {
       }
     }
   }, [messages]);
+
+  /* -------------------- Focus the panel when it opens -------------------- */
+  // Moves keyboard and screen-reader users into the chat (the panel, not the
+  // textarea, so phones don't pop up the keyboard).
+  useEffect(() => {
+    if (open) panelRef.current?.focus({ preventScroll: true });
+  }, [open]);
 
   /* -------------------- Auto-scroll -------------------- */
   useEffect(() => {
@@ -497,6 +505,8 @@ const PortfolioChatbot = () => {
           {open && (
             <motion.section
               id="portfolio-chat-panel"
+              ref={panelRef}
+              tabIndex={-1}
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
