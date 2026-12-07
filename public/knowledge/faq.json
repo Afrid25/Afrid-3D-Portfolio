@@ -108,7 +108,7 @@
       "who founded",
       "founder of bookeeds"
     ],
-    "answer": "Afrid is the founder of Bookeeds and the lead developer on the project. He handles product direction, frontend engineering, and early-stage growth experiments.",
+    "answer": "Afrid is the founder and developer of Bookeeds, a student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking. It is still in progress.",
     "tags": [
       "founder",
       "startup"
@@ -369,7 +369,7 @@
       "what did you do in bookeeds",
       "bookeeds responsibilities"
     ],
-    "answer": "Served as founder and lead developer — product direction, frontend engineering, and early user research.",
+    "answer": "Founder and developer: he designs and builds Bookeeds himself. The current version uses PHP, JavaScript, HTML and CSS.",
     "tags": [
       "project",
       "bookeeds"
@@ -1479,19 +1479,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 8 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 8"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 9 about faq_general?",
     "keywords": [
@@ -1593,19 +1580,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 17 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 17"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -1713,19 +1687,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 26 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 26"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 27 about faq_general?",
     "keywords": [
@@ -1827,19 +1788,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 35 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 35"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -1947,19 +1895,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 44 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 44"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 45 about faq_general?",
     "keywords": [
@@ -2061,19 +1996,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 53 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 53"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -2181,19 +2103,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 62 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 62"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 63 about faq_general?",
     "keywords": [
@@ -2295,19 +2204,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 71 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 71"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -2415,19 +2311,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 80 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 80"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 81 about faq_general?",
     "keywords": [
@@ -2529,19 +2412,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 89 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 89"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -2649,19 +2519,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 98 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 98"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 99 about faq_general?",
     "keywords": [
@@ -2763,19 +2620,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 107 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 107"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -2883,19 +2727,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 116 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 116"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 117 about faq_general?",
     "keywords": [
@@ -2997,19 +2828,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 125 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 125"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -3117,19 +2935,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 134 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 134"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 135 about faq_general?",
     "keywords": [
@@ -3231,19 +3036,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 143 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 143"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -3351,19 +3143,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 152 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 152"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 153 about faq_general?",
     "keywords": [
@@ -3465,19 +3244,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 161 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 161"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -3585,19 +3351,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 170 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 170"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 171 about faq_general?",
     "keywords": [
@@ -3699,19 +3452,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 179 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 179"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -3819,19 +3559,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 188 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 188"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 189 about faq_general?",
     "keywords": [
@@ -3933,19 +3660,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 197 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 197"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -4053,19 +3767,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "What is his question variant 206 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 206"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "What is his question variant 207 about faq_general?",
     "keywords": [
@@ -4167,19 +3868,6 @@
     "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "What is his question variant 215 about bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid",
-      "variant 215"
-    ],
-    "answer": "This is a general answer about Afrid, focusing on his portfolio strengths, learning, and how he works.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -4332,18 +4020,6 @@
     ]
   },
   {
-    "intent": "bookeeds",
-    "question": "Generated question 286 for bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "bookeeds"
-    ]
-  },
-  {
     "intent": "faq_general",
     "question": "Generated question 287 for faq_general?",
     "keywords": [
@@ -4437,18 +4113,6 @@
     "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
     "tags": [
       "projects"
-    ]
-  },
-  {
-    "intent": "bookeeds",
-    "question": "Generated question 295 for bookeeds?",
-    "keywords": [
-      "bookeeds",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "bookeeds"
     ]
   },
   {
@@ -4546,7 +4210,7 @@
       "bookeeds",
       "founder role"
     ],
-    "answer": "He serves as founder and lead developer, guiding product direction and engineering execution for the platform.",
+    "answer": "He is the founder and developer of Bookeeds.",
     "tags": [
       "founder",
       "product"
@@ -4560,7 +4224,7 @@
       "bookeeds",
       "started"
     ],
-    "answer": "He started Bookeeds to help students avoid social media distraction and turn study time into a structured, goal-oriented experience.",
+    "answer": "He started Bookeeds because students lose time to social media and lack guidance. Bookeeds answers that with AI mentorship, a professional feed and university-connected progress tracking.",
     "tags": [
       "founder",
       "motivation"
@@ -4574,7 +4238,7 @@
       "founder qualities",
       "entrepreneur"
     ],
-    "answer": "As a startup founder, he combines product thinking, team communication, customer focus, and hands-on engineering to ship early product versions quickly.",
+    "answer": "Bookeeds is his first startup project and is still in progress. Alongside it he has built web apps such as Rentora, Bazar Dor and ImpactHub.",
     "tags": [
       "founder"
     ]
@@ -4587,7 +4251,7 @@
       "founder",
       "different"
     ],
-    "answer": "He is unique because he blends student-first product design with AI-assisted development and practical frontend engineering skills.",
+    "answer": "He builds what he designs: full-stack web apps with React, Next.js, Node.js and MongoDB, plus Bookeeds as his own product idea.",
     "tags": [
       "founder"
     ]
@@ -4696,7 +4360,7 @@
       "skills",
       "leadership"
     ],
-    "answer": "He brings product leadership, rapid prototyping, UX focus, and technical execution with frontend and AI tools.",
+    "answer": "Full-stack web development (React, Next.js, Node.js, Express, MongoDB) and product thinking for Bookeeds.",
     "tags": [
       "founder",
       "skills"
@@ -4737,7 +4401,7 @@
       "founder",
       "entrepreneur"
     ],
-    "answer": "He thinks like a builder: test assumptions quickly, learn from users, and keep the product simple and effective.",
+    "answer": "Keep the product simple, focus on a clear student problem, and build it step by step.",
     "tags": [
       "founder"
     ]
@@ -4749,7 +4413,7 @@
       "startup experience",
       "experience"
     ],
-    "answer": "Yes, he has experience launching and iterating on early-stage web products and startup prototypes.",
+    "answer": "Bookeeds is his first startup project. It is in progress and not launched commercially yet.",
     "tags": [
       "startup"
     ]
@@ -4802,7 +4466,7 @@
       "accountability",
       "founder"
     ],
-    "answer": "He takes responsibility for product choices, learning quickly from mistakes, and keeping the team aligned on student needs.",
+    "answer": "He is responsible for Bookeeds end to end: product decisions and development.",
     "tags": [
       "founder"
     ]
@@ -4815,7 +4479,7 @@
       "bookeeds",
       "future"
     ],
-    "answer": "Bookeeds is heading toward deeper student workflows, better resource curation, and more support for goal tracking.",
+    "answer": "Next steps for Bookeeds: AI mentorship, the professional LinkedIn-style feed, and progress tracking connected to universities.",
     "tags": [
       "startup"
     ]
@@ -4828,7 +4492,7 @@
       "startup values",
       "company values"
     ],
-    "answer": "Values include simplicity, student-first design, transparency, and building tools that encourage learning over distraction.",
+    "answer": "Student-first design, learning over distraction, and keeping things simple.",
     "tags": [
       "values"
     ]
@@ -4866,7 +4530,7 @@
       "collaborators",
       "team"
     ],
-    "answer": "He prefers clear written briefs, regular updates, and direct messaging for fast collaboration and alignment.",
+    "answer": "The best way to reach him is WhatsApp, Telegram or email (see Contact).",
     "tags": [
       "team"
     ]
@@ -4905,7 +4569,7 @@
       "product decisions",
       "decision making"
     ],
-    "answer": "He makes decisions based on clarity of problem, potential student value, and whether the feature can be tested quickly.",
+    "answer": "He prioritizes features that directly address the student problem Bookeeds targets: distraction, missing guidance and disconnected progress tracking.",
     "tags": [
       "product"
     ]
@@ -4943,7 +4607,7 @@
       "startup plan",
       "plan"
     ],
-    "answer": "He has a plan to validate core student workflows, add useful study tools, and grow through student referrals and communities.",
+    "answer": "Finish the core Bookeeds features: AI mentorship, the professional feed and university-connected progress tracking.",
     "tags": [
       "startup"
     ]
@@ -4955,7 +4619,7 @@
       "committed",
       "commitment"
     ],
-    "answer": "He is highly committed, balancing university studies with ongoing development and product refinement for Bookeeds.",
+    "answer": "He develops Bookeeds alongside his CSE studies at IIUC.",
     "tags": [
       "founder"
     ]
@@ -4995,7 +4659,7 @@
       "regular project",
       "why startup"
     ],
-    "answer": "He builds a startup because the problem affects many students and deserves a product-led solution, not just a one-off experiment.",
+    "answer": "Because social-media misuse and missing guidance affect many students, and he wants to solve that with a product.",
     "tags": [
       "founder",
       "startup"
@@ -5008,7 +4672,7 @@
       "biggest challenge",
       "startup journey"
     ],
-    "answer": "The biggest challenge is balancing academic workload with shipping product iterations and gathering meaningful user feedback.",
+    "answer": "Balancing his CSE studies with building Bookeeds.",
     "tags": [
       "founder",
       "startup"
@@ -5048,7 +4712,7 @@
       "top priorities",
       "startup priorities"
     ],
-    "answer": "Top priorities: clarify the student problem, validate core features, and make the product easy to use.",
+    "answer": "Build the core Bookeeds features and keep the product easy to use.",
     "tags": [
       "startup"
     ]
@@ -5060,7 +4724,7 @@
       "collaborating",
       "other founders"
     ],
-    "answer": "Yes, he is open to collaborating with other founders who share the same student-product mindset.",
+    "answer": "Yes. He is open to collaboration; contact him via WhatsApp, Telegram or email.",
     "tags": [
       "collaboration",
       "founder"
@@ -5073,7 +4737,7 @@
       "founder skillset",
       "skills"
     ],
-    "answer": "His founder skillset includes product strategy, frontend engineering, problem framing, and communication.",
+    "answer": "Full-stack web development and product thinking.",
     "tags": [
       "founder",
       "skills"
@@ -5086,7 +4750,7 @@
       "culture",
       "startup culture"
     ],
-    "answer": "He wants a culture of fast learning, simplicity, and user-first decision making.",
+    "answer": "Simple, student-first and focused on learning.",
     "tags": [
       "culture"
     ]
@@ -5135,7 +4799,7 @@
       "lead technical work",
       "technical leadership"
     ],
-    "answer": "He leads by prototyping, setting technical direction, and ensuring features are built with quality and speed.",
+    "answer": "He sets the product direction for Bookeeds and builds it himself.",
     "tags": [
       "leadership"
     ]
@@ -5148,7 +4812,7 @@
       "scaling",
       "scale bookeeds"
     ],
-    "answer": "He plans to scale carefully once the product proves it solves real student needs and attracts repeat usage.",
+    "answer": "Bookeeds is still in progress. Scaling comes after the core features are ready.",
     "tags": [
       "startup"
     ]
@@ -5185,7 +4849,7 @@
       "care about",
       "building products"
     ],
-    "answer": "He cares most about usefulness, clarity, and making features that students can adopt quickly without friction.",
+    "answer": "A useful, simple product that helps students learn instead of scrolling.",
     "tags": [
       "product"
     ]
@@ -5197,7 +4861,7 @@
       "feedback",
       "development"
     ],
-    "answer": "He uses feedback to prioritize improvements, fix pain points, and decide which product experiments to keep.",
+    "answer": "Bookeeds is still in development, so there is no user feedback to report yet.",
     "tags": [
       "product"
     ]
@@ -5223,7 +4887,7 @@
       "drive",
       "startup"
     ],
-    "answer": "Values like discipline, learning, purpose, and practical product impact drive his startup approach.",
+    "answer": "Discipline, learning and purpose.",
     "tags": [
       "values"
     ]
@@ -5235,7 +4899,7 @@
       "future ambition",
       "bookeeds future"
     ],
-    "answer": "His future ambition is to make Bookeeds a trusted study companion for students across universities and learning communities.",
+    "answer": "To make Bookeeds a platform students across universities use for mentorship, a professional feed and progress tracking.",
     "tags": [
       "goals"
     ]
@@ -5260,7 +4924,7 @@
       "student market",
       "assess market"
     ],
-    "answer": "He assesses the student market by observing study behavior, pain points, and the ways learners use digital tools.",
+    "answer": "Students, starting with university students in Bangladesh.",
     "tags": [
       "market"
     ]
@@ -5272,7 +4936,7 @@
       "long-term sustainability",
       "sustainable startup"
     ],
-    "answer": "Yes, the product is designed to grow responsibly with features that provide ongoing value to students.",
+    "answer": "Bookeeds is in progress; there is no business model to report yet.",
     "tags": [
       "startup"
     ]
@@ -5285,7 +4949,7 @@
       "choose",
       "why education"
     ],
-    "answer": "He chose education because he wants to improve student productivity and because the problem is meaningful and widely felt.",
+    "answer": "Education, because social-media misuse and missing guidance are problems he sees among students.",
     "tags": [
       "founder",
       "industry"
@@ -5298,7 +4962,7 @@
       "founder journey",
       "start journey"
     ],
-    "answer": "He started his founder journey by building small web projects, finding a recurring student problem, and then launching Bookeeds to solve it.",
+    "answer": "He started by building web projects as a CSE student, noticed how much students struggle with distraction and guidance, and started Bookeeds to address it.",
     "tags": [
       "founder"
     ]
@@ -5310,7 +4974,7 @@
       "test early features",
       "startup features"
     ],
-    "answer": "He tests early features with prototypes, small user groups, and quick feedback loops.",
+    "answer": "Bookeeds is still in development; it has a live prototype at https://bookofdeeds.great-site.net/.",
     "tags": [
       "product"
     ]
@@ -5322,7 +4986,7 @@
       "advice",
       "other founders"
     ],
-    "answer": "He would advise other founders to solve a clear problem, build fast, and keep asking real users for feedback.",
+    "answer": "Pick a clear problem you understand and build a simple first version.",
     "tags": [
       "founder",
       "advice"
