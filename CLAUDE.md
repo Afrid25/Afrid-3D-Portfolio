@@ -49,21 +49,21 @@ public/             images, certificates, CV, knowledge JSON, SEO files
 - Use named constants instead of magic numbers; no `console.log`.
 - Secrets stay server-only. Never prefix a secret with `NEXT_PUBLIC_`.
 
-## Theme tokens (dark professional)
+## Theme tokens (Midnight Navy)
 
 Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, stored as RGB channels). `tailwind.config.js` reads the same variables, so use the Tailwind names in components (`bg-surface`, `text-muted`, `bg-accent text-on-accent`). No raw hex in components.
 
 | Token | Tailwind | Value | Use |
 |---|---|---|---|
-| `--color-bg` | `bg` | #070B14 | page background |
-| `--color-surface` | `surface` | #0D1322 | cards, panels, navbar |
-| `--color-raised` | `raised` | #131B2E | inputs, chips, nested panels |
-| `--color-border` | `border` | #1E2A3F | borders, dividers |
-| `--color-text` | `text` | #E6EDF7 | body text |
-| `--color-muted` | `muted` | #94A3B8 | secondary text |
-| `--color-accent` | `accent` | #22D3EE | primary actions, active nav, focus ring, key highlights |
-| `--color-accent-hover` | `accent-hover` | #67E8F9 | hover on accent |
-| `--color-on-accent` | `on-accent` | #04111A | text/icons on accent (never white on accent) |
+| `--color-bg` | `bg` | #0b1120 | page background |
+| `--color-surface` | `surface` | #111827 | cards, panels, navbar |
+| `--color-raised` | `raised` | #172033 | inputs, chips, nested panels |
+| `--color-border` | `border` | #263449 | borders, dividers |
+| `--color-text` | `text` | #f8fafc | body text |
+| `--color-muted` | `muted` | #94a3b8 | secondary text |
+| `--color-accent` | `accent` | #38bdf8 | primary actions, active nav, focus ring, key highlights |
+| `--color-accent-hover` | `accent-hover` | #7dd3fc | hover on accent |
+| `--color-on-accent` | `on-accent` | #0b1120 | text/icons on accent (never white on accent) |
 | `--color-video` | `video` | #F5A524 | only on /video |
 
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.

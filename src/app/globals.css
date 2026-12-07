@@ -8,15 +8,15 @@
 */
 :root {
   color-scheme: dark;
-  --color-bg: 7 11 20; /* #070B14 */
-  --color-surface: 13 19 34; /* #0D1322 */
-  --color-raised: 19 27 46; /* #131B2E */
-  --color-border: 30 42 63; /* #1E2A3F */
-  --color-text: 230 237 247; /* #E6EDF7 */
-  --color-muted: 148 163 184; /* #94A3B8 */
-  --color-accent: 34 211 238; /* #22D3EE */
-  --color-accent-hover: 103 232 249; /* #67E8F9 */
-  --color-on-accent: 4 17 26; /* #04111A */
+  --color-bg: 11 17 32; /* #0b1120 */
+  --color-surface: 17 24 39; /* #111827 */
+  --color-raised: 23 32 51; /* #172033 */
+  --color-border: 38 52 73; /* #263449 */
+  --color-text: 248 250 252; /* #f8fafc */
+  --color-muted: 148 163 184; /* #94a3b8 */
+  --color-accent: 56 189 248; /* #38bdf8 */
+  --color-accent-hover: 125 211 252; /* #7dd3fc */
+  --color-on-accent: 11 17 32; /* #0b1120 */
   --color-video: 245 165 36; /* #F5A524, /video only */
 
   --radius-sm: 8px;

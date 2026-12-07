@@ -4,8 +4,8 @@
   "description": "Personal portfolio of MD AFRID FOISAL OPU, a CSE student and full stack software development learner.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070B14",
-  "theme_color": "#070B14",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "/logo.svg",
