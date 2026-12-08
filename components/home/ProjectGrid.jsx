@@ -42,19 +42,27 @@ function StackChips({ stack, className = "" }) {
   )
 }
 
-// Compact icon links on phones: ≥40px tap targets, hidden when the link is empty.
+// Compact icon links on phones: they fill the card's bottom row as two equal 40px-tall
+// columns (Live = primary, GitHub = secondary). A lone link spans the full width;
+// empty links are hidden.
+const ICON_LINK_BASE = "relative z-10 grid h-10 min-w-0 place-items-center rounded-lg border"
+const LIVE_LINK = `${ICON_LINK_BASE} border-accent bg-accent font-semibold text-on-accent hover:border-accent-hover hover:bg-accent-hover active:bg-accent-hover`
+const GITHUB_LINK = `${ICON_LINK_BASE} border-border bg-raised text-text hover:border-accent hover:text-accent`
+
 function IconLinks({ project }) {
-  const iconLink = "relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-raised text-text hover:border-accent hover:text-accent"
+  if (!project.liveUrl && !project.repoUrl) return null
+  const span = project.liveUrl && project.repoUrl ? "" : " col-span-2"
   return (
-    <div className="mt-auto flex gap-2 pt-2 md:hidden">
+    <div className="mt-auto grid grid-cols-2 gap-2 pt-2 md:hidden">
       {project.liveUrl ? (
-        <a href={project.liveUrl} {...EXTERNAL} onClick={stopPropagation} aria-label={`Open ${project.title} live site`} className={iconLink}>
-          <FaArrowUpRightFromSquare aria-hidden="true" />
+        <a href={project.liveUrl} {...EXTERNAL} onClick={stopPropagation} aria-label={`Open ${project.title} live site`} className={LIVE_LINK + span}>
+          <FaArrowUpRightFromSquare aria-hidden="true" className="text-[0.95rem]" />
+          <span className="sr-only">Live demo</span>
         </a>
       ) : null}
       {project.repoUrl ? (
-        <a href={project.repoUrl} {...EXTERNAL} onClick={stopPropagation} aria-label={`Open ${project.title} on GitHub`} className={iconLink}>
-          <FaGithub aria-hidden="true" />
+        <a href={project.repoUrl} {...EXTERNAL} onClick={stopPropagation} aria-label={`Open ${project.title} on GitHub`} className={GITHUB_LINK + span}>
+          <FaGithub aria-hidden="true" className="text-[0.95rem]" />
         </a>
       ) : null}
     </div>
