@@ -1,8 +1,9 @@
 "use client"
 
-import Image from "next/image"
 import { useState } from "react"
 import { FaPlay } from "react-icons/fa6"
+
+import YouTubeThumbnail from "@/components/ui/YouTubeThumbnail"
 
 const YOUTUBE_ID_PATTERN = /^[\w-]{11}$/
 
@@ -16,9 +17,10 @@ function embedUrl(id) {
 }
 
 // Lightweight YouTube player: shows the thumbnail and a play button, and only
-// loads the (privacy-enhanced) YouTube iframe after a click.
-export default function LiteYouTube({ id, title, ratio = "16:9" }) {
-  const [isPlaying, setIsPlaying] = useState(false)
+// loads the (privacy-enhanced) YouTube iframe after a click. isAutoPlay starts
+// the iframe at once (e.g. inside a modal the visitor just opened).
+export default function LiteYouTube({ id, title, ratio = "16:9", isAutoPlay = false }) {
+  const [isPlaying, setIsPlaying] = useState(isAutoPlay)
   const layout = RATIOS[ratio] || RATIOS["16:9"]
 
   if (!YOUTUBE_ID_PATTERN.test(id || "")) return null
@@ -41,13 +43,7 @@ export default function LiteYouTube({ id, title, ratio = "16:9" }) {
           aria-label={`Play video: ${title}`}
           className="group absolute inset-0 h-full w-full"
         >
-          <Image
-            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-            alt=""
-            fill
-            sizes={layout.sizes}
-            className="object-cover"
-          />
+          <YouTubeThumbnail id={id} sizes={layout.sizes} />
           <span className="absolute inset-0 grid place-items-center bg-bg/30">
             <span className="grid h-16 w-16 place-items-center rounded-full bg-accent text-xl text-on-accent group-hover:bg-accent-hover">
               <FaPlay aria-hidden="true" className="translate-x-0.5" />

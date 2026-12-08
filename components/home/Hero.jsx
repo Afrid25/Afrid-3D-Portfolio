@@ -1,6 +1,8 @@
 import Image from "next/image"
 import { FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa"
 
+import IntroVideoButton from "@/components/home/IntroVideoButton"
+
 const HERO_SOCIALS = [
   { key: "github", label: "GitHub", Icon: FaGithub },
   { key: "linkedin", label: "LinkedIn", Icon: FaLinkedin },
@@ -11,6 +13,7 @@ export default function Hero({ settings }) {
   const greetingName = settings.alternateNames?.[0] || settings.name
   const socials = HERO_SOCIALS.filter(({ key }) => settings.socials?.[key])
   const tickerText = (settings.tickerItems || []).join(" · ")
+  const introVideoId = settings.introVideoYoutubeId
 
   return (
     <section id="top" aria-labelledby="intro-title" className="bg-bg">
@@ -30,8 +33,9 @@ export default function Hero({ settings }) {
             <a className="btn-primary" href="#projects">View my projects</a>
             {settings.resumeUrl ? <a className="btn-secondary" href={settings.resumeUrl} download>Download resume</a> : null}
           </div>
-          {socials.length ? (
-            <div className="mt-2 flex gap-2">
+          {socials.length || introVideoId ? (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {introVideoId ? <IntroVideoButton youtubeId={introVideoId} name={settings.name} /> : null}
               {socials.map(({ key, label, Icon }) => (
                 <a key={key} className="hero-social" aria-label={label} href={settings.socials[key]} target="_blank" rel="noopener noreferrer">
                   <Icon aria-hidden="true" />

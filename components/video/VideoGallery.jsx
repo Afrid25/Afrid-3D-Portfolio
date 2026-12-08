@@ -1,17 +1,13 @@
 "use client"
 
-import Image from "next/image"
 import { useState } from "react"
 import { FaArrowUpRightFromSquare, FaPlay } from "react-icons/fa6"
 
 import Modal from "@/components/ui/Modal"
+import YouTubeThumbnail from "@/components/ui/YouTubeThumbnail"
 
 const ALL = "All"
 const MODAL_TITLE_ID = "video-modal-title"
-
-function thumbnailUrl(id) {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-}
 
 function embedUrl(id) {
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
@@ -36,7 +32,7 @@ function VideoCard({ video, onPlay }) {
         className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-video"
       >
         <span className={`relative block ${isShort ? "aspect-[9/16]" : "aspect-video"} bg-raised`}>
-          <Image src={thumbnailUrl(video.youtubeId)} alt="" fill sizes={isShort ? "(max-width: 639px) 50vw, 240px" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"} className="object-cover" />
+          <YouTubeThumbnail id={video.youtubeId} sizes={isShort ? "(max-width: 639px) 50vw, 240px" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"} />
           <span className="absolute inset-0 grid place-items-center bg-bg/20">
             <span className="grid h-14 w-14 place-items-center rounded-full bg-video text-lg text-on-accent">
               <FaPlay aria-hidden="true" className="translate-x-0.5" />
