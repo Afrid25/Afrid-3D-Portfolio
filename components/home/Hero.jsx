@@ -29,9 +29,18 @@ export default function Hero({ settings }) {
         </div>
 
         <div className="hero-links">
-          <div className="hero-actions flex gap-2">
+          <div className="hero-actions flex flex-wrap items-center gap-2">
             <a className="btn-primary" href="#projects">View my projects</a>
-            {settings.resumeUrl ? <a className="btn-secondary" href={settings.resumeUrl} download>Download resume</a> : null}
+            {settings.resumeUrl ? (
+              <>
+                <a className="btn-secondary" href={settings.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  View Resume
+                </a>
+                <a className="text-link" href={settings.resumeUrl} download aria-label="Download resume (PDF)">
+                  Download
+                </a>
+              </>
+            ) : null}
           </div>
           {socials.length || introVideoId ? (
             <div className="mt-2 flex flex-wrap items-center gap-2">

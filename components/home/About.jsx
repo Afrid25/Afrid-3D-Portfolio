@@ -33,8 +33,8 @@ export default function About({ settings }) {
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             {settings.resumeUrl ? (
-              <a href={settings.resumeUrl} download aria-label="Download my CV as PDF" className="btn-primary">
-                Download Resume
+              <a href={settings.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                View Resume
               </a>
             ) : null}
             {place ? <span className="text-sm uppercase tracking-[0.2em] text-muted">{place}</span> : null}

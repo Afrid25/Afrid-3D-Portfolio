@@ -175,6 +175,22 @@ textarea {
   border-color: rgb(var(--color-accent));
 }
 
+/* Small secondary text action (e.g. "Download" next to "View Resume"). Keeps a 44px tap target. */
+.text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgb(var(--color-muted));
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: rgb(var(--color-accent));
+}
+
 /* ---------- Navbar ---------- */
 
 .site-nav {

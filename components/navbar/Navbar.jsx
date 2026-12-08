@@ -98,9 +98,12 @@ export default function Navbar({ resumeUrl, showVideoPage = false }) {
             ))}
           </ul>
           {resumeUrl ? (
-            <div className="mt-2 border-t border-border pt-2">
-              <a href={resumeUrl} download onClick={closeMenu} className="btn-primary w-full">
-                Download resume
+            <div className="mt-2 flex items-center gap-1 border-t border-border pt-2">
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="btn-primary flex-1">
+                View Resume
+              </a>
+              <a href={resumeUrl} download onClick={closeMenu} className="text-link px-3" aria-label="Download resume (PDF)">
+                Download
               </a>
             </div>
           ) : null}
