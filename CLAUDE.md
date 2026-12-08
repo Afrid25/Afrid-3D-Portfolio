@@ -30,7 +30,7 @@ src/proxy.js        middleware: cookie check in front of /admin and /api/admin (
 src/app/
   layout.jsx        root: <html>, Geist + Geist Mono, site metadata (buildMetadata)
   globals.css  not-found.jsx
-  favicon.ico  icon.png  apple-icon.png      icons (file conventions)
+  favicon.ico  icon.png  apple-icon.png      photo icons (file conventions)
   sitemap.js  robots.js                       generated from the database
   (site)/           public pages: layout.jsx (navbar, footer, chatbot, tab bar, JSON-LD), page.jsx,
                     opengraph-image.js, video/page.jsx, video/opengraph-image.js
@@ -114,7 +114,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 
 - Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
 - Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
-- Icons: `src/app/favicon.ico`, `icon.png` (32), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512).
+- Icons: a face-centred circular crop of the hero photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Regenerate all of them together if the photo changes.
 - JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
 - `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
 
