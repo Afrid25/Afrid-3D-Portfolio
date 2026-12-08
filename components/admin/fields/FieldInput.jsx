@@ -97,7 +97,7 @@ export default function FieldInput({ field, path, value, error, onChange, onBlur
       </select>
     )
   } else {
-    const type = field.type === "url" ? "url" : "text"
+    const type = field.type === "url" || field.type === "date" ? field.type : "text"
     control = <input {...a11y} type={type} inputMode={type === "url" ? "url" : undefined} value={value ?? ""} onChange={(event) => onChange(event.target.value)} className={inputClass} />
   }
 
