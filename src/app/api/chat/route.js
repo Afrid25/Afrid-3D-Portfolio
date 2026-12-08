@@ -11,6 +11,8 @@ import {
 } from "@/lib/chat"
 
 const MAX_MESSAGE_LENGTH = 800
+// Room for a complete answer; the prompt itself asks for about 150 words.
+const MAX_OUTPUT_TOKENS = 900
 
 async function readBody(request) {
   try {
@@ -53,7 +55,7 @@ export async function POST(request) {
       contents: createPrompt({ message, mode, history, knowledge, retrieved }),
       config: {
         temperature: 0.2,
-        maxOutputTokens: 420,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
       },
     })
     const answer = getGeminiText(geminiResponse)
