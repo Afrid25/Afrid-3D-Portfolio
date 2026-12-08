@@ -58,6 +58,7 @@ lib/
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
 scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist)
+assets/fonts/       Inter-Bold.ttf (Latin subset) + OFL.txt, for the share images only
 public/             images, certificates, CV, icons/, seo/, site.webmanifest, browserconfig.xml
 ```
 
@@ -113,7 +114,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 - Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
 - Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
 - Icons: `src/app/favicon.ico`, `icon.png` (32), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512).
-- JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video.
+- JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
 - `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
 
 ## Rules
