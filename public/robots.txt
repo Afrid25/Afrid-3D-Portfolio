@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /api
-
-Sitemap: https://md-afrid-foisal-opu.xyz/sitemap.xml
