@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { FaCode, FaEnvelope, FaHouse, FaLayerGroup, FaVideo } from "react-icons/fa6"
 
 import useActiveSection from "@/lib/hooks/useActiveSection"
-import { mobileTabs, navLinks } from "@/lib/data/navigation"
+import { mobileTabs, navLinks, videoTab } from "@/lib/data/navigation"
 
 const TAB_ICONS = {
   home: FaHouse,
@@ -22,9 +22,11 @@ function tabHref(tab) {
   return tab.href || `/#${tab.id}`
 }
 
-// App-style bottom navigation, only below 768px. Driven by mobileTabs in lib/data/navigation.js.
-export default function MobileTabBar() {
+// App-style bottom navigation, only below 768px. Driven by mobileTabs in lib/data/navigation.js;
+// the Video tab is added when the layout says the video page is live.
+export default function MobileTabBar({ showVideoTab = false }) {
   const pathname = usePathname()
+  const tabs = showVideoTab ? [...mobileTabs, videoTab] : mobileTabs
   const isHome = pathname === "/"
   const activeSection = useActiveSection(sectionIds, isHome)
 
@@ -32,8 +34,8 @@ export default function MobileTabBar() {
 
   return (
     <nav aria-label="Quick navigation" className="tab-bar md:hidden">
-      <ul className="grid" style={{ gridTemplateColumns: `repeat(${mobileTabs.length}, minmax(0, 1fr))` }}>
-        {mobileTabs.map((tab) => {
+      <ul className="grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+        {tabs.map((tab) => {
           const Icon = TAB_ICONS[tab.icon] || FaHouse
           const active = isActive(tab)
           return (
