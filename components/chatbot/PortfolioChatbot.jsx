@@ -220,7 +220,7 @@ const PortfolioChatbot = () => {
         setMessages([
           createMessage("assistant", greeting, [
             ...getContactActions(data.profile),
-            { label: "Download Resume", type: "download", value: data.profile?.resume?.url },
+            { label: "Resume", type: "download", value: data.profile?.resume?.url },
           ]),
         ]);
       })
@@ -464,7 +464,7 @@ const PortfolioChatbot = () => {
     setMessages([
       createMessage("assistant", greeting, [
         ...getContactActions(knowledge.profile),
-        { label: "Download Resume", type: "download", value: knowledge.profile?.resume?.url },
+        { label: "Resume", type: "download", value: knowledge.profile?.resume?.url },
       ]),
     ]);
     setError("");

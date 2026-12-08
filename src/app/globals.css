@@ -42,7 +42,6 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: var(--font-inter), "Segoe UI", sans-serif;
 }
 
 html {
@@ -54,6 +53,48 @@ body {
   min-height: 100vh;
   background: rgb(var(--color-bg));
   color: rgb(var(--color-text));
+}
+
+/*
+  Type scale (Geist + Geist Mono, set as font-sans / font-mono in tailwind.config.js).
+  In the base layer so a utility class on one heading can still adjust it.
+*/
+@layer base {
+  html {
+    font-family: theme("fontFamily.sans");
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.125rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: theme("fontFamily.mono");
+  }
 }
 
 img {
@@ -126,11 +167,13 @@ textarea {
   padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
+/* Eyebrow labels: Geist Mono, 12px, uppercase */
 .eyebrow {
   color: rgb(var(--color-accent));
+  font-family: theme("fontFamily.mono");
   font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -173,6 +216,22 @@ textarea {
 
 .btn-secondary:hover {
   border-color: rgb(var(--color-accent));
+}
+
+/* Small secondary text action (e.g. "Download" next to "View Resume"). Keeps a 44px tap target. */
+.text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgb(var(--color-muted));
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: rgb(var(--color-accent));
 }
 
 /* ---------- Navbar ---------- */
@@ -353,6 +412,24 @@ textarea {
   display: flex;
   gap: 0.5rem;
   margin-top: auto;
+}
+
+/* Phones: compact two-column cards (16:10 cover image, one-line title, icon links) */
+@media (max-width: 767px) {
+  .project-poster {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-name {
+    margin-block: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  /* The compact card shows icon links instead; the details modal keeps its buttons. */
+  .project-card .project-actions,
+  .project-card-stack {
+    display: none;
+  }
 }
 
 .project-actions a {

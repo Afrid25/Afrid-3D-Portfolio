@@ -33,13 +33,13 @@ export default async function VideoPage() {
       <p className="eyebrow !text-video">Video editing</p>
       {videos.length ? (
         <>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Edits and Shorts.</h1>
+          <h1 className="mt-4">Edits and Shorts.</h1>
           <p className="mt-4 max-w-xl leading-7 text-muted">A selection of my video editing work. Tap a video to play it here.</p>
           <VideoGallery videos={videos} />
         </>
       ) : (
         <>
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">Coming soon.</h1>
+          <h1 className="mt-6">Coming soon.</h1>
           <p className="mt-4 max-w-xl leading-7 text-muted">I’m putting together a showcase of my edits and Shorts. Check back soon.</p>
           <Link href="/#projects" className="btn-primary mt-8 !bg-video hover:!bg-video/85">
             See my web projects

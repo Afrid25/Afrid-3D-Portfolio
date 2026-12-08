@@ -1,6 +1,8 @@
 import { REMOTE_IMAGE_HOSTS } from "./lib/content/images.js"
 import { SITE_URL, VERCEL_PRODUCTION_HOST } from "./lib/data/seo.js"
 
+const RESUME_PATH = "/resume/MD-Afrid-Foisal-Opu-Resume.pdf"
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   images: {
@@ -19,6 +21,10 @@ const nextConfig = {
         destination: `${SITE_URL}/:path*`,
         permanent: true,
       },
+      // Old resume URLs (shared links, search results) → the current PDF. Temporary,
+      // so a future resume file name can take over without browsers caching this.
+      { source: "/cv/:file*", destination: RESUME_PATH, permanent: false },
+      { source: "/resume", destination: RESUME_PATH, permanent: false },
     ]
   },
 }

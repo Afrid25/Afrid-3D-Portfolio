@@ -86,7 +86,7 @@ const Contact = ({ socials = {} }) => {
       >
         <form onSubmit={handleSubmit} className='mx-auto flex w-full max-w-xl flex-col gap-6'>
           <label className='flex flex-col gap-3 text-left'>
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            <span className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">
               Name
             </span>
             <input
@@ -102,7 +102,7 @@ const Contact = ({ socials = {} }) => {
           </label>
 
           <label className='flex flex-col gap-3 text-left'>
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            <span className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">
               Email
             </span>
             <input
@@ -118,7 +118,7 @@ const Contact = ({ socials = {} }) => {
           </label>
 
           <label className='flex flex-col gap-3 text-left'>
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            <span className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">
               Message
             </span>
             <textarea
@@ -154,7 +154,7 @@ const Contact = ({ socials = {} }) => {
         </form>
 
         <div className="mx-auto mt-10 max-w-xl border-t border-border pt-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+          <p className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">
             Follow Me
           </p>
           <div className='mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6'>

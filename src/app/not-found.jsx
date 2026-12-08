@@ -21,7 +21,7 @@ export default async function NotFound() {
     <Navbar resumeUrl={settings?.resumeUrl} showVideoPage={Boolean(settings?.showVideoPage)} />
     <main id="main-content" className="portfolio-wrap flex min-h-[70vh] flex-col items-start justify-center pb-16 pt-32">
       <p className="eyebrow">404</p>
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">Page not found.</h1>
+      <h1 className="mt-6">Page not found.</h1>
       <p className="mt-4 max-w-xl leading-7 text-muted">
         The page you’re looking for doesn’t exist or has moved.
       </p>

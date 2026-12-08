@@ -26,6 +26,10 @@ const config = {
         "on-accent": token("on-accent"),
         video: token("video"),
       },
+      fontFamily: {
+        sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       screens: {
         xs: "450px",
       },

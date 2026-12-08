@@ -33,7 +33,7 @@ lib/
   hooks/         client hooks
   auth*.js, admins.js, db.js, chat.js, shareImage.jsx, ...
 scripts/         seed.mjs + seed-data.json, admin.mjs
-assets/fonts/    Inter Bold for the generated share images (OFL licence included)
+assets/fonts/    Geist Bold for the generated share images (OFL licence included)
 public/          images, certificates, CV, icons, site.webmanifest
 ```
 

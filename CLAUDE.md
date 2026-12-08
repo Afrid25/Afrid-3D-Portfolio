@@ -15,7 +15,7 @@ Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC
 - Next.js 16 App Router, React 19, JavaScript (`.jsx` for components, `.js` for logic). No TypeScript.
 - Tailwind CSS 3 + `src/app/globals.css` (theme tokens live there)
 - framer-motion only in `components/certificates/CertificatesSection.jsx` and the chatbot
-- react-icons for icons, `next/image` for every image, `next/font` for Inter
+- react-icons for icons, `next/image` for every image, `next/font` for Geist (UI) and Geist Mono (eyebrows, tags, stack chips, dates)
 - Contact form: EmailJS from the browser (`NEXT_PUBLIC_EMAILJS_*`)
 - Assistant: `src/app/api/chat/route.js` calls Gemini (model in `lib/chat.js`, `GEMINI_API_KEY` server only). Knowledge is always built on the server by `lib/content/knowledge.js` (database + `lib/knowledge/*.json`), never taken from the browser. The chatbot loads the same knowledge from `/api/knowledge` and falls back to `lib/assistantEngine.js` when the API fails.
 - Database: MongoDB (`MONGODB_URI`, database name in `lib/db-config.js`)
@@ -28,9 +28,9 @@ Only routes (plus `src/proxy.js`, the request middleware) live under `src/`. Eve
 ```
 src/proxy.js        middleware: cookie check in front of /admin and /api/admin (real checks are in lib/auth-guard.js)
 src/app/
-  layout.jsx        root: <html>, Inter, site metadata (buildMetadata)
+  layout.jsx        root: <html>, Geist + Geist Mono, site metadata (buildMetadata)
   globals.css  not-found.jsx
-  favicon.ico  icon.png  apple-icon.png      icons (file conventions)
+  favicon.ico  icon.png  apple-icon.png      photo icons (file conventions)
   sitemap.js  robots.js                       generated from the database
   (site)/           public pages: layout.jsx (navbar, footer, chatbot, tab bar, JSON-LD), page.jsx,
                     opengraph-image.js, video/page.jsx, video/opengraph-image.js
@@ -58,7 +58,7 @@ lib/
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
 scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist)
-assets/fonts/       Inter-Bold.ttf (Latin subset) + OFL.txt, for the share images only
+assets/fonts/       Geist-Bold.ttf + OFL.txt, for the share images only
 public/             images, certificates, CV, icons/, seo/, site.webmanifest, browserconfig.xml
 ```
 
@@ -90,6 +90,7 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 | `--color-on-accent` | `on-accent` | #0b1120 | text/icons on accent (never white on accent) |
 | `--color-video` | `video` | #F5A524 | only on /video |
 
+- Type: Geist for all text, Geist Mono (`font-mono` or `.eyebrow`) for eyebrows, small tags, stack chips and dates. The scale (body 15/16px, line-height 1.6; `h1` clamp(2.25rem, 5vw, 3.75rem)/700; `h2` ~2rem/650) lives in the base layer of `globals.css`: don't put size, weight or tracking classes on page and section headings.
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
@@ -113,7 +114,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 
 - Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
 - Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
-- Icons: `src/app/favicon.ico`, `icon.png` (32), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512).
+- Icons: a face-centred circular crop of the hero photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Regenerate all of them together if the photo changes.
 - JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
 - `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
 

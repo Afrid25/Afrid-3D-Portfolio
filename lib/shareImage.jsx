@@ -23,17 +23,17 @@ const COLORS = {
 export const SHARE_ACCENTS = { site: COLORS.accent, video: COLORS.video }
 
 const PHOTO = { width: 340, height: 452 }
-// Fonts, read once (never fetched at request time). Inter Bold (Latin subset, OFL:
-// assets/fonts/OFL.txt) for the headline; Geist Regular, which ships with next/og,
+// Fonts, read once (never fetched at request time), matching the site: Geist Bold
+// (OFL: assets/fonts/OFL.txt) for the headline; Geist Regular, which ships with next/og,
 // for the rest. Passing any font replaces next/og's default, so both are listed.
-const HEADLINE_FONT = "Inter"
+const HEADLINE_FONT = "Geist"
 const BODY_FONT = "Geist"
-const [interBold, geistRegular] = await Promise.all([
-  readFile(join(process.cwd(), "assets/fonts/Inter-Bold.ttf")),
+const [geistBold, geistRegular] = await Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/Geist-Bold.ttf")),
   readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf")),
 ])
 const FONTS = [
-  { name: HEADLINE_FONT, data: interBold, weight: 700, style: "normal" },
+  { name: HEADLINE_FONT, data: geistBold, weight: 700, style: "normal" },
   { name: BODY_FONT, data: geistRegular, weight: 400, style: "normal" },
 ]
 // Satori renders PNG and JPEG only (no WebP).

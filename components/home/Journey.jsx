@@ -13,9 +13,9 @@ function JourneyCard({ item, index }) {
   const points = toPoints(item.description)
   return (
     <Reveal as="article" delay={index * STAGGER_SECONDS} className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6">
-      {item.period ? <span className="text-xs uppercase tracking-[0.2em] text-muted">{item.period}</span> : null}
+      {item.period ? <span className="text-xs font-mono uppercase tracking-[0.12em] text-muted">{item.period}</span> : null}
       <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-text">{item.title}</h3>
-      <p className="mt-2 text-sm uppercase tracking-[0.2em] text-muted">{item.org}</p>
+      <p className="mt-2 text-sm font-mono uppercase tracking-[0.12em] text-muted">{item.org}</p>
 
       <details className="mt-4 sm:hidden">
         <summary>Details</summary>
