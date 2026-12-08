@@ -37,7 +37,7 @@ export default function About({ settings }) {
                 View Resume
               </a>
             ) : null}
-            {place ? <span className="text-sm uppercase tracking-[0.2em] text-muted">{place}</span> : null}
+            {place ? <span className="text-sm font-mono uppercase tracking-[0.12em] text-muted">{place}</span> : null}
           </div>
 
           {settings.availability ? (
@@ -52,7 +52,7 @@ export default function About({ settings }) {
           <aside className="grid gap-4">
             {highlights.map((item) => (
               <article key={item.label} className="rounded-2xl border border-border bg-surface p-6">
-                <p className="text-sm uppercase tracking-[0.2em] text-muted">{item.label}</p>
+                <p className="text-sm font-mono uppercase tracking-[0.12em] text-muted">{item.label}</p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-text">{item.value}</h3>
                 {item.description ? <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p> : null}
               </article>

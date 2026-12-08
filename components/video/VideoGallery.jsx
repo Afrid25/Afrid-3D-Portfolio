@@ -40,7 +40,7 @@ function VideoCard({ video, onPlay }) {
           </span>
         </span>
         <span className="block p-4">
-          {video.category ? <span className="text-xs font-semibold uppercase tracking-[0.16em] text-video">{video.category}</span> : null}
+          {video.category ? <span className="text-xs font-semibold font-mono uppercase tracking-[0.12em] text-video">{video.category}</span> : null}
           <span className="mt-1 block font-semibold text-text">{video.title}</span>
           {video.description && !isShort ? <span className="mt-1 line-clamp-2 block text-sm text-muted">{video.description}</span> : null}
         </span>
@@ -53,7 +53,7 @@ function VideoGrid({ title, videos, isShort, onPlay }) {
   if (!videos.length) return null
   return (
     <section className="mt-10" aria-label={title}>
-      <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">{title}</h2>
+      <h2 className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">{title}</h2>
       <ul className={`mt-4 grid gap-4 ${isShort ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
         {videos.map((video) => (
           <VideoCard key={video.id} video={video} onPlay={onPlay} />

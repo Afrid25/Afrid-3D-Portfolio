@@ -35,7 +35,7 @@ export default function Skills({ skills = [] }) {
 
       {tiers.map((tier) => (
         <div key={tier.id} className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">{tier.title}</h3>
+          <h3 className="text-sm font-semibold font-mono uppercase tracking-[0.12em] text-muted">{tier.title}</h3>
           <ul className="skills-row mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {tier.items.map((skill, index) => (
               <SkillCard key={skill.id} skill={skill} index={index} />

@@ -43,7 +43,7 @@ const categoryIconMap = {
   "workshops-training": FaShieldAlt,
 }
 
-const pillClass = "inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold uppercase tracking-[0.12em]"
+const pillClass = "inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold font-mono uppercase tracking-[0.12em]"
 const accentPill = `${pillClass} border-accent/40 bg-accent/10 text-accent`
 const mutedPill = `${pillClass} border-border bg-raised text-muted`
 
@@ -74,11 +74,11 @@ function CertificatePreview({ certificate, compact = false }) {
       <div className="flex h-full min-h-[180px] flex-col justify-between overflow-hidden rounded-lg border border-border bg-raised p-5">
         <div className="h-1 w-20 rounded-full bg-accent" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Certificate Record</p>
+          <p className="text-xs font-semibold font-mono uppercase tracking-[0.12em] text-muted">Certificate Record</p>
           <p className="mt-3 text-lg font-black leading-tight text-text">{certificate.title}</p>
           <p className="mt-2 text-sm leading-6 text-muted">{certificate.issuer}</p>
         </div>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">{certificate.badge}</p>
+        <p className="text-xs font-bold font-mono uppercase tracking-[0.12em] text-accent">{certificate.badge}</p>
       </div>
     )
   }
@@ -88,7 +88,7 @@ function CertificatePreview({ certificate, compact = false }) {
       <div className="flex h-full min-h-[180px] flex-col items-center justify-center gap-3 rounded-lg border border-border bg-raised p-5 text-center">
         <FaRegFilePdf className="text-4xl text-accent" aria-hidden="true" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">PDF Certificate</p>
+          <p className="text-xs font-semibold font-mono uppercase tracking-[0.12em] text-muted">PDF Certificate</p>
           <p className="mt-2 text-sm font-semibold text-text">{certificate.title}</p>
         </div>
       </div>
@@ -113,7 +113,7 @@ function CertificateMeta({ certificate }) {
   return (
     <div className="mt-5 grid gap-2 text-xs text-muted sm:grid-cols-2">
       <p>
-        <span className="text-text">Date:</span> {certificate.date}
+        <span className="text-text">Date:</span> <span className="font-mono">{certificate.date}</span>
       </p>
       {certificate.grade ? (
         <p>
@@ -232,7 +232,7 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
             <Icon aria-hidden="true" />
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-muted">Achievement Category</span>
+            <span className="block text-xs font-semibold font-mono uppercase tracking-[0.12em] text-muted">Achievement Category</span>
             <span className="mt-2 block text-2xl font-black leading-tight text-text">{group.title}</span>
             <span className="mt-2 block text-sm leading-6 text-muted">{group.description}</span>
           </span>
@@ -241,7 +241,7 @@ function CategoryAccordionCard({ group, isOpen, onToggle, onOpenCertificate }) {
         <span className="hidden shrink-0 items-center gap-4 sm:flex sm:pl-5">
           <span>
             <span className="block text-right text-3xl font-black text-accent">{count}</span>
-            <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted">Certificates</span>
+            <span className="block text-xs font-bold font-mono uppercase tracking-[0.12em] text-muted">Certificates</span>
           </span>
           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-raised text-text" aria-hidden="true">
             <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.24 }}>
@@ -329,7 +329,7 @@ function CertificateModalBody({ certificate, onClose }) {
         <div className="space-y-3">
           {details.map(([label, value]) => (
             <div key={label} className="rounded-lg border border-border bg-raised p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{label}</p>
+              <p className="text-xs font-semibold font-mono uppercase tracking-[0.12em] text-muted">{label}</p>
               <p className="mt-2 text-sm leading-6 text-text">{value}</p>
             </div>
           ))}

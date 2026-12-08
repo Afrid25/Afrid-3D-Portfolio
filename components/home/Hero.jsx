@@ -20,10 +20,10 @@ export default function Hero({ settings }) {
       <div className="hero-layout portfolio-wrap grid items-center gap-10 pb-10 pt-28 md:grid-cols-[1.6fr_1fr] md:pb-12 md:pt-28">
         <div className="hero-copy">
           <p className="eyebrow">Hi, I’m {greetingName}</p>
-          <h1 id="intro-title" className="mt-6 text-5xl font-semibold tracking-tight sm:text-7xl">
+          <h1 id="intro-title" className="mt-6">
             {settings.name}
           </h1>
-          <p className="mt-4 text-xl text-text sm:text-3xl">{settings.roleLine}</p>
+          <p className="mt-4 text-xl leading-snug text-text sm:text-3xl">{settings.roleLine}</p>
           {settings.location ? <p className="mt-2 text-xs text-muted md:hidden">{settings.location}</p> : null}
           <p className="mt-5 hidden max-w-xl leading-7 text-muted md:block">{settings.heroText}</p>
         </div>
