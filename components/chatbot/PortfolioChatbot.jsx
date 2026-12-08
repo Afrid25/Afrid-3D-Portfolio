@@ -62,23 +62,13 @@ const createMessage = (role, content, actions = [], extras = {}) => ({
   ...extras,
 });
 
-const getContactActions = (profile = {}) => [
-  {
-    label: "WhatsApp",
-    type: "link",
-    value: profile.links?.whatsapp || "https://wa.me/8801849667752",
-  },
-  {
-    label: "Telegram",
-    type: "link",
-    value: profile.links?.telegram || "tg://resolve?phone=8801849667752",
-  },
-  {
-    label: "Email Afrid",
-    type: "link",
-    value: `mailto:${profile.email || "25afridfoisal00@gmail.com"}`,
-  },
-];
+// Contact details come from settings.socials (via /api/knowledge); missing ones are skipped.
+const getContactActions = (profile = {}) =>
+  [
+    { label: "WhatsApp", type: "link", value: profile.links?.whatsapp },
+    { label: "Telegram", type: "link", value: profile.links?.telegram },
+    { label: "Email Afrid", type: "link", value: profile.email ? `mailto:${profile.email}` : "" },
+  ].filter((action) => action.value);
 
 const getActionIcon = (action) => {
   const label = (action.label || "").toLowerCase();

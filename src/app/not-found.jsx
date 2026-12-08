@@ -4,9 +4,12 @@ import Footer from "@/components/footer/Footer"
 import Navbar from "@/components/navbar/Navbar"
 import { getSettings } from "@/lib/content/queries"
 
-export const metadata = {
-  title: "Page not found | MD Afrid Foisal Opu",
-  robots: { index: false, follow: true },
+export async function generateMetadata() {
+  const settings = await getSettings()
+  return {
+    title: settings?.name ? `Page not found | ${settings.name}` : "Page not found",
+    robots: { index: false, follow: true },
+  }
 }
 
 // Shown for any URL that does not match a route

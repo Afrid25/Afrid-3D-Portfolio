@@ -6,10 +6,11 @@ import { getSettings, getVideos } from "@/lib/content/queries"
 
 // Indexed once there is something to show; a "coming soon" page stays out of search.
 export async function generateMetadata() {
-  const videos = await getVideos()
+  const [settings, videos] = await Promise.all([getSettings(), getVideos()])
+  const name = settings?.name
   return {
-    title: "Video Editing | MD Afrid Foisal Opu",
-    description: "Video edits and Shorts by MD Afrid Foisal Opu.",
+    title: name ? `Video Editing | ${name}` : "Video Editing",
+    description: name ? `Video edits and Shorts by ${name}.` : "Video edits and Shorts.",
     alternates: { canonical: "/video" },
     robots: { index: videos.length > 0, follow: true },
   }
