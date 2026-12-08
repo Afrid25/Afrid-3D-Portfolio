@@ -1,0 +1,484 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Theme tokens: the single source of truth.
+  Stored as RGB channels so Tailwind can add opacity (bg-accent/10).
+*/
+:root {
+  color-scheme: dark;
+  --color-bg: 11 17 32; /* #0b1120 */
+  --color-surface: 17 24 39; /* #111827 */
+  --color-raised: 23 32 51; /* #172033 */
+  --color-border: 38 52 73; /* #263449 */
+  --color-text: 248 250 252; /* #f8fafc */
+  --color-muted: 148 163 184; /* #94a3b8 */
+  --color-accent: 56 189 248; /* #38bdf8 */
+  --color-accent-hover: 125 211 252; /* #7dd3fc */
+  --color-on-accent: 11 17 32; /* #0b1120 */
+  --color-video: 245 165 36; /* #F5A524, /video only */
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --updates-period: 24s;
+
+  /* Mobile app layout: bottom tab bar height (0 from 768px) and where the chat button sits */
+  --tabbar-h: 3.5rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --chat-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 0.75rem);
+  --nav-clear: 4.5rem; /* space kept free under the top header */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --tabbar-h: 0px;
+    --chat-bottom: 1.5rem;
+    --nav-clear: 6rem;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+}
+
+html {
+  background: rgb(var(--color-bg));
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--color-accent) / 0.3);
+  color: rgb(var(--color-text));
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-on-accent));
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Lands the section heading below the fixed navbar when jumping to /#id */
+.hash-span {
+  display: block;
+  margin-top: -100px;
+  padding-bottom: 100px;
+}
+
+/* Scroll reveal: server HTML stays visible; only below-the-fold blocks are hidden after hydration */
+.reveal {
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ---------- Layout ---------- */
+
+.portfolio-wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+.eyebrow {
+  color: rgb(var(--color-accent));
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons: exactly two styles ---------- */
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-on-accent));
+}
+
+.btn-primary:hover {
+  background: rgb(var(--color-accent-hover));
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-secondary {
+  border-color: rgb(var(--color-border));
+  background: rgb(var(--color-raised));
+  color: rgb(var(--color-text));
+}
+
+.btn-secondary:hover {
+  border-color: rgb(var(--color-accent));
+}
+
+/* ---------- Navbar ---------- */
+
+.site-nav {
+  inset: 0.75rem 0 auto;
+  margin-inline: auto;
+  width: min(calc(100% - 1.5rem), 70rem);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+  background: rgb(var(--color-surface) / 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  padding-inline: clamp(1.15rem, 3vw, 2.5rem);
+}
+
+.brand {
+  color: rgb(var(--color-text));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+/* Below 768px the navbar is a compact full-width header bar */
+@media (max-width: 767px) {
+  .site-nav {
+    inset: 0 0 auto;
+    width: 100%;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* ---------- Mobile bottom tab bar ---------- */
+
+/* Space so the last content isn't hidden behind the tab bar (public site only) */
+.site-shell {
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+}
+
+.tab-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding-bottom: var(--safe-bottom);
+  border-top: 1px solid rgb(var(--color-border));
+  background: rgb(var(--color-surface) / 0.96);
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- Chat panel ---------- */
+
+.chat-panel {
+  /* viewport minus: bottom offset, launcher button + gap (5rem), header clearance */
+  height: min(720px, calc(var(--chat-height, 100dvh) - var(--chat-bottom) - 5rem - var(--nav-clear)));
+}
+
+/* ---------- Hero ---------- */
+
+/* The "Up next" ticker sits in the hero grid, directly under the links, so it is on the first screen. */
+.hero-layout {
+  grid-template-areas: "copy portrait" "links portrait" "ticker portrait";
+  row-gap: 1.25rem;
+}
+
+.hero-layout .update-strip {
+  grid-area: ticker;
+  align-self: start;
+  margin-bottom: 0;
+}
+
+.hero-copy {
+  grid-area: copy;
+  align-self: end;
+}
+
+.hero-links {
+  grid-area: links;
+  align-self: start;
+}
+
+.portrait-frame {
+  grid-area: portrait;
+  width: min(87%, 20rem);
+  margin: auto;
+}
+
+.portrait-frame img {
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+}
+
+.hero-social {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 9999px;
+  color: rgb(var(--color-text));
+  font-size: 1.2rem;
+}
+
+.hero-social:hover {
+  background: rgb(var(--color-raised));
+  color: rgb(var(--color-accent));
+}
+
+/* ---------- "Up next" ticker ---------- */
+
+.update-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  color: rgb(var(--color-text));
+  font-size: 0.85rem;
+}
+
+.update-strip strong {
+  flex: none;
+  color: rgb(var(--color-accent));
+}
+
+.update-window {
+  flex: 1;
+  overflow: hidden;
+  border-block: 1px solid rgb(var(--color-border));
+  padding-block: 0.7rem;
+}
+
+.update-window span {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: news-scroll var(--updates-period) linear infinite;
+}
+
+.update-strip:hover span,
+.update-strip:focus-within span {
+  animation-play-state: paused;
+}
+
+@keyframes news-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Cards and projects ---------- */
+
+[data-slot="card"] {
+  border-color: rgb(var(--color-border));
+  background: rgb(var(--color-surface));
+}
+
+#main-content {
+  background: rgb(var(--color-bg));
+}
+
+.project-poster {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--color-bg));
+}
+
+.project-name {
+  display: block;
+  margin-block: 0.65rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.project-actions a {
+  flex: 1;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 767px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "copy portrait" "links links" "ticker ticker";
+    gap: 1rem 0.75rem;
+    padding-block: 5.25rem 1.6rem;
+  }
+
+  .hero-copy {
+    align-self: center;
+  }
+
+  .hero-copy .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-copy h1 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.6rem, 6.8vw, 3rem);
+  }
+
+  .hero-copy h1 + p {
+    margin-top: 0.4rem;
+    font-size: clamp(0.95rem, 3vw, 1.35rem);
+  }
+
+  .portrait-frame {
+    max-width: 11rem;
+  }
+}
+
+/* Skills: horizontal snap-scroll row on phones */
+@media (max-width: 767px) {
+  .skills-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  .skills-row > li {
+    flex: 0 0 7.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 639px) {
+  .journey-grid {
+    align-items: start;
+  }
+
+  .journey-grid article {
+    padding: 0.75rem;
+  }
+
+  .journey-grid article > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .journey-grid h3 {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .journey-grid details {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .journey-grid details summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    color: rgb(var(--color-accent));
+    cursor: pointer;
+  }
+
+  .about-panel {
+    padding: 1rem;
+  }
+
+  .about-panel > p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .about-panel > div {
+    margin-top: 0.85rem;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- Reduced motion: no ticker, no reveal, no smooth scroll ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .update-window span {
+    padding: 0;
+    white-space: normal;
+    animation: none;
+  }
+
+  .reveal,
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Set by components/ui/Modal.jsx while a modal is open */
+html.modal-open {
+  overflow: hidden;
+}

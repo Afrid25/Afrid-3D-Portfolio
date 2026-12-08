@@ -1,102 +1,92 @@
-# Afrid 3D Portfolio
+# Afrid Portfolio
 
-Premium developer portfolio for **Md Afrid Foisal Opu**, built to present frontend engineering, product thinking, and polished interactive work in a recruiter-friendly format.
+Personal portfolio of MD Afrid Foisal Opu: CSE student at IIUC, full-stack web developer in progress, founder of Bookeeds and video editor.
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=0b1220)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-React%20Three%20Fiber-000000?logo=three.js&logoColor=white)](https://docs.pmnd.rs/react-three-fiber)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12-0055FF?logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
+Live: [md-afrid-foisal-opu.xyz](https://md-afrid-foisal-opu.xyz)
 
-## Live Demo
+## Stack
 
-**Portfolio:** [afrid-3d-portfolio.vercel.app](https://afrid-3d-portfolio.vercel.app)
+- Next.js 16 (App Router), React 19, JavaScript (no TypeScript)
+- Tailwind CSS 3, with theme tokens as CSS variables in `src/app/globals.css`
+- MongoDB for all site content, edited in a small admin dashboard
+- Better Auth with Google sign-in, limited to an allowlist of admin emails
+- Gemini for the portfolio chatbot (server-side), with a local fallback engine
+- EmailJS for the contact form
+- Deployed on Vercel
 
-## Preview
+## Pages
 
-| Blood For Life | Bookeeds | AI Controller for PC |
-| --- | --- | --- |
-| ![Blood For Life project preview](src/assets/bloodbank.png) | ![Bookeeds project preview](src/assets/bookeeds.png) | ![AI Controller project preview](src/assets/aicontroller.png) |
+- `/`: Hero, Overview, Projects, Journey, Skills, About, Certificates, Testimonials (hidden while empty) and Contact
+- `/video`: video editing gallery. Turned on or off in admin settings; shows "Coming soon" until a video is published.
+- `/admin`: content dashboard (sign-in required)
 
-## What This Portfolio Communicates
+## Folder structure
 
-- Clear frontend/product positioning within the first viewport.
-- Recruiter-ready calls to action for projects, contact, and resume download.
-- Responsive UI with semantic sections, readable hierarchy, and accessible focus states.
-- 3D and motion used as atmosphere, not as visual noise.
-- Project cards that prioritize context, tech stack, source code, and live demos.
+```
+src/proxy.js     request middleware: blocks /admin and /api/admin without a session cookie
+src/app/         routes only: (site) public pages, admin/, api/, sitemap.js, robots.js, icons
+components/      UI by area: home/, video/, certificates/, chatbot/, navbar/, footer/, shared/, ui/, admin/
+lib/
+  content/       MongoDB content: zod schemas, admin form fields, cached queries, writes
+  data/          static config: navigation, admin sections, SEO and JSON-LD builders
+  knowledge/     static chatbot JSON (FAQ, education, experience, achievements, updates)
+  hooks/         client hooks
+  auth*.js, admins.js, db.js, chat.js, shareImage.jsx, ...
+scripts/         seed.mjs + seed-data.json, admin.mjs
+assets/fonts/    Inter Bold for the generated share images (OFL licence included)
+public/          images, certificates, CV, icons, site.webmanifest
+```
 
-## Tech Stack
+`CLAUDE.md` has the full conventions (code style, theme tokens, content rules).
 
-- **Frontend:** React 19, Vite, React Router
-- **3D:** Three.js, React Three Fiber, Drei
-- **Motion:** Framer Motion
-- **Styling:** Tailwind CSS
-- **Forms:** EmailJS
-- **Deployment:** Vercel
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20 or newer
-- npm 10 or newer
-
-### Installation
+## Getting started
 
 ```bash
 npm install
+cp .env.example .env   # then fill in the values
+npm run seed           # first run only: imports the original content
+npm run admin:add -- you@example.com
+npm run dev            # http://localhost:3000
 ```
 
-### Development
+## Environment variables
 
-```bash
-npm run dev
-```
+Names only; see `.env.example` for notes. Never put a secret behind `NEXT_PUBLIC_`.
 
-Open the local URL Vite prints in the terminal, usually `http://localhost:5173`.
+| Name | Where | Purpose |
+|---|---|---|
+| `MONGODB_URI` | server | MongoDB connection (database name is in `lib/db-config.js`) |
+| `BETTER_AUTH_SECRET` | server | Session signing secret |
+| `BETTER_AUTH_URL` | server | Site origin, e.g. `http://localhost:3000` or the production domain |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | server | Optional, comma-separated extra origins (e.g. a preview URL) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | server | Google OAuth for admin sign-in |
+| `GEMINI_API_KEY` | server | Chatbot |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `_TEMPLATE_ID`, `_PUBLIC_KEY`, `_TO_EMAIL`, `_TO_NAME` | browser | Contact form |
 
-### Production Build
+## Scripts
 
-```bash
-npm run build
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint |
+| `npm run seed` | Inserts content from `scripts/seed-data.json` that is missing from the database. Never overwrites edits. |
+| `npm run admin:add -- email` | Adds an email to the admin allowlist |
+| `npm run admin:remove -- email` | Removes it and signs that user out |
+| `npm run admin:list` | Lists admin emails |
 
-### Preview Production Build
+## Editing content
 
-```bash
-npm run preview
-```
+Sign in at `/admin` with an allowlisted Google account. Projects, skills, journey, certificates, testimonials, videos and site settings (profile, hero, ticker, socials, SEO, intro video, video page switch) are all edited there. Every save is validated on the server and refreshes the affected pages.
 
-### Lint
+- Images are not uploaded: use a path under `/public` or an ImgBB direct link (`https://i.ibb.co/...`).
+- Videos: paste a YouTube link, Shorts link or embed code. Only the ID is stored and the title fills in automatically. Add the YouTube upload date so the video is included in structured data.
+- Content changed directly in the database (not through `/admin`) stays cached until it is saved once in `/admin` or the build cache is cleared.
 
-```bash
-npm run lint
-```
+## Deployment (Vercel)
 
-## Project Structure
-
-```text
-src/
-  assets/          Static images and technology icons
-  components/      Portfolio sections and canvas experiences
-  constants/       Site content, navigation, projects, and profile data
-  hoc/             Section wrapper for consistent layout and reveals
-  hooks/           Responsive behavior helpers
-  utils/           Motion variants
-public/
-  cv/              Downloadable resume/CV files
-  desktop_pc/      3D desktop model
-  planet/          3D planet model
-```
-
-## Deployment
-
-The project is configured for Vercel. Build output is generated by Vite, and `vercel.json` adds security and cache headers for public assets.
-
-## Contact
-
-- **Email:** [25afridfoisal00@gmail.com](mailto:25afridfoisal00@gmail.com)
-- **GitHub:** [github.com/Afrid25](https://github.com/Afrid25)
-- **Portfolio:** [afrid-3d-portfolio.vercel.app](https://afrid-3d-portfolio.vercel.app)
+- Add the environment variables above for each environment (Production, Preview).
+- MongoDB Atlas must accept connections from Vercel (Network Access); the build reads the database too.
+- Google OAuth needs `<origin>/api/auth/callback/google` registered for every origin you sign in from. Preview URLs change per deployment, so use a fixed preview domain (or the branch alias) as `BETTER_AUTH_URL` and register that.
+- The production alias `md-afrid-foisal-opu.vercel.app` redirects to the main domain (`next.config.mjs`). Preview URLs are not redirected.
+- Security headers live in `vercel.json`.

@@ -1,0 +1,655 @@
+{
+  "settings": {
+    "name": "MD Afrid Foisal Opu",
+    "alternateNames": [
+      "Afrid",
+      "Opu",
+      "Afrid Opu",
+      "Afrid Foisal Opu",
+      "আফ্রিদ ফয়সাল অপু"
+    ],
+    "roleLine": "Full-Stack Web Developer in Progress · Video Editor",
+    "heroText": "Computer Science and Engineering student at International Islamic University Chittagong (IIUC). I build web apps with React, Next.js, Node.js, Express.js and MongoDB, and I edit videos.",
+    "aboutText": "I am MD AFRID FOISAL OPU, known as Afrid, a Computer Science and Engineering student at International Islamic University Chittagong (IIUC) and a full stack software development learner.\n\nI am interested in web development, artificial intelligence, cyber security, startup building, and open source. I am also the founder of Bookeeds. A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "location": "Chattogram, Bangladesh",
+    "education": "International Islamic University Chittagong (IIUC)",
+    "availability": "Currently learning and building personal projects.",
+    "profileImage": "/seo/afrid-profile.webp",
+    "resumeUrl": "/cv/afrids-cv.pdf",
+    "introVideoYoutubeId": "",
+    "tickerItems": [
+      "Bookeeds development updates",
+      "Portfolio video-editing showcase"
+    ],
+    "socials": {
+      "github": "https://github.com/Afrid25",
+      "linkedin": "https://www.linkedin.com/in/md-afrid-foisal-opu-0474b8307/",
+      "x": "https://x.com/AfridOpu",
+      "facebook": "https://www.facebook.com/share/19xqfVC73z/",
+      "instagram": "https://www.instagram.com/a.f.opu1?igsh=MTVxZjYxb2g1NzM5cg==",
+      "youtube": "https://www.youtube.com/@LifeCodeWithAfrid",
+      "whatsapp": "https://wa.me/8801849667752",
+      "telegram": "https://t.me/+8801849667752",
+      "email": "25afridfoisal00@gmail.com"
+    },
+    "seo": {
+      "title": "MD Afrid Foisal Opu | Full-Stack Web Developer in Progress · Video Editor",
+      "description": "Portfolio of MD Afrid Foisal Opu, Full-Stack Web Developer in Progress · Video Editor. CSE student at IIUC and founder of Bookeeds.",
+      "ogImage": "/seo/afrid-profile.jpg"
+    },
+    "showVideoPage": true,
+    "capabilities": [
+      {
+        "title": "Frontend development",
+        "text": "Responsive React and Next.js interfaces for browsing products and discovering events."
+      },
+      {
+        "title": "Backend development",
+        "text": "Express APIs and MongoDB for creating events, managing registrations and tracking participation."
+      },
+      {
+        "title": "Bookeeds",
+        "text": "A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking."
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Focus",
+        "value": "Frontend & product UI",
+        "description": "Minimal interfaces with clear structure, motion restraint, and strong mobile behavior."
+      },
+      {
+        "label": "Stack",
+        "value": "React, Tailwind, Node.js",
+        "description": "Modern web tooling for responsive experiences and practical full-stack work."
+      },
+      {
+        "label": "Goal",
+        "value": "Useful digital products",
+        "description": "Projects designed to solve real problems while staying clean and performance-aware."
+      }
+    ],
+    "certificateCategories": [
+      {
+        "id": "ai-tech",
+        "title": "AI & Tech Certificates",
+        "description": "Machine learning, AI fluency, prompt engineering, and modern technology learning."
+      },
+      {
+        "id": "tech-activity",
+        "title": "Tech Activity Certificates",
+        "description": "Software career preparation, technical foundations, productivity, and development tools."
+      },
+      {
+        "id": "web-development",
+        "title": "Web Development Achievement",
+        "description": "HTML and web foundations that support front-end development growth."
+      },
+      {
+        "id": "workshops-training",
+        "title": "Workshops & Training",
+        "description": "Structured workshops and training that show discipline, readiness, and continuous learning."
+      },
+      {
+        "id": "cultural-achievement",
+        "title": "Cultural Achievement",
+        "description": "Music, patriotic, folk, and school cultural achievements that show confidence and range."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Rentora",
+      "slug": "rentora",
+      "summary": "An equipment rental platform connecting renters with verified owners. Book excavators, cameras, trucks and more by the day, week or month with secure payments.",
+      "problem": "People who need equipment for a job, such as excavators, cameras, trucks, tractors or sound systems, need a trusted way to find and book it for a short time.",
+      "outcome": "Rentora connects renters with verified equipment owners. Renters browse equipment, book by the day, week or month and pay securely; owners list equipment and manage rentals from a dashboard.",
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Better Auth",
+        "Stripe"
+      ],
+      "image": "/projects/rentora.webp",
+      "liveUrl": "https://rentora-client-one.vercel.app/",
+      "repoUrl": "https://github.com/Afrid25/rentora-client",
+      "status": "live",
+      "featured": true,
+      "order": 0,
+      "published": true
+    },
+    {
+      "title": "Bazar Dor",
+      "slug": "bazar-dor",
+      "summary": "Compare daily prices of essential goods in Bangladesh. Browse categories, sort prices and sign in to see market-by-market comparisons.",
+      "problem": "Shoppers in Bangladesh have no simple way to compare daily prices of essential goods across markets.",
+      "outcome": "Bazar Dor lists daily prices by category, lets users sort them, and shows market-by-market comparisons after sign-in.",
+      "stack": [
+        "Next.js",
+        "React",
+        "MongoDB",
+        "Better Auth"
+      ],
+      "image": "/projects/bazar-dor.webp",
+      "liveUrl": "https://bazar-dor-goem.vercel.app/",
+      "repoUrl": "https://github.com/Afrid25/Bazar-Dor",
+      "status": "live",
+      "featured": true,
+      "order": 1,
+      "published": true
+    },
+    {
+      "title": "Bookeeds",
+      "slug": "bookeeds",
+      "summary": "A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+      "problem": "Students lose time to social media, lack guidance, and have no single place that connects their learning progress with their university.",
+      "outcome": "Bookeeds combines AI mentorship, a professional LinkedIn-style feed instead of an entertainment feed, and university-connected progress tracking.",
+      "stack": [
+        "PHP",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "image": "/projects/bookeeds.webp",
+      "liveUrl": "https://bookofdeeds.great-site.net/",
+      "repoUrl": "https://github.com/Afrid25/BOOK-OF-DEEDS-update-",
+      "status": "in-progress",
+      "featured": true,
+      "order": 2,
+      "published": true
+    },
+    {
+      "title": "ImpactHub",
+      "slug": "impacthub",
+      "summary": "Discover local volunteer events, join an initiative, or organize a community event of your own.",
+      "problem": "People who want to volunteer locally struggle to find events, and organizers need an easy way to publish them.",
+      "outcome": "ImpactHub lets users discover local volunteer events, join an initiative, or organize a community event of their own.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React"
+      ],
+      "image": "/projects/impacthub.webp",
+      "liveUrl": "https://impacthub-frontend-gold.vercel.app/",
+      "repoUrl": "https://github.com/Afrid25/impacthub-client-",
+      "status": "live",
+      "featured": true,
+      "order": 3,
+      "published": true
+    },
+    {
+      "title": "MATVerse Ecommerce",
+      "slug": "matverse-ecommerce",
+      "summary": "A deployed ecommerce marketplace for electronics, fashion, grocery, home, beauty, sports, baby products, and eco-friendly picks.",
+      "problem": "General ecommerce shoppers need a clear way to search products, browse departments, compare items, and move quickly toward cart and profile actions.",
+      "outcome": "MATVerse provides a responsive marketplace experience with department browsing, product search, featured deals, product cards, cart entry points, and profile flows.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind CSS"
+      ],
+      "image": "",
+      "liveUrl": "https://ourshop-flax.vercel.app/",
+      "repoUrl": "https://github.com/Afrid25/ecommerce",
+      "status": "live",
+      "featured": false,
+      "order": 4,
+      "published": true
+    },
+    {
+      "title": "Blood For Life",
+      "slug": "blood-for-life",
+      "summary": "A blood donation platform for donor search, requests, and emergency coordination.",
+      "problem": "Finding blood donors quickly can be difficult during urgent situations.",
+      "outcome": "The platform helps users search donors by blood group and location, request support, and manage emergency response more efficiently.",
+      "stack": [
+        "HTML",
+        "JavaScript",
+        "CSS"
+      ],
+      "image": "",
+      "liveUrl": "https://afrid25.github.io/Blood-Bank-App/",
+      "repoUrl": "https://github.com/Afrid25/Blood-Bank-App",
+      "status": "live",
+      "featured": false,
+      "order": 5,
+      "published": true
+    },
+    {
+      "title": "AI Controller for PC",
+      "slug": "ai-controller-for-pc",
+      "summary": "A hands-free desktop automation prototype using voice commands and AI-assisted workflows.",
+      "problem": "Common desktop actions can be repetitive and slower when users need hands-free control.",
+      "outcome": "A voice-command desktop automation experiment for launching apps, running searches, and handling common computer actions.",
+      "stack": [
+        "Python",
+        "SQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "",
+      "liveUrl": "",
+      "repoUrl": "https://github.com/Afrid25",
+      "status": "live",
+      "featured": false,
+      "order": 6,
+      "published": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "HTML 5",
+      "icon": "/tech/html.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 0
+    },
+    {
+      "name": "CSS 3",
+      "icon": "/tech/css.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 1
+    },
+    {
+      "name": "JavaScript",
+      "icon": "/tech/javascript.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 2
+    },
+    {
+      "name": "TypeScript",
+      "icon": "/tech/typescript.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 3
+    },
+    {
+      "name": "React JS",
+      "icon": "/tech/reactjs.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 4
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "/tech/tailwind.png",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 5
+    },
+    {
+      "name": "Node JS",
+      "icon": "/tech/nodejs.png",
+      "tier": "core",
+      "category": "Backend & Data",
+      "order": 6
+    },
+    {
+      "name": "MongoDB",
+      "icon": "/tech/mongodb.png",
+      "tier": "core",
+      "category": "Backend & Data",
+      "order": 7
+    },
+    {
+      "name": "Three JS",
+      "icon": "/tech/threejs.svg",
+      "tier": "core",
+      "category": "Frontend",
+      "order": 8
+    },
+    {
+      "name": "Git",
+      "icon": "/tech/git.png",
+      "tier": "core",
+      "category": "Tools & Workflow",
+      "order": 9
+    },
+    {
+      "name": "Figma",
+      "icon": "/tech/figma.png",
+      "tier": "familiar",
+      "category": "Design",
+      "order": 10
+    }
+  ],
+  "journey": [
+    {
+      "title": "Founder & Developer",
+      "org": "Bookeeds",
+      "period": "2025 - Present",
+      "description": "Building a student platform with AI mentorship, a professional feed and university-connected progress tracking.\nDesigning core flows in Figma before translating them into responsive React interfaces.\nUsing product thinking to keep the experience purposeful and easy to navigate.",
+      "order": 0
+    },
+    {
+      "title": "Frontend & UI Development",
+      "org": "Independent Projects",
+      "period": "2025 - Present",
+      "description": "Creating responsive portfolio and project interfaces with React, Tailwind, HTML, CSS, and JavaScript.\nImproving spacing, readability, and component structure for cleaner user experiences.\nPracticing reusable UI patterns with a strong focus on mobile responsiveness.",
+      "order": 1
+    },
+    {
+      "title": "AI & Automation Experiments",
+      "org": "Personal Research",
+      "period": "2025 - Present",
+      "description": "Exploring voice-driven and AI-assisted workflows through personal automation projects.\nTesting how natural interaction can improve task flow and reduce friction.\nTurning experiments into working prototypes with practical user-facing outcomes.",
+      "order": 2
+    },
+    {
+      "title": "Cyber Security Exploration",
+      "org": "Independent Study",
+      "period": "2025 - Present",
+      "description": "Studying networking, Linux workflows, and common security concepts alongside development.\nLearning how secure thinking improves product decisions from the start.\nBuilding technical depth that supports more reliable and resilient software.",
+      "order": 3
+    }
+  ],
+  "certificates": [
+    {
+      "legacyId": "anthropic-ai-fluency",
+      "title": "AI Fluency for Students",
+      "shortTitle": "AI Fluency",
+      "issuer": "Anthropic",
+      "issuerDetail": "Makers of Claude AI",
+      "date": "May 30, 2026",
+      "partners": "University College Cork, Ringling College of Art & Design, Higher Education Authority, National Forum",
+      "caption": "Certified in AI Fluency by Anthropic, in collaboration with top global higher education institutions.",
+      "category": "ai-tech",
+      "categoryLabel": "AI & Tech",
+      "badge": "AI Certified",
+      "verified": true,
+      "icon": "brain",
+      "file": "/certificates/cert-01-anthropic-ai-fluency.pdf",
+      "fileType": "pdf",
+      "order": 0,
+      "published": true
+    },
+    {
+      "legacyId": "ai-certificate-01",
+      "title": "AI Certificate 01",
+      "issuer": "Online AI Learning Program",
+      "issuerDetail": "Verified AI certificate added from Afrid's certificate archive",
+      "date": "2026",
+      "caption": "Completed an AI-focused certificate program, strengthening practical understanding of modern AI tools and workflows.",
+      "category": "ai-tech",
+      "categoryLabel": "AI & Tech",
+      "badge": "AI Certificate",
+      "verified": true,
+      "icon": "brain",
+      "file": "/certificates/cert-05-ai-certificate-01.pdf",
+      "fileType": "pdf",
+      "order": 1,
+      "published": true
+    },
+    {
+      "legacyId": "ai-certificate-02",
+      "title": "AI Certificate 02",
+      "issuer": "Online AI Learning Program",
+      "issuerDetail": "Verified AI certificate added from Afrid's certificate archive",
+      "date": "2026",
+      "caption": "Completed an additional AI certificate covering applied AI learning and practical digital productivity.",
+      "category": "ai-tech",
+      "categoryLabel": "AI & Tech",
+      "badge": "AI Certificate",
+      "verified": true,
+      "icon": "brain",
+      "file": "/certificates/cert-06-ai-certificate-02.pdf",
+      "fileType": "pdf",
+      "order": 2,
+      "published": true
+    },
+    {
+      "legacyId": "ai-certificate-03",
+      "title": "AI Certificate 03",
+      "issuer": "Online AI Learning Program",
+      "issuerDetail": "Verified AI certificate added from Afrid's certificate archive",
+      "date": "2026",
+      "caption": "Completed AI training that supports Afrid's growth in AI-assisted development, automation, and problem solving.",
+      "category": "ai-tech",
+      "categoryLabel": "AI & Tech",
+      "badge": "AI Certificate",
+      "verified": true,
+      "icon": "brain",
+      "file": "/certificates/cert-07-ai-certificate-03.pdf",
+      "fileType": "pdf",
+      "order": 3,
+      "published": true
+    },
+    {
+      "legacyId": "ai-certificate-04",
+      "title": "AI Certificate 04",
+      "issuer": "Online AI Learning Program",
+      "issuerDetail": "Verified AI certificate added from Afrid's certificate archive",
+      "date": "2026",
+      "caption": "Completed another AI certificate as part of continuous learning across AI tools, concepts, and applied workflows.",
+      "category": "ai-tech",
+      "categoryLabel": "AI & Tech",
+      "badge": "AI Certificate",
+      "verified": true,
+      "icon": "brain",
+      "file": "/certificates/cert-08-ai-certificate-04.pdf",
+      "fileType": "pdf",
+      "order": 4,
+      "published": true
+    },
+    {
+      "legacyId": "road-to-faang",
+      "title": "Road to FAANG Companies",
+      "shortTitle": "Road to FAANG",
+      "issuer": "IIUC Competitive Programming Society",
+      "issuerDetail": "Endorsed by Arnab Dashgupta, Software Engineer at Google",
+      "date": "March 1, 2025",
+      "venue": "IIUC Central Auditorium",
+      "caption": "Attended a seminar on breaking into top tech companies, led and endorsed by a Google engineer.",
+      "category": "tech-activity",
+      "categoryLabel": "Tech Activity",
+      "badge": "Google-Endorsed",
+      "verified": true,
+      "icon": "code",
+      "file": "/certificates/cert-02-faang-seminar.pdf",
+      "fileType": "pdf",
+      "order": 5,
+      "published": true
+    },
+    {
+      "legacyId": "racdox-hackathon-participant",
+      "title": "RACDOX Hackathon Participant",
+      "issuer": "RACDOX",
+      "issuerDetail": "Hackathon Participation Certificate",
+      "date": "September 15, 2026",
+      "caption": "Successfully participated in the RACDOX Hackathon and demonstrated creativity, technical skill, and teamwork in building innovative solutions.",
+      "category": "tech-activity",
+      "categoryLabel": "Tech Activity",
+      "badge": "Hackathon Participant",
+      "verified": true,
+      "icon": "award",
+      "fileType": "summary",
+      "order": 6,
+      "published": true
+    },
+    {
+      "legacyId": "bteb-computer-office",
+      "title": "National Skill Standard Basic Course - Computer Office Application",
+      "shortTitle": "Office Applications",
+      "issuer": "Bangladesh Technical Education Board, Dhaka",
+      "issuerDetail": "Skill Development Training Center, Kaptai, Rangamati",
+      "date": "Issued January 18, 2023",
+      "duration": "360 hours, Session Jan-Jun 2022",
+      "grade": "A+",
+      "registration": "3001091919",
+      "caption": "Government-certified in Computer Office Application with Grade A+ through 360 hours of structured technical training.",
+      "category": "tech-activity",
+      "categoryLabel": "Software Development",
+      "badge": "A+ Grade",
+      "verified": true,
+      "icon": "desktop",
+      "file": "/certificates/cert-03-bteb-computer-office.jpg",
+      "fileType": "image",
+      "order": 7,
+      "published": true
+    },
+    {
+      "legacyId": "programming-hero-web-engineering-batch-14",
+      "title": "Web Engineering - Programming Hero Batch 14",
+      "shortTitle": "Web Engineering",
+      "issuer": "Programming Hero",
+      "issuerDetail": "AI Driven Full Stack Web Engineer program",
+      "date": "2026",
+      "caption": "Joined Programming Hero Batch 14 for AI-driven full stack web engineering training.",
+      "category": "tech-activity",
+      "categoryLabel": "Web Engineering",
+      "badge": "Batch 14",
+      "verified": true,
+      "icon": "code",
+      "fileType": "summary",
+      "order": 8,
+      "published": true
+    },
+    {
+      "legacyId": "introduction-to-html",
+      "title": "Introduction to HTML",
+      "issuer": "Online Web Development Learning Program",
+      "issuerDetail": "Foundational HTML certificate added from Afrid's certificate archive",
+      "date": "2026",
+      "caption": "Completed an Introduction to HTML certificate, building a stronger foundation in semantic page structure and front-end development.",
+      "category": "web-development",
+      "categoryLabel": "Web Development",
+      "badge": "HTML Certified",
+      "verified": true,
+      "icon": "code",
+      "file": "/certificates/cert-09-introduction-html.pdf",
+      "fileType": "pdf",
+      "order": 9,
+      "published": true
+    },
+    {
+      "legacyId": "vdp-training",
+      "title": "VDP Basic Training",
+      "issuer": "Bangladesh Ansar & Village Defence Party",
+      "issuerDetail": "Government of Bangladesh",
+      "date": "January 10-30, 2025",
+      "location": "Kaptai Upazila, Rangamati",
+      "caption": "Completed government-certified paramilitary civic training, demonstrating discipline, national service commitment, and physical resilience.",
+      "category": "workshops-training",
+      "categoryLabel": "Workshops & Training",
+      "badge": "National Service",
+      "verified": true,
+      "icon": "shield",
+      "file": "/certificates/cert-04-vdp-training.jpg",
+      "fileType": "image",
+      "order": 10,
+      "published": true
+    },
+    {
+      "legacyId": "patriotic-song-third",
+      "title": "Patriotic Song Competition - 3rd Position",
+      "issuer": "Youth Sports and Cultural Competition",
+      "issuerDetail": "Karnaphuli College, Kaptai",
+      "date": "May 20, 2022",
+      "caption": "Placed 3rd in patriotic song, reflecting dedication to Bangladesh's cultural heritage and performing arts.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "3rd Place",
+      "verified": true,
+      "icon": "microphone",
+      "file": "/certificates/patrioticsong_3rd_position.jpg",
+      "fileType": "image",
+      "order": 11,
+      "published": true
+    },
+    {
+      "legacyId": "folk-song-first",
+      "title": "Folk Song Competition - 1st Position",
+      "issuer": "Upazila Education Office, Kaptai",
+      "issuerDetail": "National Education Week 2015",
+      "date": "October 18, 2015",
+      "caption": "Won 1st place in folk song, recognized for vocal performance and traditional Bangladeshi cultural expression.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "1st Place",
+      "verified": true,
+      "icon": "music",
+      "file": "/certificates/folksong_1st_position.jpg",
+      "fileType": "image",
+      "order": 12,
+      "published": true
+    },
+    {
+      "legacyId": "folk-song-second",
+      "title": "Folk Song Competition - 2nd Position",
+      "issuer": "Upazila Education Office, Kaptai",
+      "issuerDetail": "National Education Week 2015",
+      "date": "2015",
+      "caption": "Awarded 2nd place in folk song, showing consistent strength in traditional music performance.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "2nd Place",
+      "verified": true,
+      "icon": "music",
+      "file": "/certificates/folk_song_2nd_position.jpg",
+      "fileType": "image",
+      "order": 13,
+      "published": true
+    },
+    {
+      "legacyId": "academic-singing-first",
+      "title": "Academic Singing Competition - 1st Position",
+      "issuer": "Upazila Education Office, Kaptai",
+      "issuerDetail": "National Education Week 2015",
+      "date": "2015",
+      "caption": "Won 1st place in an academic singing competition, recognizing musical talent at institutional level.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "1st Place",
+      "verified": true,
+      "icon": "award",
+      "file": "/certificates/singing_academic_1st.jpg",
+      "fileType": "image",
+      "order": 14,
+      "published": true
+    },
+    {
+      "legacyId": "youth-cultural-council-merit-2016",
+      "title": "Youth Cultural Council Merit Certificate",
+      "shortTitle": "Cultural Merit",
+      "issuer": "Youth Cultural Council, Bangladesh",
+      "issuerDetail": "Special participation in primary-level music under a youth cultural examination program",
+      "date": "May 20, 2016",
+      "caption": "Recognized for participation and achievement in a youth cultural council examination program focused on national song performance.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "Merit",
+      "verified": true,
+      "icon": "award",
+      "fileType": "summary",
+      "order": 15,
+      "published": true
+    },
+    {
+      "legacyId": "primary-school-cultural-competition-2015",
+      "title": "Primary School Cultural Competition - Folk Song",
+      "shortTitle": "School Folk Song",
+      "issuer": "Kaptai Upazila Shilpakala Academy",
+      "issuerDetail": "Primary school cultural competition, Srijonshil Bangladesh, 2015",
+      "date": "October 15, 2015",
+      "caption": "Earned 2nd position at upazila level in folk music during the 2015 primary school cultural competition.",
+      "category": "cultural-achievement",
+      "categoryLabel": "Cultural Achievement",
+      "badge": "2nd Place",
+      "verified": true,
+      "icon": "music",
+      "fileType": "summary",
+      "order": 16,
+      "published": true
+    }
+  ],
+  "testimonials": [],
+  "videos": []
+}

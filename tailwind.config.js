@@ -1,29 +1,37 @@
+// Colours come from the CSS variables in src/app/globals.css (single source of truth).
+const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`
 
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./src/**/*.{js,jsx}"],
-  mode: "jit",
+const config = {
+  content: ["./src/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./lib/**/*.{js,jsx}"],
   theme: {
+    // Only three radii exist in this design: 8px, 16px and full.
+    borderRadius: {
+      none: "0",
+      DEFAULT: "8px",
+      lg: "8px",
+      "2xl": "16px",
+      full: "9999px",
+    },
     extend: {
       colors: {
-        primary: "#0b1120",
-        secondary: "#94a3b8",
-        tertiary: "#172033",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
-      },
-      boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        bg: token("bg"),
+        surface: token("surface"),
+        raised: token("raised"),
+        border: token("border"),
+        text: token("text"),
+        muted: token("muted"),
+        accent: token("accent"),
+        "accent-hover": token("accent-hover"),
+        "on-accent": token("on-accent"),
+        video: token("video"),
       },
       screens: {
         xs: "450px",
       },
-      backgroundImage: {
-        "hero-pattern": "url('/src/assets/herobg.png')",
-      },
     },
   },
   plugins: [],
-};
+}
 
+export default config

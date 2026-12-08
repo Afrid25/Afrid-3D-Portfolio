@@ -1,0 +1,134 @@
+@AGENTS.md
+
+# Afrid Portfolio
+
+Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC, full-stack web developer in progress, founder of Bookeeds, video editor.
+
+- Live: https://md-afrid-foisal-opu.xyz. The production alias md-afrid-foisal-opu.vercel.app redirects there (308, `next.config.mjs`); preview URLs are not redirected.
+- Hosting: Vercel
+- Home page sections, in order: Hero → Overview → Projects → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
+- `/video`: video gallery from the `videos` collection. Returns 404 when `showVideoPage` is off, shows "Coming soon" and is `noindex` while there are no published videos, and goes live (indexed, in the sitemap, Video tab in the mobile bar) once there is one.
+- `/admin`: content dashboard, Google sign-in limited to an allowlist (see Admin below)
+
+## Stack
+
+- Next.js 16 App Router, React 19, JavaScript (`.jsx` for components, `.js` for logic). No TypeScript.
+- Tailwind CSS 3 + `src/app/globals.css` (theme tokens live there)
+- framer-motion only in `components/certificates/CertificatesSection.jsx` and the chatbot
+- react-icons for icons, `next/image` for every image, `next/font` for Inter
+- Contact form: EmailJS from the browser (`NEXT_PUBLIC_EMAILJS_*`)
+- Assistant: `src/app/api/chat/route.js` calls Gemini (model in `lib/chat.js`, `GEMINI_API_KEY` server only). Knowledge is always built on the server by `lib/content/knowledge.js` (database + `lib/knowledge/*.json`), never taken from the browser. The chatbot loads the same knowledge from `/api/knowledge` and falls back to `lib/assistantEngine.js` when the API fails.
+- Database: MongoDB (`MONGODB_URI`, database name in `lib/db-config.js`)
+- Auth: Better Auth + Google (`lib/auth.js`), sessions stored in MongoDB
+
+## Folder structure (mirrors the Rentora client)
+
+Only routes (plus `src/proxy.js`, the request middleware) live under `src/`. Everything else sits at the repo root. The `@/` alias points to the repo root (`@/components/...`, `@/lib/...`). Never create `src/components` or `src/lib`.
+
+```
+src/proxy.js        middleware: cookie check in front of /admin and /api/admin (real checks are in lib/auth-guard.js)
+src/app/
+  layout.jsx        root: <html>, Inter, site metadata (buildMetadata)
+  globals.css  not-found.jsx
+  favicon.ico  icon.png  apple-icon.png      icons (file conventions)
+  sitemap.js  robots.js                       generated from the database
+  (site)/           public pages: layout.jsx (navbar, footer, chatbot, tab bar, JSON-LD), page.jsx,
+                    opengraph-image.js, video/page.jsx, video/opengraph-image.js
+  admin/            login/, (protected)/ (layout checks the admin, page.jsx, [section]/page.jsx)
+  api/              chat/, knowledge/, auth/[...all]/, admin/{content,settings,me,oembed}/
+components/
+  home/             one file per home section (Hero, Overview, Projects, Journey, Skills, About,
+                    Testimonials, Contact) + IntroVideoButton
+  certificates/     CertificatesSection (accordion, timeline and modal)
+  video/            VideoGallery (filters, grids, player modal)
+  chatbot/          ChatLauncher (lazy loader) + PortfolioChatbot
+  navbar/  footer/  site chrome (Navbar, MobileTabBar, Footer), rendered by the (site) layout
+  shared/           Section, SectionHeading, Reveal
+  ui/               small primitives (Card, Modal, LiteYouTube, YouTubeThumbnail)
+  admin/            admin shell, collection manager, forms, fields/
+lib/
+  content/          MongoDB content: schemas, fields, queries (cached), repo (writes), api, knowledge,
+                    images, youtube, collections, revalidate
+  data/             static config only: navigation, admin sections, SEO constants and JSON-LD builders
+  knowledge/        static chatbot JSON (FAQ, education, experience, achievements, updates, assistant)
+  hooks/            client hooks (useActiveSection)
+  auth.js  auth-client.js  auth-guard.js  admins.js  admin-api.js   admin login and checks
+  db.js  db-config.js                                               MongoDB client
+  shareImage.jsx    1200×630 share cards for the opengraph-image routes
+  chat.js           server helpers for the assistant API
+  assistantEngine.js, portfolioKnowledge.js, styles.js
+scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist)
+assets/fonts/       Inter-Bold.ttf (Latin subset) + OFL.txt, for the share images only
+public/             images, certificates, CV, icons/, seo/, site.webmanifest, browserconfig.xml
+```
+
+## Code style
+
+- In each file, define functions, constants and logic at the top; JSX and design go below.
+- Server components by default. Add `"use client"` only when a file uses state, effects, refs, browser APIs or event handlers.
+- Initial HTML must contain all section text. Never render `opacity: 0` (or hidden text) from the server: use `components/shared/Reveal.jsx`, which only hides below-the-fold blocks after hydration.
+- Content lives in MongoDB (see Content below), not in components or `lib/data`.
+- Images: `next/image` with real `width`/`height` and a correct `sizes`; only the hero portrait gets `priority`. Keep project posters around 800px wide and under 150 KB.
+- In-page links use `/#id` so they work from every route. Sections keep the `hash-span` anchor offset under the fixed navbar.
+- Use named constants instead of magic numbers; no `console.log`.
+- Secrets stay server-only. Never prefix a secret with `NEXT_PUBLIC_`.
+
+## Theme tokens (Midnight Navy)
+
+Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, stored as RGB channels). `tailwind.config.js` reads the same variables, so use the Tailwind names in components (`bg-surface`, `text-muted`, `bg-accent text-on-accent`). No raw hex in components.
+
+| Token | Tailwind | Value | Use |
+|---|---|---|---|
+| `--color-bg` | `bg` | #0b1120 | page background |
+| `--color-surface` | `surface` | #111827 | cards, panels, navbar |
+| `--color-raised` | `raised` | #172033 | inputs, chips, nested panels |
+| `--color-border` | `border` | #263449 | borders, dividers |
+| `--color-text` | `text` | #f8fafc | body text |
+| `--color-muted` | `muted` | #94a3b8 | secondary text |
+| `--color-accent` | `accent` | #38bdf8 | primary actions, active nav, focus ring, key highlights |
+| `--color-accent-hover` | `accent-hover` | #7dd3fc | hover on accent |
+| `--color-on-accent` | `on-accent` | #0b1120 | text/icons on accent (never white on accent) |
+| `--color-video` | `video` | #F5A524 | only on /video |
+
+- Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
+- Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
+- Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
+- Motion: only `Reveal` and the "Up next" ticker. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
+
+## Content (MongoDB)
+
+All site content lives in MongoDB (database `portfolio`) and is edited at `/admin`. Never hard-code content in components or `lib/data`; only layout and static UI text (section headings, button labels) stay in code.
+
+- Collections: `settings` (one doc, `_id: "site"`), `projects`, `skills`, `journey`, `certificates`, `videos`, `testimonials`. Schemas: `lib/content/schemas.js` (zod), used by the admin forms and re-checked on every write.
+- Reads: `lib/content/queries.js` (`unstable_cache` + one tag per collection). Writes: `lib/content/repo.js`, only via the admin API (`src/app/api/admin/content/*`, `/api/admin/settings`), each wrapped in `adminHandler` (admin session, same-origin writes, validation) and followed by `revalidateContent(tag)`.
+- Admin UI: `components/admin/CollectionManager.jsx` + `ContentForm.jsx`, driven by `lib/content/fields.js`. Add a field = schema + field definition + where it renders.
+- Images: no uploads. Image fields take a `/public` path or an ImgBB direct link (`https://i.ibb.co/...`); allowed hosts live in `lib/content/images.js` (also feeds `next.config.mjs`).
+- Videos: store only the 11-character YouTube ID (`lib/content/youtube.js` parses links, Shorts, embed code). Titles auto-fill via `/api/admin/oembed`; thumbnails are YouTube's own. `/video` plays them in a modal; the amber `video` token is used only there.
+- Chatbot: profile (including contact details from `settings.socials`), projects, skills and certificates come from the database (`lib/content/knowledge.js`, served at `/api/knowledge`); FAQ, education, experience, achievements and updates are static JSON in `lib/knowledge/`. No contact details or names are hard-coded in the chatbot.
+- Cache: content is cached with `unstable_cache` tags and only refreshed by `revalidateContent` after an admin write. A change made straight in the database (a script, Atlas) does not show until that tag is revalidated (save the item once in /admin) or the build cache is cleared (`.next/cache`).
+- `npm run seed` imports the original content from `scripts/seed-data.json`. It only inserts missing items, so it never overwrites admin edits.
+- Admins: `npm run admin:add -- email`, `admin:remove`, `admin:list`. The `admins` collection is the allowlist: Better Auth refuses to create a user whose email is not in it, and `lib/auth-guard.js` re-checks the session, role and allowlist on every admin page and API call.
+
+## SEO
+
+- Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
+- Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
+- Icons: `src/app/favicon.ico`, `icon.png` (32), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512).
+- JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
+- `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
+
+## Rules
+
+- Never remove certificates. Every certificate in the `certificates` collection (17 today; originals in `scripts/seed-data.json`) and every file in `public/certificates/` stays.
+- No fake testimonials, reviews, metrics or numbers. Only real, verifiable content.
+- Keep the security headers in `vercel.json`.
+- Never create scratch, temp, audit or clone folders inside the repo (no `.tmp/`, no copies of the project). Use the OS temp dir for throwaway files.
+- Commits: short, natural, human-sounding messages (for example "Add video page placeholder", "Fix contact form focus ring"). No prefixes like `feat:`, no AI attribution.
+
+## Commands
+
+- `npm run dev`: local dev server
+- `npm run build`: production build (must pass before committing)
+- `npm run lint`: ESLint (eslint-config-next)
+
+Environment variables are listed in `.env.example`.

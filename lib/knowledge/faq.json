@@ -1,0 +1,2447 @@
+[
+  {
+    "intent": "personal_identity",
+    "keywords": [
+      "who",
+      "afrid",
+      "introduce",
+      "yourself",
+      "about"
+    ],
+    "answer": "Md Afrid Foisal Opu is a Computer Science and Engineering student at International Islamic University Chittagong (IIUC). He specializes in frontend engineering, product development, AI-assisted workflows, and startup-focused software projects. He is the founder of Bookeeds and maintains this portfolio to showcase projects, skills, and contact information.",
+    "tags": [
+      "identity",
+      "bio"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "keywords": [
+      "goal",
+      "goals",
+      "future",
+      "dream",
+      "vision",
+      "ambition",
+      "plan",
+      "plans",
+      "mission",
+      "purpose"
+    ],
+    "answer": "Afrid's long-term vision is to build technology products that positively impact millions of people. He aims to grow from a student developer into a founder capable of creating globally recognized software platforms and startups, focusing on education, productivity, and AI-assisted developer tools.",
+    "tags": [
+      "goals",
+      "vision"
+    ]
+  },
+  {
+    "intent": "contact",
+    "keywords": [
+      "contact",
+      "reach",
+      "email",
+      "whatsapp",
+      "telegram",
+      "call",
+      "message",
+      "hire",
+      "available"
+    ],
+    "answer": "Fastest contact: WhatsApp/Telegram at +8801849667752. For formal contact or proposals, email 25afridfoisal00@gmail.com. Check the resume download and contact section on the portfolio site for more options.",
+    "tags": [
+      "contact",
+      "communication"
+    ]
+  },
+  {
+    "intent": "education",
+    "keywords": [
+      "iiuc",
+      "university",
+      "study",
+      "college",
+      "degree",
+      "cse",
+      "education"
+    ],
+    "answer": "Afrid is pursuing a Bachelor of Science in Computer Science and Engineering (CSE) at International Islamic University Chittagong (IIUC). His studies complement practical work in web development, system design, and AI experimentation.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "bookeeds_overview",
+    "keywords": [
+      "bookeeds",
+      "bookeeds?",
+      "project bookeeds",
+      "what is bookeeds",
+      "bookeeds startup",
+      "bookeeds founder"
+    ],
+    "answer": "Bookeeds is Afrid's startup project and is still in progress. A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "tags": [
+      "project",
+      "startup"
+    ]
+  },
+  {
+    "intent": "bookeeds_why",
+    "keywords": [
+      "why bookeeds",
+      "reason bookeeds",
+      "why did you build bookeeds",
+      "problem bookeeds solves"
+    ],
+    "answer": "Bookeeds was created because students lose time to social media and lack guidance. It replaces the entertainment feed with a professional, LinkedIn-style feed, adds AI mentorship, and connects learning progress with the student's university.",
+    "tags": [
+      "project",
+      "product-market-fit"
+    ]
+  },
+  {
+    "intent": "founder_info",
+    "keywords": [
+      "founder",
+      "startup",
+      "company",
+      "who founded",
+      "founder of bookeeds"
+    ],
+    "answer": "Afrid is the founder and developer of Bookeeds, a student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking. It is still in progress.",
+    "tags": [
+      "founder",
+      "startup"
+    ]
+  },
+  {
+    "intent": "skills_overview",
+    "keywords": [
+      "skills",
+      "what do you work with",
+      "tech",
+      "technologies",
+      "stack"
+    ],
+    "answer": "Core skills: React, JavaScript, TypeScript, Tailwind CSS, Node.js, Firebase, modern web APIs, 3D on the web (three.js/react-three-fiber), and AI-assisted development workflows including prompt engineering.",
+    "tags": [
+      "skills",
+      "techstack"
+    ]
+  },
+  {
+    "intent": "skill_react",
+    "keywords": [
+      "react",
+      "reactjs",
+      "frontend",
+      "react native?"
+    ],
+    "answer": "Afrid uses React for component-driven UI, combined with Tailwind CSS for rapid styling and maintainable design systems. He builds interactive experiences and uses react-three-fiber for WebGL/3D components in the portfolio.",
+    "tags": [
+      "skills",
+      "react"
+    ]
+  },
+  {
+    "intent": "skill_node",
+    "keywords": [
+      "node",
+      "nodejs",
+      "backend",
+      "server"
+    ],
+    "answer": "For backend work, Afrid uses Node.js and lightweight serverless functions (e.g., Vercel Serverless) for APIs, prototyping features, and integrating AI services.",
+    "tags": [
+      "skills",
+      "backend"
+    ]
+  },
+  {
+    "intent": "ai_projects",
+    "keywords": [
+      "ai",
+      "ai projects",
+      "ai controller",
+      "automation"
+    ],
+    "answer": "Afrid prototyped an AI Controller for PC focused on voice-command automation and workflow shortcuts. He experiments with AI-assisted development and prompt engineering to speed up product iteration.",
+    "tags": [
+      "projects",
+      "ai"
+    ]
+  },
+  {
+    "intent": "availability",
+    "keywords": [
+      "available",
+      "hire",
+      "freelance",
+      "internship",
+      "collaborate",
+      "remote"
+    ],
+    "answer": "Afrid is open to internships, freelance projects, and collaborations that align with product-focused engineering, web apps, and AI-assisted tooling. Contact via email or WhatsApp for availability and rates.",
+    "tags": [
+      "hiring",
+      "availability"
+    ]
+  },
+  {
+    "intent": "location",
+    "keywords": [
+      "location",
+      "where",
+      "based",
+      "city",
+      "country"
+    ],
+    "answer": "Afrid is based in Bangladesh. He is open to remote roles and international collaborations.",
+    "tags": [
+      "contact",
+      "location"
+    ]
+  },
+  {
+    "intent": "portfolio_projects",
+    "keywords": [
+      "projects",
+      "portfolio",
+      "work",
+      "case study",
+      "show me projects"
+    ],
+    "answer": "The portfolio highlights projects like Bookeeds, AI Controller prototypes, and interactive 3D experiences. Each project page includes tech details, role, links, and outcomes.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "resume",
+    "keywords": [
+      "resume",
+      "cv",
+      "download resume",
+      "experience"
+    ],
+    "answer": "You can download Afrid's resume from the resume section of this site. The resume summarizes education, experience, projects, and selected contributions.",
+    "tags": [
+      "contact",
+      "resume"
+    ]
+  },
+  {
+    "intent": "experience",
+    "keywords": [
+      "experience",
+      "worked",
+      "interned",
+      "roles"
+    ],
+    "answer": "Afrid has experience building web apps, prototypes, and startup MVPs. He focuses on frontend engineering, product-driven features, and small backend integrations for APIs and data storage.",
+    "tags": [
+      "experience"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "keywords": [
+      "why cse",
+      "why coding",
+      "when started coding",
+      "inspiration",
+      "biggest challenge"
+    ],
+    "answer": "Afrid chose CSE to blend systems thinking with applied software development. He started coding in high school, was inspired by practical problem-solving and mentorship, and the biggest challenge he's faced is shipping products while balancing full-time study.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "project_deepdive_template",
+    "keywords": [
+      "project details",
+      "case study template",
+      "project deep dive",
+      "how to ask about project"
+    ],
+    "answer": "When asking about a project, try keywords like 'tech stack', 'role', 'problem', 'solution', 'impact', 'future work'. For Bookeeds, ask 'bookeeds tech stack' or 'bookeeds mission' to get focused answers.",
+    "tags": [
+      "help",
+      "usage"
+    ]
+  },
+  {
+    "intent": "collaboration",
+    "keywords": [
+      "collaborate",
+      "partner",
+      "work together",
+      "team up",
+      "contribute"
+    ],
+    "answer": "Afrid welcomes collaborations on product-focused projects, especially in education tech, AI tooling, and web UX. Reach out with a short proposal describing scope, timeline, and budget.",
+    "tags": [
+      "collaboration"
+    ]
+  },
+  {
+    "intent": "github_and_open_source",
+    "keywords": [
+      "github",
+      "open source",
+      "contribute",
+      "repo"
+    ],
+    "answer": "Afrid contributes to small open-source projects and occasionally shares prototypes on GitHub. Check the portfolio links for repository links or request specific code samples by contacting him.",
+    "tags": [
+      "open-source"
+    ]
+  },
+  {
+    "intent": "how_to_contact_for_hire",
+    "keywords": [
+      "hire",
+      "recruit",
+      "job",
+      "position",
+      "apply"
+    ],
+    "answer": "For hiring inquiries, email a concise proposal or job description to 25afridfoisal00@gmail.com and include timeline, compensation, and a contact phone number. For quick screening, use WhatsApp at +8801849667752.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "faq_search_hint",
+    "keywords": [
+      "how to ask",
+      "search faq",
+      "keywords"
+    ],
+    "answer": "Use short keywords when chatting with the bot—e.g., 'react', 'bookeeds tech', 'internship', 'contact email'. The bot matches keywords to intents for fast answers.",
+    "tags": [
+      "help"
+    ]
+  },
+  {
+    "intent": "favorite_language",
+    "keywords": [
+      "favorite language",
+      "fav lang",
+      "language preference"
+    ],
+    "answer": "Favors JavaScript and TypeScript for web development because of ecosystem maturity and rapid iteration.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "coding_style",
+    "keywords": [
+      "coding style",
+      "best practices",
+      "patterns"
+    ],
+    "answer": "Prefers readable, well-tested code with clear component boundaries and small focused functions.",
+    "tags": [
+      "skills",
+      "style"
+    ]
+  },
+  {
+    "intent": "project_bookeeds_stack",
+    "keywords": [
+      "bookeeds tech stack",
+      "bookeeds stack",
+      "bookeeds tech"
+    ],
+    "answer": "The current Bookeeds build uses PHP, JavaScript, HTML and CSS. The live version is at https://bookofdeeds.great-site.net/ and the code is on GitHub at https://github.com/Afrid25/BOOK-OF-DEEDS-update-.",
+    "tags": [
+      "project",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "project_bookeeds_role",
+    "keywords": [
+      "bookeeds role",
+      "what did you do in bookeeds",
+      "bookeeds responsibilities"
+    ],
+    "answer": "Founder and developer: he designs and builds Bookeeds himself. The current version uses PHP, JavaScript, HTML and CSS.",
+    "tags": [
+      "project",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "achievements",
+    "keywords": [
+      "achievements",
+      "awards",
+      "honors"
+    ],
+    "answer": "Includes academic achievements and project milestones; see certificates and achievements JSON files in the knowledge folder.",
+    "tags": [
+      "credentials"
+    ]
+  },
+  {
+    "intent": "certificates",
+    "keywords": [
+      "certificate",
+      "certificates",
+      "course completion"
+    ],
+    "answer": "Certificates and course details are available under the site's knowledge folder; contact for specific verification links.",
+    "tags": [
+      "credentials"
+    ]
+  },
+  {
+    "intent": "courses_taken",
+    "keywords": [
+      "courses",
+      "online courses",
+      "classes"
+    ],
+    "answer": "Focuses on web development, algorithms, data structures, and applied AI courses alongside university curriculum.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "languages_spoken",
+    "keywords": [
+      "languages",
+      "speak",
+      "language"
+    ],
+    "answer": "Fluent in Bengali and English; basic knowledge of regional dialects.",
+    "tags": [
+      "personal"
+    ]
+  },
+  {
+    "intent": "hobbies",
+    "keywords": [
+      "hobby",
+      "hobbies",
+      "interests"
+    ],
+    "answer": "Enjoys reading product design articles, experimenting with small side projects, and 3D graphics experimentation.",
+    "tags": [
+      "personal"
+    ]
+  },
+  {
+    "intent": "side_projects",
+    "keywords": [
+      "side projects",
+      "personal projects",
+      "side hustle"
+    ],
+    "answer": "Maintains several small prototypes and experiments; highlights are linked from the portfolio projects section.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "volunteer_work",
+    "keywords": [
+      "volunteer",
+      "volunteering",
+      "community work"
+    ],
+    "answer": "Occasionally volunteers for community workshops and open-source documentation contributions.",
+    "tags": [
+      "community"
+    ]
+  },
+  {
+    "intent": "teaching",
+    "keywords": [
+      "teaching",
+      "workshop",
+      "mentor"
+    ],
+    "answer": "Runs occasional short workshops on frontend basics and product thinking when time allows.",
+    "tags": [
+      "community",
+      "teaching"
+    ]
+  },
+  {
+    "intent": "references",
+    "keywords": [
+      "references",
+      "referees",
+      "recommendation"
+    ],
+    "answer": "References available on request for formal hiring processes.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "testimonials",
+    "keywords": [
+      "testimonials",
+      "reviews",
+      "client feedback"
+    ],
+    "answer": "Selected testimonials and feedback are shown on relevant project pages or provided on request.",
+    "tags": [
+      "social proof"
+    ]
+  },
+  {
+    "intent": "clients",
+    "keywords": [
+      "clients",
+      "worked with",
+      "customers"
+    ],
+    "answer": "Has worked with individual collaborators and small teams on product-focused prototypes and freelance tasks.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "patents_and_ip",
+    "keywords": [
+      "patent",
+      "intellectual property",
+      "ip"
+    ],
+    "answer": "No public patents; contact for IP-related questions about private or client work.",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "intent": "open_to_relocation",
+    "keywords": [
+      "relocate",
+      "relocation",
+      "move"
+    ],
+    "answer": "Open to remote-first roles; relocation considered for the right opportunity and terms.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "work_samples",
+    "keywords": [
+      "work sample",
+      "portfolio sample",
+      "example code"
+    ],
+    "answer": "Sample links and demos are available per project page; request runnable examples by contacting via email.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "availability_hours",
+    "keywords": [
+      "hours",
+      "availability hours",
+      "time zone"
+    ],
+    "answer": "Availability varies with academic schedule; typically evenings and weekends (UTC+6 timezone). Specify preferred times when inquiring.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "preferred_communication",
+    "keywords": [
+      "message",
+      "chat",
+      "email preferred",
+      "contact method"
+    ],
+    "answer": "For quick chats use WhatsApp/Telegram; for formal proposals use email with a concise brief.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "notable_publications",
+    "keywords": [
+      "publication",
+      "blog",
+      "articles"
+    ],
+    "answer": "Occasional blog posts and project write-ups appear in the portfolio; reach out for links to specific posts.",
+    "tags": [
+      "content"
+    ]
+  },
+  {
+    "intent": "education_projects",
+    "keywords": [
+      "university project",
+      "final year project",
+      "capstone"
+    ],
+    "answer": "Academic projects focus on applied systems and web apps; highlights included in the portfolio when relevant.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "preferred_frameworks",
+    "keywords": [
+      "frameworks",
+      "libraries",
+      "favorite libs"
+    ],
+    "answer": "Common picks: React, Vite, Tailwind, Firebase, and small utility libraries to keep bundles minimal.",
+    "tags": [
+      "techstack"
+    ]
+  },
+  {
+    "intent": "communication_expectation",
+    "keywords": [
+      "response time",
+      "reply",
+      "how fast"
+    ],
+    "answer": "Responses within 24–72 hours for emails; faster on messaging apps depending on availability.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "next_steps",
+    "keywords": [
+      "next step",
+      "how to work with you",
+      "start project"
+    ],
+    "answer": "Start by emailing a 1-paragraph brief with goals and timeline; a quick call can follow to align expectations.",
+    "tags": [
+      "hiring",
+      "collaboration"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "Why did he choose CSE?",
+    "keywords": [
+      "why did he choose cse?",
+      "choosing cse",
+      "why cse"
+    ],
+    "answer": "He chose CSE because it blends theory with practical software development, allowing him to build real products while studying systems and algorithms.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "When did he start coding?",
+    "keywords": [
+      "when did he start coding?",
+      "started coding",
+      "coding start"
+    ],
+    "answer": "He started coding in high school, building small web projects and automations that sparked a passion for development.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "What inspired him to start development?",
+    "keywords": [
+      "what inspired him to start development?",
+      "inspired",
+      "start development"
+    ],
+    "answer": "He was inspired by solving problems with software and seeing how digital tools can improve everyday student workflows.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "What motivates him daily?",
+    "keywords": [
+      "what motivates him daily?",
+      "motivates",
+      "daily motivation"
+    ],
+    "answer": "He is motivated by product impact, learning new technologies, and turning ideas into useful tools for learners and teams.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "What drives him as a developer?",
+    "keywords": [
+      "what drives him as a developer?",
+      "drives",
+      "developer",
+      "motivation"
+    ],
+    "answer": "He is driven by building practical apps, improving learner experience, and exploring AI-enhanced workflows.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "Does he like solving real problems?",
+    "keywords": [
+      "does he like solving real problems?",
+      "real problems",
+      "solve problems"
+    ],
+    "answer": "Yes, he prefers projects that solve real student or productivity problems rather than just experimental code.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "How does he balance study and projects?",
+    "keywords": [
+      "how does he balance study and projects?",
+      "balance",
+      "study",
+      "projects"
+    ],
+    "answer": "He balances study and projects by prioritizing weekly goals, using project planning, and keeping experiments small and focused.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "What is his biggest challenge?",
+    "keywords": [
+      "what is his biggest challenge?",
+      "biggest challenge",
+      "challenge"
+    ],
+    "answer": "Balancing full-time university studies with product development and learning new tech has been his biggest challenge.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "What is his personal mission?",
+    "keywords": [
+      "what is his personal mission?",
+      "personal mission",
+      "mission"
+    ],
+    "answer": "His mission is to build student-focused technology products that make learning more intentional and efficient.",
+    "tags": [
+      "story"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "What are his career goals?",
+    "keywords": [
+      "what are his career goals?",
+      "career goals",
+      "long term"
+    ],
+    "answer": "He aims to grow into a founder-engineer building scalable education and productivity platforms.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "Where does he see himself in 5 years?",
+    "keywords": [
+      "where does he see himself in 5 years?",
+      "5 years",
+      "future"
+    ],
+    "answer": "In five years, he sees himself leading a product team or running a startup building meaningful learning products.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "What is his long-term vision?",
+    "keywords": [
+      "what is his long-term vision?",
+      "long-term vision",
+      "vision"
+    ],
+    "answer": "His long-term vision is to reach learners worldwide with products that reduce distraction and increase focus.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "Does he want to start a company?",
+    "keywords": [
+      "does he want to start a company?",
+      "start a company",
+      "startup ambition"
+    ],
+    "answer": "Yes, he wants to build startups that evolve from practical student solutions into sustainable businesses.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "What is his ambition?",
+    "keywords": [
+      "what is his ambition?",
+      "ambition"
+    ],
+    "answer": "His ambition is to impact millions by combining strong engineering with thoughtful product direction.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "Why should I hire him?",
+    "keywords": [
+      "why should i hire him?",
+      "why should i hire",
+      "hire him"
+    ],
+    "answer": "Hire him for his product mindset, fast frontend prototyping skills, and ability to turn student problems into polished web experiences.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "What is his uniqueness?",
+    "keywords": [
+      "what is his uniqueness?",
+      "uniqueness",
+      "unique",
+      "what makes him unique"
+    ],
+    "answer": "His uniqueness comes from combining student-centered product thinking with AI-assisted web development and 3D presentation skills.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "How quickly can he deliver a prototype?",
+    "keywords": [
+      "how quickly can he deliver a prototype?",
+      "deliver prototype",
+      "prototype speed"
+    ],
+    "answer": "He can deliver a workable prototype quickly by using React, Tailwind, and serverless integrations to prove product ideas fast.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "What makes his portfolio strong?",
+    "keywords": [
+      "what makes his portfolio strong?",
+      "strong portfolio",
+      "portfolio strength"
+    ],
+    "answer": "His portfolio is strong because it focuses on real project narratives, startup thinking, and practical outcomes rather than only UI screenshots.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "Why choose him over others?",
+    "keywords": [
+      "why choose him over others?",
+      "choose him",
+      "why him"
+    ],
+    "answer": "Choose him for a developer who also thinks like a founder and prioritizes product clarity, speed, and learning from user feedback.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "How can I contact him?",
+    "keywords": [
+      "how can i contact him?",
+      "contact him",
+      "contact"
+    ],
+    "answer": "Contact him by WhatsApp or Telegram at +8801849667752, or email 25afridfoisal00@gmail.com.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Is he available for freelance work?",
+    "keywords": [
+      "is he available for freelance work?",
+      "freelance",
+      "available for freelance"
+    ],
+    "answer": "Yes, he is open to freelance work for meaningful web and startup projects, depending on schedule and scope.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Can I hire him remotely?",
+    "keywords": [
+      "can i hire him remotely?",
+      "remote",
+      "hire remotely"
+    ],
+    "answer": "Yes, remote collaboration is welcome, especially for clear asynchronous communication and scope alignment.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "What is the best way to reach him?",
+    "keywords": [
+      "what is the best way to reach him?",
+      "best way",
+      "reach him"
+    ],
+    "answer": "The best way is WhatsApp/Telegram for quick conversations and email for formal proposals.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Does he accept internships?",
+    "keywords": [
+      "does he accept internships?",
+      "internships",
+      "internship"
+    ],
+    "answer": "He is open to internship opportunities, especially those that involve product development experience.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "Where does he study?",
+    "keywords": [
+      "where does he study?",
+      "where study",
+      "university"
+    ],
+    "answer": "He studies Computer Science and Engineering (CSE) at International Islamic University Chittagong, IIUC.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "What degree is he pursuing?",
+    "keywords": [
+      "what degree is he pursuing?",
+      "degree pursuing",
+      "degree"
+    ],
+    "answer": "He is pursuing a Bachelor of Science in Computer Science and Engineering.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "What is his major?",
+    "keywords": [
+      "what is his major?",
+      "major",
+      "cse"
+    ],
+    "answer": "His major is Computer Science and Engineering, with a focus on software, systems, and web development.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "Is he a university student?",
+    "keywords": [
+      "is he a university student?",
+      "university student",
+      "student"
+    ],
+    "answer": "Yes, he is currently a university student at IIUC balancing academics and product work.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "What does he study in CSE?",
+    "keywords": [
+      "what does he study in cse?",
+      "study in cse",
+      "cse subjects"
+    ],
+    "answer": "He studies software engineering, data structures, algorithms, databases, and applied AI concepts as part of CSE.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "skill_js",
+    "question": "Does he use JavaScript?",
+    "keywords": [
+      "does he use javascript?",
+      "javascript",
+      "js"
+    ],
+    "answer": "Yes, he uses JavaScript for most frontend and application logic, often paired with TypeScript.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_ts",
+    "question": "Does he use TypeScript?",
+    "keywords": [
+      "does he use typescript?",
+      "typescript",
+      "ts"
+    ],
+    "answer": "He uses TypeScript for improved type safety, maintainability, and developer experience on larger features.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_react",
+    "question": "Does he work with React?",
+    "keywords": [
+      "does he work with react?",
+      "react",
+      "reactjs"
+    ],
+    "answer": "He builds UI with React, creating component-based interfaces and reusable patterns for web apps.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_tailwind",
+    "question": "Does he use Tailwind?",
+    "keywords": [
+      "does he use tailwind?",
+      "tailwind",
+      "tailwindcss"
+    ],
+    "answer": "Yes, Tailwind CSS is his preferred styling framework for rapid, consistent UI development.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_node",
+    "question": "Does he use Node.js?",
+    "keywords": [
+      "does he use node.js?",
+      "node",
+      "nodejs"
+    ],
+    "answer": "He uses Node.js for backend logic, serverless APIs, and build tooling integration.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_firebase",
+    "question": "Does he know Firebase?",
+    "keywords": [
+      "does he know firebase?",
+      "firebase",
+      "firestore"
+    ],
+    "answer": "He uses Firebase for authentication, real-time data sync, and cloud functions in prototypes.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_html",
+    "question": "Is HTML one of his skills?",
+    "keywords": [
+      "is html one of his skills?",
+      "html"
+    ],
+    "answer": "He uses HTML semantics carefully to structure accessible web interfaces.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_css",
+    "question": "Does he know CSS?",
+    "keywords": [
+      "does he know css?",
+      "css"
+    ],
+    "answer": "He uses CSS and modern utility-first styling to create responsive, polished layouts.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_nextjs",
+    "question": "Does he use Next.js?",
+    "keywords": [
+      "does he use next.js?",
+      "nextjs",
+      "next"
+    ],
+    "answer": "He can use Next.js for server-rendered pages and optimized React apps when the project needs it.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_vite",
+    "question": "Does he use Vite?",
+    "keywords": [
+      "does he use vite?",
+      "vite"
+    ],
+    "answer": "He likes Vite for fast local development and simple build configuration.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_javascript",
+    "question": "What JavaScript experience does he have?",
+    "keywords": [
+      "what javascript experience does he have?",
+      "javascript experience",
+      "js experience"
+    ],
+    "answer": "He has experience building interactive web apps, dashboards, and prototype UI components with JavaScript.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_frontend",
+    "question": "Is he a frontend developer?",
+    "keywords": [
+      "is he a frontend developer?",
+      "frontend developer",
+      "frontend"
+    ],
+    "answer": "He is a frontend-focused engineer who also understands backend integration and product design tradeoffs.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_backend",
+    "question": "Can he do backend work?",
+    "keywords": [
+      "can he do backend work?",
+      "backend work",
+      "backend"
+    ],
+    "answer": "He can prototype backend logic and APIs using Node.js and serverless functions, especially for product MVPs.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_database",
+    "question": "Does he know databases?",
+    "keywords": [
+      "does he know databases?",
+      "database",
+      "databases"
+    ],
+    "answer": "He works with databases like Firestore and understands basic data modeling and persistence for apps.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "skill_analytics",
+    "question": "Does he implement analytics?",
+    "keywords": [
+      "does he implement analytics?",
+      "analytics"
+    ],
+    "answer": "Yes, he adds lightweight analytics to measure feature impact while being mindful of privacy.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "project_count",
+    "question": "How many projects has he completed?",
+    "keywords": [
+      "how many projects has he completed?",
+      "how many projects",
+      "projects completed"
+    ],
+    "answer": "He has completed multiple portfolio projects across productivity, AI, and 3D web experiences, showcasing both product thinking and frontend execution.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "project_focus",
+    "question": "What kinds of projects does he build?",
+    "keywords": [
+      "what kinds of projects does he build?",
+      "kinds of projects",
+      "types of projects"
+    ],
+    "answer": "He builds student-focused products, AI prototypes, productivity apps, and interactive web experiences.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "project_best",
+    "question": "What is his best project?",
+    "keywords": [
+      "what is his best project?",
+      "best project",
+      "strongest project"
+    ],
+    "answer": "His best project is Bookeeds, a student productivity platform with a strong focus on goals, resources, and distraction-free workflows.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "project_approach",
+    "question": "How does he approach project work?",
+    "keywords": [
+      "how does he approach project work?",
+      "approach project",
+      "project approach"
+    ],
+    "answer": "He starts with a problem, validates with a prototype, and iterates based on early feedback and usability.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "project_problem",
+    "question": "What problem does Bookeeds solve?",
+    "keywords": [
+      "what problem does bookeeds solve?",
+      "problem bookeeds solves",
+      "bookeeds problem"
+    ],
+    "answer": "Bookeeds solves the problem of students losing focus in noisy online spaces by giving them a dedicated productivity and resource hub.",
+    "tags": [
+      "projects",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "project_vision",
+    "question": "What is the vision behind Bookeeds?",
+    "keywords": [
+      "what is the vision behind bookeeds?",
+      "vision behind bookeeds",
+      "bookeeds vision"
+    ],
+    "answer": "The vision is to build a student-first platform that turns study habits into measurable progress rather than endless scrolling.",
+    "tags": [
+      "projects",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "project_users",
+    "question": "Who is Bookeeds for?",
+    "keywords": [
+      "who is bookeeds for?",
+      "bookeeds users",
+      "who uses bookeeds"
+    ],
+    "answer": "Bookeeds is designed for students, learners, and anyone who needs structure and goal clarity in their study routine.",
+    "tags": [
+      "projects",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "project_tech",
+    "question": "What tech is used in Bookeeds?",
+    "keywords": [
+      "what tech is used in bookeeds?",
+      "bookeeds tech",
+      "bookeeds technology"
+    ],
+    "answer": "Bookeeds uses a modern web stack with React, Tailwind CSS, and serverless backend patterns for fast, maintainable development.",
+    "tags": [
+      "projects",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "project_future",
+    "question": "What is the future of Bookeeds?",
+    "keywords": [
+      "what is the future of bookeeds?",
+      "future bookeeds",
+      "bookeeds future"
+    ],
+    "answer": "Future plans include richer habit tracking, improved study workflows, and smarter resource recommendations for learners.",
+    "tags": [
+      "projects",
+      "bookeeds"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "How should I start working with him?",
+    "keywords": [
+      "how should i start working with him?",
+      "start working",
+      "work with him"
+    ],
+    "answer": "Begin by sending a short project brief or problem statement via email; he will respond with feasibility thoughts and next steps.",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "What is his preferred communication style?",
+    "keywords": [
+      "what is his preferred communication style?",
+      "communication style",
+      "preferred communication"
+    ],
+    "answer": "Prefers concise messages, starting with the problem, goals, and expected timeline, then follow-up calls if needed.",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "Does he deliver on time?",
+    "keywords": [
+      "does he deliver on time?",
+      "deliver on time",
+      "deadline"
+    ],
+    "answer": "He aims to deliver work on time by setting clear milestones and keeping communication transparent throughout the project.",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "Does he work with startups?",
+    "keywords": [
+      "does he work with startups?",
+      "work with startups",
+      "startups"
+    ],
+    "answer": "Yes, he enjoys working with startups and early-stage products that need fast iteration and product clarity.",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "Can he improve existing products?",
+    "keywords": [
+      "can he improve existing products?",
+      "improve existing",
+      "existing product"
+    ],
+    "answer": "He can help improve existing products by reviewing UX, refactoring interfaces, and adding user-focused features.",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "Generated question 279 for personal_story?",
+    "keywords": [
+      "personal_story",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "personal_story"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "Generated question 280 for career_goal?",
+    "keywords": [
+      "career_goal",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "career_goal"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "Generated question 281 for hiring?",
+    "keywords": [
+      "hiring",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Generated question 282 for contact?",
+    "keywords": [
+      "contact",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "Generated question 283 for education?",
+    "keywords": [
+      "education",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "skills",
+    "question": "Generated question 284 for skills?",
+    "keywords": [
+      "skills",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "projects",
+    "question": "Generated question 285 for projects?",
+    "keywords": [
+      "projects",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "Generated question 287 for faq_general?",
+    "keywords": [
+      "faq_general",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "faq_general"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "Generated question 288 for personal_story?",
+    "keywords": [
+      "personal_story",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "personal_story"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "Generated question 289 for career_goal?",
+    "keywords": [
+      "career_goal",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "career_goal"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "Generated question 290 for hiring?",
+    "keywords": [
+      "hiring",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Generated question 291 for contact?",
+    "keywords": [
+      "contact",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "education",
+    "question": "Generated question 292 for education?",
+    "keywords": [
+      "education",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "intent": "skills",
+    "question": "Generated question 293 for skills?",
+    "keywords": [
+      "skills",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "intent": "projects",
+    "question": "Generated question 294 for projects?",
+    "keywords": [
+      "projects",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "projects"
+    ]
+  },
+  {
+    "intent": "faq_general",
+    "question": "Generated question 296 for faq_general?",
+    "keywords": [
+      "faq_general",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "faq_general"
+    ]
+  },
+  {
+    "intent": "personal_story",
+    "question": "Generated question 297 for personal_story?",
+    "keywords": [
+      "personal_story",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "personal_story"
+    ]
+  },
+  {
+    "intent": "career_goal",
+    "question": "Generated question 298 for career_goal?",
+    "keywords": [
+      "career_goal",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "career_goal"
+    ]
+  },
+  {
+    "intent": "hiring",
+    "question": "Generated question 299 for hiring?",
+    "keywords": [
+      "hiring",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "contact",
+    "question": "Generated question 300 for contact?",
+    "keywords": [
+      "contact",
+      "afrid"
+    ],
+    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
+    "tags": [
+      "contact"
+    ]
+  },
+  {
+    "intent": "founder_story",
+    "question": "What company did he found?",
+    "keywords": [
+      "company",
+      "founded",
+      "founder"
+    ],
+    "answer": "He founded Bookeeds, which is still in progress. A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "tags": [
+      "founder",
+      "startup"
+    ]
+  },
+  {
+    "intent": "startup_identity",
+    "question": "Is Bookeeds a startup?",
+    "keywords": [
+      "bookeeds",
+      "startup",
+      "startup status"
+    ],
+    "answer": "Yes, Bookeeds is Afrid's startup project. It is in progress: a student platform with AI mentorship, a professional feed and university-connected progress tracking.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_role",
+    "question": "What is his role in Bookeeds?",
+    "keywords": [
+      "role",
+      "bookeeds",
+      "founder role"
+    ],
+    "answer": "He is the founder and developer of Bookeeds.",
+    "tags": [
+      "founder",
+      "product"
+    ]
+  },
+  {
+    "intent": "founder_motivation",
+    "question": "Why did he start Bookeeds?",
+    "keywords": [
+      "why",
+      "bookeeds",
+      "started"
+    ],
+    "answer": "He started Bookeeds because students lose time to social media and lack guidance. Bookeeds answers that with AI mentorship, a professional feed and university-connected progress tracking.",
+    "tags": [
+      "founder",
+      "motivation"
+    ]
+  },
+  {
+    "intent": "founder_experience",
+    "question": "What makes him a startup founder?",
+    "keywords": [
+      "startup founder",
+      "founder qualities",
+      "entrepreneur"
+    ],
+    "answer": "Bookeeds is his first startup project and is still in progress. Alongside it he has built web apps such as Rentora, Bazar Dor and ImpactHub.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "founder_strength",
+    "question": "What makes him unique as a founder?",
+    "keywords": [
+      "unique",
+      "founder",
+      "different"
+    ],
+    "answer": "He builds what he designs: full-stack web apps with React, Next.js, Node.js and MongoDB, plus Bookeeds as his own product idea.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "founder_decision",
+    "question": "What problem is he solving with Bookeeds?",
+    "keywords": [
+      "problem",
+      "bookeeds",
+      "solving"
+    ],
+    "answer": "Bookeeds addresses social-media misuse and missing guidance for students: a professional feed instead of an entertainment feed, AI mentorship, and progress tracking connected to the university.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "product_stage",
+    "question": "What stage is Bookeeds in?",
+    "keywords": [
+      "stage",
+      "bookeeds",
+      "early stage",
+      "beta"
+    ],
+    "answer": "Bookeeds is in early-stage development with a focus on validating the core student productivity experience and gathering user feedback.",
+    "tags": [
+      "product",
+      "startup"
+    ]
+  },
+  {
+    "intent": "company_goal",
+    "question": "What are his goals for the company?",
+    "keywords": [
+      "company goals",
+      "startup goals",
+      "future plans"
+    ],
+    "answer": "His goals include building a helpful student platform, scaling the product responsibly, and turning it into a sustainable education startup.",
+    "tags": [
+      "goals",
+      "startup"
+    ]
+  },
+  {
+    "intent": "product_philosophy",
+    "question": "What is his product philosophy?",
+    "keywords": [
+      "product philosophy",
+      "product thinking",
+      "vision"
+    ],
+    "answer": "He believes in solving one clear student problem well, shipping fast prototypes, and iterating based on real user feedback.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "business_model",
+    "question": "How does Bookeeds plan to make revenue?",
+    "keywords": [
+      "business model",
+      "revenue",
+      "monetize"
+    ],
+    "answer": "The plan is to explore value-added student features, premium tools, or partnerships once the product resonates with its target users.",
+    "tags": [
+      "startup",
+      "business"
+    ]
+  },
+  {
+    "intent": "funding_interest",
+    "question": "Is he looking for investors?",
+    "keywords": [
+      "investors",
+      "funding",
+      "raise capital"
+    ],
+    "answer": "He is open to talking with investors who understand student productivity and early-stage product growth.",
+    "tags": [
+      "startup",
+      "funding"
+    ]
+  },
+  {
+    "intent": "team_structure",
+    "question": "Does he have a team or co-founder?",
+    "keywords": [
+      "team",
+      "co-founder",
+      "cofounder"
+    ],
+    "answer": "He is currently leading the product independently and is open to collaborating with complementary team members or partners.",
+    "tags": [
+      "team"
+    ]
+  },
+  {
+    "intent": "founder_skills",
+    "question": "What founder skills does he bring?",
+    "keywords": [
+      "founder skills",
+      "skills",
+      "leadership"
+    ],
+    "answer": "Full-stack web development (React, Next.js, Node.js, Express, MongoDB) and product thinking for Bookeeds.",
+    "tags": [
+      "founder",
+      "skills"
+    ]
+  },
+  {
+    "intent": "launch_strategy",
+    "question": "What is his startup launch strategy?",
+    "keywords": [
+      "launch strategy",
+      "go to market",
+      "launch"
+    ],
+    "answer": "He focuses on validating core workflows with early users, iterating quickly, and building a product that students find genuinely useful.",
+    "tags": [
+      "startup",
+      "strategy"
+    ]
+  },
+  {
+    "intent": "value_proposition",
+    "question": "What value does his company provide?",
+    "keywords": [
+      "value proposition",
+      "provide",
+      "value"
+    ],
+    "answer": "The value is a distraction-minimizing student environment with tools for goals, tasks, and resource discovery.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "founder_mindset",
+    "question": "What is his mindset as a founder?",
+    "keywords": [
+      "mindset",
+      "founder",
+      "entrepreneur"
+    ],
+    "answer": "Keep the product simple, focus on a clear student problem, and build it step by step.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "startup_experience",
+    "question": "Does he have startup experience?",
+    "keywords": [
+      "startup experience",
+      "experience"
+    ],
+    "answer": "Bookeeds is his first startup project. It is in progress and not launched commercially yet.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "user_validation",
+    "question": "How does he validate his product ideas?",
+    "keywords": [
+      "validate",
+      "product ideas",
+      "feedback"
+    ],
+    "answer": "He validates ideas with early user feedback, quick prototypes, and testing whether students find features immediately useful.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "growth_focus",
+    "question": "What growth channel does he prefer?",
+    "keywords": [
+      "growth channel",
+      "marketing",
+      "acquisition"
+    ],
+    "answer": "He prefers organic growth through word-of-mouth, student communities, and practical product value rather than aggressive ads.",
+    "tags": [
+      "growth"
+    ]
+  },
+  {
+    "intent": "impact_measure",
+    "question": "How does he measure impact?",
+    "keywords": [
+      "measure impact",
+      "impact",
+      "metrics"
+    ],
+    "answer": "He measures impact by student engagement, feature adoption, and whether the platform helps students stay focused longer.",
+    "tags": [
+      "product",
+      "metrics"
+    ]
+  },
+  {
+    "intent": "founder_accountability",
+    "question": "How does he handle responsibility as a founder?",
+    "keywords": [
+      "responsibility",
+      "accountability",
+      "founder"
+    ],
+    "answer": "He is responsible for Bookeeds end to end: product decisions and development.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "startup_direction",
+    "question": "What direction is Bookeeds heading?",
+    "keywords": [
+      "direction",
+      "bookeeds",
+      "future"
+    ],
+    "answer": "Next steps for Bookeeds: AI mentorship, the professional LinkedIn-style feed, and progress tracking connected to universities.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_values",
+    "question": "What values guide his startup?",
+    "keywords": [
+      "values",
+      "startup values",
+      "company values"
+    ],
+    "answer": "Student-first design, learning over distraction, and keeping things simple.",
+    "tags": [
+      "values"
+    ]
+  },
+  {
+    "intent": "strategy_focus",
+    "question": "Does he focus on product-market fit?",
+    "keywords": [
+      "product-market fit",
+      "pmf"
+    ],
+    "answer": "Yes, he focuses on product-market fit by ensuring the platform solves real student pain points before scaling further.",
+    "tags": [
+      "strategy"
+    ]
+  },
+  {
+    "intent": "product_improvement",
+    "question": "How does he improve Bookeeds?",
+    "keywords": [
+      "improve",
+      "bookeeds",
+      "iteration"
+    ],
+    "answer": "He improves Bookeeds through small experiments, user feedback, and analyzing which student workflows are most valuable.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "founder_communication",
+    "question": "How does he communicate with collaborators?",
+    "keywords": [
+      "communicate",
+      "collaborators",
+      "team"
+    ],
+    "answer": "The best way to reach him is WhatsApp, Telegram or email (see Contact).",
+    "tags": [
+      "team"
+    ]
+  },
+  {
+    "intent": "market_focus",
+    "question": "Which market does his product target?",
+    "keywords": [
+      "market target",
+      "target market",
+      "students"
+    ],
+    "answer": "The product targets students and learner communities that need structure and productivity support while studying online.",
+    "tags": [
+      "market"
+    ]
+  },
+  {
+    "intent": "startup_pitch",
+    "question": "How would he pitch Bookeeds to investors?",
+    "keywords": [
+      "pitch",
+      "investors",
+      "bookeeds"
+    ],
+    "answer": "He would pitch Bookeeds like this: A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "tags": [
+      "startup",
+      "pitch"
+    ]
+  },
+  {
+    "intent": "founder_decision_making",
+    "question": "How does he make product decisions?",
+    "keywords": [
+      "product decisions",
+      "decision making"
+    ],
+    "answer": "He prioritizes features that directly address the student problem Bookeeds targets: distraction, missing guidance and disconnected progress tracking.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "team_role",
+    "question": "Does he handle both product and development?",
+    "keywords": [
+      "product and development",
+      "product dev",
+      "role"
+    ],
+    "answer": "Yes, he handles both product direction and frontend development, especially during the early startup phase.",
+    "tags": [
+      "founder",
+      "product"
+    ]
+  },
+  {
+    "intent": "problem_focus",
+    "question": "What student problem is he most interested in solving?",
+    "keywords": [
+      "student problem",
+      "interested in solving"
+    ],
+    "answer": "He is most interested in solving the problem of wasted study time and scattered learning resources for students.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "startup_plan",
+    "question": "Does he have a startup plan?",
+    "keywords": [
+      "startup plan",
+      "plan"
+    ],
+    "answer": "Finish the core Bookeeds features: AI mentorship, the professional feed and university-connected progress tracking.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_commitment",
+    "question": "How committed is he to Bookeeds?",
+    "keywords": [
+      "committed",
+      "commitment"
+    ],
+    "answer": "He develops Bookeeds alongside his CSE studies at IIUC.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "launch_timeline",
+    "question": "What is the timeline for Bookeeds updates?",
+    "keywords": [
+      "timeline",
+      "updates",
+      "roadmap"
+    ],
+    "answer": "Updates are planned in small, regular cycles to improve key features without overwhelming users.",
+    "tags": [
+      "product",
+      "roadmap"
+    ]
+  },
+  {
+    "intent": "customer_focus",
+    "question": "How customer-focused is his startup?",
+    "keywords": [
+      "customer focused",
+      "user focused"
+    ],
+    "answer": "The startup is very customer-focused, emphasizing student needs and feedback over flashy feature sets.",
+    "tags": [
+      "product",
+      "customer"
+    ]
+  },
+  {
+    "intent": "founder_why",
+    "question": "Why is he building a startup instead of a regular project?",
+    "keywords": [
+      "building a startup",
+      "regular project",
+      "why startup"
+    ],
+    "answer": "Because social-media misuse and missing guidance affect many students, and he wants to solve that with a product.",
+    "tags": [
+      "founder",
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_challenge",
+    "question": "What is the biggest challenge in his startup journey?",
+    "keywords": [
+      "biggest challenge",
+      "startup journey"
+    ],
+    "answer": "Balancing his CSE studies with building Bookeeds.",
+    "tags": [
+      "founder",
+      "startup"
+    ]
+  },
+  {
+    "intent": "product_performance",
+    "question": "Does he care about speed and performance?",
+    "keywords": [
+      "speed",
+      "performance",
+      "optimize"
+    ],
+    "answer": "Yes, he cares about performance and strives for fast, responsive interfaces and optimized student workflows.",
+    "tags": [
+      "product",
+      "performance"
+    ]
+  },
+  {
+    "intent": "user_research",
+    "question": "Does he conduct user research?",
+    "keywords": [
+      "user research",
+      "feedback"
+    ],
+    "answer": "He conducts light user research through surveys, discussions, and prototype testing with students.",
+    "tags": [
+      "product",
+      "research"
+    ]
+  },
+  {
+    "intent": "startup_priorities",
+    "question": "What are his top priorities for the startup?",
+    "keywords": [
+      "top priorities",
+      "startup priorities"
+    ],
+    "answer": "Build the core Bookeeds features and keep the product easy to use.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_collaboration",
+    "question": "Is he open to collaborating with other founders?",
+    "keywords": [
+      "collaborating",
+      "other founders"
+    ],
+    "answer": "Yes. He is open to collaboration; contact him via WhatsApp, Telegram or email.",
+    "tags": [
+      "collaboration",
+      "founder"
+    ]
+  },
+  {
+    "intent": "founder_skillset",
+    "question": "What is his founder skillset?",
+    "keywords": [
+      "founder skillset",
+      "skills"
+    ],
+    "answer": "Full-stack web development and product thinking.",
+    "tags": [
+      "founder",
+      "skills"
+    ]
+  },
+  {
+    "intent": "startup_culture",
+    "question": "What culture does he want in his startup?",
+    "keywords": [
+      "culture",
+      "startup culture"
+    ],
+    "answer": "Simple, student-first and focused on learning.",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "intent": "product_focus",
+    "question": "What feature does he focus on first?",
+    "keywords": [
+      "feature focus",
+      "focus on first"
+    ],
+    "answer": "He focuses first on features that help students manage time, stay organized, and reduce distractions.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "company_direction",
+    "question": "Where is his company headed in the next year?",
+    "keywords": [
+      "next year",
+      "company direction"
+    ],
+    "answer": "In the next year, the company aims to refine its core student workflows and test growth within education communities.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "startup_focus",
+    "question": "Does he focus on education technology?",
+    "keywords": [
+      "education technology",
+      "edtech"
+    ],
+    "answer": "Yes, Bookeeds is an edtech project: AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "tags": [
+      "startup",
+      "edtech"
+    ]
+  },
+  {
+    "intent": "founder_leadership",
+    "question": "How does he lead technical work?",
+    "keywords": [
+      "lead technical work",
+      "technical leadership"
+    ],
+    "answer": "He sets the product direction for Bookeeds and builds it himself.",
+    "tags": [
+      "leadership"
+    ]
+  },
+  {
+    "intent": "startup_scale",
+    "question": "Does he plan to scale Bookeeds?",
+    "keywords": [
+      "scale",
+      "scaling",
+      "scale bookeeds"
+    ],
+    "answer": "Bookeeds is still in progress. Scaling comes after the core features are ready.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_elevator_pitch",
+    "question": "What is his elevator pitch?",
+    "keywords": [
+      "elevator pitch",
+      "pitch"
+    ],
+    "answer": "A student platform combining AI mentorship, a professional LinkedIn-style feed to reduce social-media misuse, and university-connected progress tracking.",
+    "tags": [
+      "pitch"
+    ]
+  },
+  {
+    "intent": "target_customers",
+    "question": "Who are his target customers?",
+    "keywords": [
+      "target customers",
+      "customers",
+      "students"
+    ],
+    "answer": "Target customers are students, learners, and academic communities looking for better study planning and productivity habits.",
+    "tags": [
+      "audience"
+    ]
+  },
+  {
+    "intent": "founder_focus",
+    "question": "What does he care about most when building products?",
+    "keywords": [
+      "care about",
+      "building products"
+    ],
+    "answer": "A useful, simple product that helps students learn instead of scrolling.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "startup_feedback",
+    "question": "How does he use feedback in development?",
+    "keywords": [
+      "feedback",
+      "development"
+    ],
+    "answer": "Bookeeds is still in development, so there is no user feedback to report yet.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "corporate_style",
+    "question": "Is his startup more corporate or agile?",
+    "keywords": [
+      "corporate",
+      "agile",
+      "startup style"
+    ],
+    "answer": "His startup is agile, with fast iterations, lean experiments, and a focus on learning quickly from users.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_values2",
+    "question": "What personal values drive his startup?",
+    "keywords": [
+      "personal values",
+      "drive",
+      "startup"
+    ],
+    "answer": "Discipline, learning and purpose.",
+    "tags": [
+      "values"
+    ]
+  },
+  {
+    "intent": "founder_future",
+    "question": "What is his future ambition with Bookeeds?",
+    "keywords": [
+      "future ambition",
+      "bookeeds future"
+    ],
+    "answer": "To make Bookeeds a platform students across universities use for mentorship, a professional feed and progress tracking.",
+    "tags": [
+      "goals"
+    ]
+  },
+  {
+    "intent": "hiring_competitive",
+    "question": "Why is he competitive as a hire?",
+    "keywords": [
+      "competitive",
+      "hire",
+      "competitive hire"
+    ],
+    "answer": "He is competitive because he offers both strong frontend engineering and a founder-level understanding of product direction.",
+    "tags": [
+      "hiring"
+    ]
+  },
+  {
+    "intent": "founder_market",
+    "question": "How does he assess the student market?",
+    "keywords": [
+      "student market",
+      "assess market"
+    ],
+    "answer": "Students, starting with university students in Bangladesh.",
+    "tags": [
+      "market"
+    ]
+  },
+  {
+    "intent": "startup_sustainability",
+    "question": "Is Bookeeds built for long-term sustainability?",
+    "keywords": [
+      "long-term sustainability",
+      "sustainable startup"
+    ],
+    "answer": "Bookeeds is in progress; there is no business model to report yet.",
+    "tags": [
+      "startup"
+    ]
+  },
+  {
+    "intent": "founder_choice",
+    "question": "Why did he choose the education space?",
+    "keywords": [
+      "education space",
+      "choose",
+      "why education"
+    ],
+    "answer": "Education, because social-media misuse and missing guidance are problems he sees among students.",
+    "tags": [
+      "founder",
+      "industry"
+    ]
+  },
+  {
+    "intent": "founder_story2",
+    "question": "How did he start his founder journey?",
+    "keywords": [
+      "founder journey",
+      "start journey"
+    ],
+    "answer": "He started by building web projects as a CSE student, noticed how much students struggle with distraction and guidance, and started Bookeeds to address it.",
+    "tags": [
+      "founder"
+    ]
+  },
+  {
+    "intent": "startup_test",
+    "question": "How does he test early startup features?",
+    "keywords": [
+      "test early features",
+      "startup features"
+    ],
+    "answer": "Bookeeds is still in development; it has a live prototype at https://bookofdeeds.great-site.net/.",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "intent": "founder_advice",
+    "question": "What advice would he give to other founders?",
+    "keywords": [
+      "advice",
+      "other founders"
+    ],
+    "answer": "Pick a clear problem you understand and build a simple first version.",
+    "tags": [
+      "founder",
+      "advice"
+    ]
+  }
+]
