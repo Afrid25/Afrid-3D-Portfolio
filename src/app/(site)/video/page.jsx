@@ -3,16 +3,20 @@ import { notFound } from "next/navigation"
 
 import VideoGallery from "@/components/video/VideoGallery"
 import { getSettings, getVideos } from "@/lib/content/queries"
-import { buildVideoPageJsonLd, toJsonLdHtml } from "@/lib/data/seo"
+import { buildVideoPageJsonLd, SITE_NAME, toJsonLdHtml } from "@/lib/data/seo"
 
 // Indexed once there is something to show; a "coming soon" page stays out of search.
 export async function generateMetadata() {
   const [settings, videos] = await Promise.all([getSettings(), getVideos()])
   const name = settings?.name
+  const title = name ? `Video Editing | ${name}` : "Video Editing"
+  const description = name ? `Video edits and Shorts by ${name}.` : "Video edits and Shorts."
   return {
-    title: name ? `Video Editing | ${name}` : "Video Editing",
-    description: name ? `Video edits and Shorts by ${name}.` : "Video edits and Shorts.",
+    title,
+    description,
     alternates: { canonical: "/video" },
+    openGraph: { type: "website", locale: "en_US", url: "/video", title, description, siteName: SITE_NAME },
+    twitter: { card: "summary_large_image", title, description },
     robots: { index: videos.length > 0, follow: true },
   }
 }
