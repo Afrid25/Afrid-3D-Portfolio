@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import VideoGallery from "@/components/video/VideoGallery"
 import { getSettings, getVideos } from "@/lib/content/queries"
+import { buildVideoPageJsonLd, toJsonLdHtml } from "@/lib/data/seo"
 
 // Indexed once there is something to show; a "coming soon" page stays out of search.
 export async function generateMetadata() {
@@ -20,9 +21,11 @@ export async function generateMetadata() {
 export default async function VideoPage() {
   const [settings, videos] = await Promise.all([getSettings(), getVideos()])
   if (!settings?.showVideoPage) notFound()
+  const jsonLd = buildVideoPageJsonLd(settings, videos)
 
   return (
     <main id="main-content" className="portfolio-wrap min-h-[70vh] pb-16 pt-28 md:pt-32">
+      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdHtml(jsonLd) }} /> : null}
       <p className="eyebrow !text-video">Video editing</p>
       {videos.length ? (
         <>

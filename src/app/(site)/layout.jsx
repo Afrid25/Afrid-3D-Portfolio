@@ -5,14 +5,9 @@ import Footer from "@/components/footer/Footer"
 import MobileTabBar from "@/components/navbar/MobileTabBar"
 import Navbar from "@/components/navbar/Navbar"
 import { getProjects, getSettings, getVideos } from "@/lib/content/queries"
-import { buildJsonLd, CLARITY_ID } from "@/lib/data/seo"
+import { buildJsonLd, CLARITY_ID, toJsonLdHtml } from "@/lib/data/seo"
 
 const clarityScript = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`
-
-// JSON built from our own settings; "<" is escaped so the script tag can't be closed early.
-function jsonLdHtml(data) {
-  return JSON.stringify(data).replace(/</g, "\u003c")
-}
 
 // Public site chrome. The admin area (src/app/admin) has its own shell and none of this.
 export default async function SiteLayout({ children }) {
@@ -22,7 +17,7 @@ export default async function SiteLayout({ children }) {
 
   return (
     <>
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} /> : null}
+      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdHtml(jsonLd) }} /> : null}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
