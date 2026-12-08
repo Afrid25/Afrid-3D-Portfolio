@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { FaBars, FaXmark } from "react-icons/fa6"
 
-import useActiveSection from "@/hooks/useActiveSection"
+import useActiveSection from "@/lib/hooks/useActiveSection"
 import { navLinks } from "@/lib/data/navigation"
 
 const PANEL_ID = "site-menu"

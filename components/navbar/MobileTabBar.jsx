@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { FaCode, FaEnvelope, FaHouse, FaLayerGroup, FaVideo } from "react-icons/fa6"
 
-import useActiveSection from "@/hooks/useActiveSection"
+import useActiveSection from "@/lib/hooks/useActiveSection"
 import { mobileTabs, navLinks } from "@/lib/data/navigation"
 
 const TAB_ICONS = {

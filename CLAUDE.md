@@ -92,6 +92,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 - Never remove certificates. Every certificate in `lib/data/certificates.js` and every file in `public/certificates/` stays.
 - No fake testimonials, reviews, metrics or numbers. Only real, verifiable content.
 - Keep the security headers in `vercel.json`.
+- Never create scratch, temp, audit or clone folders inside the repo (no `.tmp/`, no copies of the project). Use the OS temp dir for throwaway files.
 - Commits: short, natural, human-sounding messages (for example "Add video page placeholder", "Fix contact form focus ring"). No prefixes like `feat:`, no AI attribution.
 
 ## Commands
