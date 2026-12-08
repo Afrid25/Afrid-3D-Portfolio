@@ -5,10 +5,20 @@
 Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC, full-stack web developer in progress, founder of Bookeeds, video editor.
 
 - Live: https://md-afrid-foisal-opu.xyz. The production alias md-afrid-foisal-opu.vercel.app redirects there (308, `next.config.mjs`); preview URLs are not redirected.
-- Hosting: Vercel
+- Hosting: Vercel (project `afrid_portfolio`). `main` deploys to Production; every other branch gets a preview.
+
+## Current status
+
+Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, photo icons, Geist type) is in production at https://md-afrid-foisal-opu.xyz. Work happens on short-lived branches merged into `main` with a merge commit after the preview build is Ready. The old Vite version and its `VITE_*` env vars are gone.
+
 - Home page sections, in order: Hero → Overview → Projects → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
 - `/video`: video gallery from the `videos` collection. Returns 404 when `showVideoPage` is off, shows "Coming soon" and is `noindex` while there are no published videos, and goes live (indexed, in the sitemap, Video tab in the mobile bar) once there is one.
 - `/admin`: content dashboard, Google sign-in limited to an allowlist (see Admin below)
+
+## Navigation
+
+- Desktop (768px+): header with logo, "Video Editing" (while `showVideoPage` is on) and a Menu dropdown holding every section link plus View Resume / Download.
+- Phones (<768px): the header is only the logo and a small Resume button (opens the PDF in a new tab). The bottom tab bar (`components/navbar/MobileTabBar.jsx`, tabs from `getMobileTabs` in `lib/data/navigation.js`) is the only navigation: Home · Projects · Certificates · Video · Contact, with Skills in place of Video while the video page is not live. Five tabs at most, icon + short label. Sections without a tab (Journey, About, Skills while Video shows) are reached by scrolling; the resume download link is in the hero. Never add a menu button back on phones, and keep the chat launcher above the bar (`--chat-bottom`).
 
 ## Stack
 
@@ -57,8 +67,9 @@ lib/
   shareImage.jsx    1200×630 share cards for the opengraph-image routes
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
-scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist)
+scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist), icons.mjs (site icons)
 assets/fonts/       Geist-Bold.ttf + OFL.txt, for the share images only
+assets/icon-source/ portrait.png, the source photo for the site icons
 public/             images, certificates, CV, icons/, seo/, site.webmanifest, browserconfig.xml
 ```
 
@@ -90,7 +101,7 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 | `--color-on-accent` | `on-accent` | #0b1120 | text/icons on accent (never white on accent) |
 | `--color-video` | `video` | #F5A524 | only on /video |
 
-- Type: Geist for all text, Geist Mono (`font-mono` or `.eyebrow`) for eyebrows, small tags, stack chips and dates. The scale (body 15/16px, line-height 1.6; `h1` clamp(2.25rem, 5vw, 3.75rem)/700; `h2` ~2rem/650) lives in the base layer of `globals.css`: don't put size, weight or tracking classes on page and section headings.
+- Type: Geist for all text, Geist Mono (`font-mono` or `.eyebrow`) for eyebrows, small tags, stack chips and dates. The scale (body 15/16px, line-height 1.6; `h1` clamp(2.25rem, 5vw, 3.75rem)/700; `h2` 1.75rem on phones, up to 2.5rem on desktop, /650) lives in the base layer of `globals.css`: don't put size, weight or tracking classes on page and section headings.
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
@@ -104,7 +115,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 - Reads: `lib/content/queries.js` (`unstable_cache` + one tag per collection). Writes: `lib/content/repo.js`, only via the admin API (`src/app/api/admin/content/*`, `/api/admin/settings`), each wrapped in `adminHandler` (admin session, same-origin writes, validation) and followed by `revalidateContent(tag)`.
 - Admin UI: `components/admin/CollectionManager.jsx` + `ContentForm.jsx`, driven by `lib/content/fields.js`. Add a field = schema + field definition + where it renders.
 - Images: no uploads. Image fields take a `/public` path or an ImgBB direct link (`https://i.ibb.co/...`); allowed hosts live in `lib/content/images.js` (also feeds `next.config.mjs`).
-- Videos: store only the 11-character YouTube ID (`lib/content/youtube.js` parses links, Shorts, embed code). Titles auto-fill via `/api/admin/oembed`; thumbnails are YouTube's own. `/video` plays them in a modal; the amber `video` token is used only there.
+- Videos: store only the 11-character YouTube ID (`lib/content/youtube.js` parses links, Shorts, embed code). Titles auto-fill via `/api/admin/oembed`. Thumbnails: optional custom image (`thumbnail` on videos, `introVideoThumbnail` in settings), else the largest YouTube size that exists (maxres → sd → hq), chosen on the server by `lib/content/thumbnails.server.js` (cached a day) and used for the cards, the modal poster and JSON-LD `thumbnailUrl`. `components/ui/YouTubeThumbnail.jsx` falls back further on the client if an image fails. `/video` plays them in a modal; the amber `video` token is used only there.
 - Chatbot: profile (including contact details from `settings.socials`), projects, skills and certificates come from the database (`lib/content/knowledge.js`, served at `/api/knowledge`); FAQ, education, experience, achievements and updates are static JSON in `lib/knowledge/`. No contact details or names are hard-coded in the chatbot.
 - Cache: content is cached with `unstable_cache` tags and only refreshed by `revalidateContent` after an admin write. A change made straight in the database (a script, Atlas) does not show until that tag is revalidated (save the item once in /admin) or the build cache is cleared (`.next/cache`).
 - `npm run seed` imports the original content from `scripts/seed-data.json`. It only inserts missing items, so it never overwrites admin edits.
@@ -114,7 +125,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 
 - Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
 - Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
-- Icons: a face-centred circular crop of the hero photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Regenerate all of them together if the photo changes.
+- Icons: a face-centred circular crop of the portrait photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Source: `assets/icon-source/portrait.png` (1024×1536); regenerate them all with `npm run icons` (`scripts/icons.mjs`), never by hand.
 - JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
 - `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
 

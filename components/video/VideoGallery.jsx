@@ -8,6 +8,15 @@ import YouTubeThumbnail from "@/components/ui/YouTubeThumbnail"
 
 const ALL = "All"
 const MODAL_TITLE_ID = "video-modal-title"
+// Card and modal widths; Shorts also get YouTube sizes (16:9 cropped into 9:16 ≈ 3.2× the box width).
+const SIZES = {
+  video: "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px",
+  short: "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px",
+  shortYoutube: "(max-width: 639px) 142vw, (max-width: 1023px) 105vw, 760px",
+  modalVideo: "(max-width: 767px) 100vw, 896px",
+  modalShort: "384px",
+  modalShortYoutube: "1280px",
+}
 
 function embedUrl(id) {
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
@@ -32,7 +41,12 @@ function VideoCard({ video, onPlay }) {
         className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-video"
       >
         <span className={`relative block ${isShort ? "aspect-[9/16]" : "aspect-video"} bg-raised`}>
-          <YouTubeThumbnail id={video.youtubeId} sizes={isShort ? "(max-width: 639px) 50vw, 240px" : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px"} />
+          <YouTubeThumbnail
+            id={video.youtubeId}
+            src={video.thumbnail}
+            sizes={isShort ? SIZES.short : SIZES.video}
+            youtubeSizes={isShort ? SIZES.shortYoutube : undefined}
+          />
           <span className="absolute inset-0 grid place-items-center bg-bg/20">
             <span className="grid h-14 w-14 place-items-center rounded-full bg-video text-lg text-on-accent">
               <FaPlay aria-hidden="true" className="translate-x-0.5" />
@@ -98,6 +112,12 @@ export default function VideoGallery({ videos }) {
         {playing ? (
           <div>
             <div className={`relative w-full bg-bg ${isShort ? "aspect-[9/16] max-h-[70dvh]" : "aspect-video"}`}>
+              <YouTubeThumbnail
+                id={playing.youtubeId}
+                src={playing.thumbnail}
+                sizes={isShort ? SIZES.modalShort : SIZES.modalVideo}
+                youtubeSizes={isShort ? SIZES.modalShortYoutube : undefined}
+              />
               <iframe
                 src={embedUrl(playing.youtubeId)}
                 title={playing.title}

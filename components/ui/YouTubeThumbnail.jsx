@@ -4,17 +4,32 @@ import Image from "next/image"
 import { useState } from "react"
 import { FaYoutube } from "react-icons/fa6"
 
-function thumbnailUrl(id) {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-}
+import { isYoutubeThumb, thumbnailCandidates, YOUTUBE_PLACEHOLDER_MAX_WIDTH } from "@/lib/content/thumbnails"
 
-// YouTube's own thumbnail; if it fails to load (removed or private video,
-// network error) a neutral placeholder is shown instead of a broken image.
-// The parent must be `relative` with a fixed aspect ratio.
-export default function YouTubeThumbnail({ id, sizes }) {
-  const [hasFailed, setHasFailed] = useState(false)
+// Video thumbnail with automatic fallbacks. `src` is the thumbnail chosen on the server
+// (custom → maxres → sd → hq, lib/content/thumbnails.server.js); if it fails to load, or
+// YouTube answers with its 120×90 placeholder, the next size is tried. When none works a
+// neutral placeholder is shown instead of a broken image. object-cover crops Shorts (9:16)
+// and 16:9 frames to the box without stretching. The parent must be `relative` with a
+// fixed aspect ratio. YouTube thumbnails are always 16:9, so in a 9:16 box (Shorts) the
+// cover crop renders them ~3.2× wider than the box: pass that in `youtubeSizes` so the
+// browser fetches a sharp enough file. Custom thumbnails use `sizes`.
+export default function YouTubeThumbnail({ id, src, sizes, youtubeSizes, alt = "" }) {
+  const candidates = thumbnailCandidates(id, src)
+  const sourceKey = candidates.join("|")
+  const [attempt, setAttempt] = useState({ sourceKey, index: 0 })
+  // A new video or thumbnail starts again from its first candidate.
+  const index = attempt.sourceKey === sourceKey ? attempt.index : 0
+  const current = candidates[index]
 
-  if (hasFailed) {
+  const imageSizes = youtubeSizes && isYoutubeThumb(current) ? youtubeSizes : sizes
+
+  const tryNext = () => setAttempt({ sourceKey, index: index + 1 })
+  const handleLoad = (event) => {
+    if (isYoutubeThumb(current) && event.currentTarget.naturalWidth <= YOUTUBE_PLACEHOLDER_MAX_WIDTH) tryNext()
+  }
+
+  if (!current) {
     return (
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-raised text-4xl text-border">
         <FaYoutube />
@@ -22,5 +37,5 @@ export default function YouTubeThumbnail({ id, sizes }) {
     )
   }
 
-  return <Image src={thumbnailUrl(id)} alt="" fill sizes={sizes} className="object-cover" onError={() => setHasFailed(true)} />
+  return <Image key={current} src={current} alt={alt} fill sizes={imageSizes} className="object-cover" onError={tryNext} onLoad={handleLoad} />
 }

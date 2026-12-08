@@ -11,7 +11,8 @@
     "admin:add": "node --env-file=.env scripts/admin.mjs add",
     "admin:remove": "node --env-file=.env scripts/admin.mjs remove",
     "admin:list": "node --env-file=.env scripts/admin.mjs list",
-    "seed": "node --env-file=.env scripts/seed.mjs"
+    "seed": "node --env-file=.env scripts/seed.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.30",

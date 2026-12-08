@@ -66,10 +66,11 @@ const Contact = ({ socials = {} }) => {
         message: "Your message has been sent successfully.",
       });
     } catch (error) {
-      console.error(error);
+      // EmailJS rejects with { status, text } (e.g. 412 when the mail service needs reconnecting).
+      console.error("EmailJS send failed:", error?.status ?? "no status", error?.text ?? error?.message ?? error);
       setFeedback({
         type: "error",
-        message: "Message sending failed. Please try again.",
+        message: "Sorry, your message couldn't be sent. Please try again in a moment, or reach me through the links below.",
       });
     } finally {
       setLoading(false);
@@ -142,8 +143,8 @@ const Contact = ({ socials = {} }) => {
 
           {feedback.message ? (
             <p
-              role='status'
-              aria-live='polite'
+              role={feedback.type === "error" ? "alert" : "status"}
+              aria-live={feedback.type === "error" ? "assertive" : "polite"}
               className={`text-center text-sm ${
                 feedback.type === "success" ? "text-accent" : "text-red-300"
               }`}

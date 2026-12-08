@@ -17,10 +17,11 @@ import {
   groupCertificates,
   pickHomepageProjects,
 } from "@/lib/content/queries"
+import { introThumbnail } from "@/lib/content/thumbnails.server"
 
 // Pre-rendered from MongoDB; admin saves revalidate the cached data (lib/content/revalidate.js).
 export default async function HomePage() {
-  const [settings, projects, skills, journey, certificates, testimonials] = await Promise.all([
+  const [storedSettings, projects, skills, journey, certificates, testimonials] = await Promise.all([
     getSettings(),
     getProjects(),
     getSkills(),
@@ -28,7 +29,8 @@ export default async function HomePage() {
     getCertificates(),
     getTestimonials(),
   ])
-  if (!settings) throw new Error("Site settings are missing. Run `npm run seed`.")
+  if (!storedSettings) throw new Error("Site settings are missing. Run `npm run seed`.")
+  const settings = { ...storedSettings, introThumbnail: await introThumbnail(storedSettings) }
 
   return (
     <>

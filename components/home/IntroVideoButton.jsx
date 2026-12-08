@@ -9,7 +9,7 @@ import Modal from "@/components/ui/Modal"
 const MODAL_TITLE_ID = "intro-video-title"
 
 // Small hero button that plays the intro video in the shared modal.
-export default function IntroVideoButton({ youtubeId, name }) {
+export default function IntroVideoButton({ youtubeId, thumbnail, name }) {
   const [isOpen, setIsOpen] = useState(false)
   const title = `Intro video: ${name}`
 
@@ -22,7 +22,7 @@ export default function IntroVideoButton({ youtubeId, name }) {
 
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} labelledBy={MODAL_TITLE_ID} className="!max-w-4xl">
         <div className="p-3 sm:p-4">
-          <LiteYouTube id={youtubeId} title={title} isAutoPlay />
+          <LiteYouTube id={youtubeId} title={title} thumbnail={thumbnail} isAutoPlay />
           <div className="mt-3 flex items-center justify-between gap-3">
             <h2 id={MODAL_TITLE_ID} className="font-semibold text-text">{title}</h2>
             <button type="button" onClick={() => setIsOpen(false)} className="btn-secondary">

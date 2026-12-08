@@ -83,10 +83,16 @@ body {
   }
 
   h2 {
-    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.125rem);
+    font-size: 1.75rem;
     font-weight: 650;
     letter-spacing: -0.015em;
     line-height: 1.15;
+  }
+
+  @media (min-width: 768px) {
+    h2 {
+      font-size: clamp(2rem, 1rem + 2.1vw, 2.5rem);
+    }
   }
 
   code,
@@ -553,6 +559,12 @@ textarea {
     transform: none;
     transition: none;
   }
+}
+
+/* Admin drawer: full height with the safe areas kept clear (notch, home indicator) */
+.admin-drawer-body {
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Set by components/ui/Modal.jsx while a modal is open */

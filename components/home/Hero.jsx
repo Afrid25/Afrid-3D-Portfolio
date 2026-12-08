@@ -44,7 +44,7 @@ export default function Hero({ settings }) {
           </div>
           {socials.length || introVideoId ? (
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              {introVideoId ? <IntroVideoButton youtubeId={introVideoId} name={settings.name} /> : null}
+              {introVideoId ? <IntroVideoButton youtubeId={introVideoId} thumbnail={settings.introThumbnail} name={settings.name} /> : null}
               {socials.map(({ key, label, Icon }) => (
                 <a key={key} className="hero-social" aria-label={label} href={settings.socials[key]} target="_blank" rel="noopener noreferrer">
                   <Icon aria-hidden="true" />

@@ -27,7 +27,7 @@ export default function About({ settings }) {
 
           {settings.introVideoYoutubeId ? (
             <div className="mt-8 max-w-2xl">
-              <LiteYouTube id={settings.introVideoYoutubeId} title={`Intro video: ${settings.name}`} />
+              <LiteYouTube id={settings.introVideoYoutubeId} title={`Intro video: ${settings.name}`} thumbnail={settings.introThumbnail} />
             </div>
           ) : null}
 

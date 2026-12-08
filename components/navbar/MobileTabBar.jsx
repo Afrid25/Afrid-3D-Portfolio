@@ -2,31 +2,32 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FaCode, FaEnvelope, FaHouse, FaLayerGroup, FaVideo } from "react-icons/fa6"
+import { FaAward, FaCode, FaEnvelope, FaHouse, FaLayerGroup, FaVideo } from "react-icons/fa6"
 
 import useActiveSection from "@/lib/hooks/useActiveSection"
-import { mobileTabs, navLinks, videoTab } from "@/lib/data/navigation"
+import { getMobileTabs, navLinks } from "@/lib/data/navigation"
 
 const TAB_ICONS = {
   home: FaHouse,
   projects: FaLayerGroup,
+  certificates: FaAward,
   skills: FaCode,
   contact: FaEnvelope,
   video: FaVideo,
 }
 
-// Track every section, so no tab lights up while reading one that has no tab (e.g. Certificates).
+// Track every section, so no tab lights up while reading one that has no tab (e.g. Journey).
 const sectionIds = navLinks.map((link) => link.id)
 
 function tabHref(tab) {
   return tab.href || `/#${tab.id}`
 }
 
-// App-style bottom navigation, only below 768px. Driven by mobileTabs in lib/data/navigation.js;
-// the Video tab is added when the layout says the video page is live.
+// App-style bottom navigation, only below 768px, and the only navigation on phones.
+// Tabs come from getMobileTabs (lib/data/navigation.js): Video replaces Skills while the video page is live.
 export default function MobileTabBar({ showVideoTab = false }) {
   const pathname = usePathname()
-  const tabs = showVideoTab ? [...mobileTabs, videoTab] : mobileTabs
+  const tabs = getMobileTabs(showVideoTab)
   const isHome = pathname === "/"
   const activeSection = useActiveSection(sectionIds, isHome)
 
@@ -43,10 +44,10 @@ export default function MobileTabBar({ showVideoTab = false }) {
               <Link
                 href={tabHref(tab)}
                 aria-current={active ? "location" : undefined}
-                className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium text-muted aria-[current=location]:text-accent"
+                className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[11px] font-medium text-muted aria-[current=location]:text-accent"
               >
                 <Icon aria-hidden="true" className="text-lg" />
-                {tab.title}
+                <span className="max-w-full truncate">{tab.title}</span>
               </Link>
             </li>
           )

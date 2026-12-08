@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { FaBars, FaXmark } from "react-icons/fa6"
 
 import useActiveSection from "@/lib/hooks/useActiveSection"
 import { navLinks } from "@/lib/data/navigation"
@@ -11,8 +10,9 @@ import { navLinks } from "@/lib/data/navigation"
 const PANEL_ID = "site-menu"
 const sectionIds = navLinks.map(({ id }) => id)
 
-// Header: logo left; "Video Editing" + "Menu" right. Every section link and the
-// resume live in the dropdown under Menu (a disclosure, not a modal).
+// Header. Desktop (768px+): logo left; "Video Editing" + "Menu" right, with every section
+// link and the resume in the dropdown under Menu (a disclosure, not a modal).
+// Phones: logo + a small Resume button only; MobileTabBar handles navigation.
 export default function Navbar({ resumeUrl, showVideoPage = false }) {
   const navRef = useRef(null)
   const buttonRef = useRef(null)
@@ -56,24 +56,30 @@ export default function Navbar({ resumeUrl, showVideoPage = false }) {
           AFRID
         </Link>
 
-        <div className="flex items-center gap-2">
+        {/* Phones: only a small Resume button; the bottom tab bar is the navigation. */}
+        {resumeUrl ? (
+          <div className="md:hidden">
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary !min-h-10 !px-3 !py-1.5 text-[0.85rem]">
+              Resume
+            </a>
+          </div>
+        ) : null}
+
+        <div className="hidden items-center gap-2 md:flex">
           {showVideoPage ? (
             <Link href="/video" className="btn-secondary" aria-current={pathname.startsWith("/video") ? "page" : undefined}>
-              <span className="md:hidden">Video</span>
-              <span className="hidden md:inline">Video Editing</span>
+              Video Editing
             </Link>
-            ) : null}
+          ) : null}
           <button
             ref={buttonRef}
             type="button"
             onClick={toggleMenu}
             aria-expanded={isOpen}
             aria-controls={PANEL_ID}
-            aria-label="Menu"
-            className="btn-secondary w-11 !px-0 md:w-auto md:!px-[1.15rem]"
+            className="btn-secondary"
           >
-            {isOpen ? <FaXmark aria-hidden="true" className="md:hidden" /> : <FaBars aria-hidden="true" className="md:hidden" />}
-            <span className="hidden md:inline">Menu</span>
+            Menu
           </button>
         </div>
 
