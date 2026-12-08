@@ -23,6 +23,19 @@ const COLORS = {
 export const SHARE_ACCENTS = { site: COLORS.accent, video: COLORS.video }
 
 const PHOTO = { width: 340, height: 452 }
+// Fonts, read once (never fetched at request time). Inter Bold (Latin subset, OFL:
+// assets/fonts/OFL.txt) for the headline; Geist Regular, which ships with next/og,
+// for the rest. Passing any font replaces next/og's default, so both are listed.
+const HEADLINE_FONT = "Inter"
+const BODY_FONT = "Geist"
+const [interBold, geistRegular] = await Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/Inter-Bold.ttf")),
+  readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf")),
+])
+const FONTS = [
+  { name: HEADLINE_FONT, data: interBold, weight: 700, style: "normal" },
+  { name: BODY_FONT, data: geistRegular, weight: 400, style: "normal" },
+]
 // Satori renders PNG and JPEG only (no WebP).
 const SUPPORTED_PHOTO = /\.(png|jpe?g)$/i
 const PHOTO_FETCH_TIMEOUT_MS = 5000
@@ -51,10 +64,10 @@ export async function renderShareImage({ eyebrow, accent = SHARE_ACCENTS.site })
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "64px 72px", background: COLORS.bg, color: COLORS.text }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "64px 72px", background: COLORS.bg, color: COLORS.text, fontFamily: BODY_FONT }}>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: photo ? 640 : 1056 }}>
           <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: accent }}>{eyebrow}</div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 76, lineHeight: 1.05, letterSpacing: -1 }}>{settings?.name || domain}</div>
+          <div style={{ display: "flex", marginTop: 28, fontFamily: HEADLINE_FONT, fontWeight: 700, fontSize: 76, lineHeight: 1.05, letterSpacing: -1.5 }}>{settings?.name || domain}</div>
           {settings?.roleLine ? <div style={{ display: "flex", marginTop: 28, fontSize: 32, lineHeight: 1.35, color: COLORS.muted }}>{settings.roleLine}</div> : null}
           <div style={{ display: "flex", alignItems: "center", marginTop: 56, fontSize: 24, color: COLORS.text }}>
             <div style={{ width: 40, height: 4, marginRight: 16, background: accent, borderRadius: 9999 }} />
@@ -67,6 +80,6 @@ export async function renderShareImage({ eyebrow, accent = SHARE_ACCENTS.site })
         ) : null}
       </div>
     ),
-    SHARE_IMAGE_SIZE
+    { ...SHARE_IMAGE_SIZE, fonts: FONTS }
   )
 }
