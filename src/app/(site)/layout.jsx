@@ -5,6 +5,7 @@ import Footer from "@/components/footer/Footer"
 import MobileTabBar from "@/components/navbar/MobileTabBar"
 import Navbar from "@/components/navbar/Navbar"
 import { getProjects, getSettings, getVideos } from "@/lib/content/queries"
+import { introThumbnail } from "@/lib/content/thumbnails.server"
 import { buildJsonLd, CLARITY_ID, toJsonLdHtml } from "@/lib/data/seo"
 
 const clarityScript = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`
@@ -13,7 +14,7 @@ const clarityScript = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[
 export default async function SiteLayout({ children }) {
   const [settings, projects, videos] = await Promise.all([getSettings(), getProjects(), getVideos()])
   const showVideoTab = Boolean(settings?.showVideoPage) && videos.length > 0
-  const jsonLd = buildJsonLd(settings, projects)
+  const jsonLd = buildJsonLd(settings, projects, { introThumbnail: await introThumbnail(settings) })
 
   return (
     <>
