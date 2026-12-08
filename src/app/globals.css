@@ -561,6 +561,12 @@ textarea {
   }
 }
 
+/* Admin drawer: full height with the safe areas kept clear (notch, home indicator) */
+.admin-drawer-body {
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* Set by components/ui/Modal.jsx while a modal is open */
 html.modal-open {
   overflow: hidden;

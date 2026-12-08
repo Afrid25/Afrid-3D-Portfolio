@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { FaArrowRightFromBracket, FaBars, FaXmark } from "react-icons/fa6"
 
 import { ToastProvider } from "@/components/admin/Toaster"
@@ -10,6 +10,8 @@ import { signOut } from "@/lib/auth-client"
 import { ADMIN_SECTIONS } from "@/lib/data/admin"
 
 const NAV_ITEMS = [{ slug: "", title: "Dashboard" }, ...ADMIN_SECTIONS]
+// Same class components/ui/Modal.jsx uses (globals.css): locks page scroll behind the drawer.
+const SCROLL_LOCK_CLASS = "modal-open"
 
 function hrefFor(slug) {
   return slug ? `/admin/${slug}` : "/admin"
@@ -40,7 +42,7 @@ function AdminNav({ pathname, onNavigate }) {
 
 function AccountBox({ admin, onSignOut, isSigningOut }) {
   return (
-    <div className="border-t border-border pt-4">
+    <div className="mt-auto shrink-0 border-t border-border pt-4">
       <p className="truncate text-sm font-semibold text-text">{admin.name}</p>
       <p className="truncate text-xs text-muted">{admin.email}</p>
       <button type="button" onClick={onSignOut} disabled={isSigningOut} className="btn-secondary mt-3 w-full">
@@ -51,7 +53,10 @@ function AccountBox({ admin, onSignOut, isSigningOut }) {
   )
 }
 
-// Desktop: fixed sidebar. Mobile: top bar + drawer (native <dialog>).
+// Desktop: sticky full-height sidebar that scrolls on its own (the page scrolls separately);
+// Sign out sits after the nav, at the bottom when there is room, at the end of the scroll
+// when the window is short. Mobile: top bar + full-height drawer (native <dialog>) that
+// scrolls inside, locks page scroll, and closes on a link click, Esc or a backdrop click.
 export default function AdminShell({ admin, children }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -64,6 +69,15 @@ export default function AdminShell({ admin, children }) {
     setIsDrawerOpen(true)
   }
   const closeDrawer = () => drawerRef.current?.close()
+  // A click whose target is the <dialog> itself landed on the backdrop (the padding lives on the inner div).
+  const handleDrawerClick = (event) => {
+    if (event.target === drawerRef.current) closeDrawer()
+  }
+
+  useEffect(() => {
+    document.documentElement.classList.toggle(SCROLL_LOCK_CLASS, isDrawerOpen)
+    return () => document.documentElement.classList.remove(SCROLL_LOCK_CLASS)
+  }, [isDrawerOpen])
 
   const handleSignOut = async () => {
     setIsSigningOut(true)
@@ -77,11 +91,11 @@ export default function AdminShell({ admin, children }) {
   return (
     <ToastProvider>
     <div className="md:flex">
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface p-4 md:flex">
-        <Link href="/admin" className="brand flex min-h-11 items-center px-3">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-border bg-surface p-4 md:flex">
+        <Link href="/admin" className="brand flex min-h-11 shrink-0 items-center px-3">
           AFRID <span className="ml-2 text-xs font-semibold tracking-normal text-muted">Admin</span>
         </Link>
-        <nav aria-label="Admin" className="mt-6 flex-1">
+        <nav aria-label="Admin" className="mb-4 mt-6 shrink-0">
           <AdminNav pathname={pathname} />
         </nav>
         {account}
@@ -109,16 +123,17 @@ export default function AdminShell({ admin, children }) {
         id="admin-drawer"
         aria-label="Admin menu"
         onClose={() => setIsDrawerOpen(false)}
-        className="ml-0 mr-auto h-dvh max-h-none w-72 max-w-[85vw] border-r border-border bg-surface p-4 text-text backdrop:bg-bg/80"
+        onClick={handleDrawerClick}
+        className="admin-drawer ml-0 mr-auto h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto overscroll-contain border-r border-border bg-surface p-0 text-text backdrop:bg-bg/80"
       >
-        <div className="flex h-full flex-col">
+        <div className="admin-drawer-body flex min-h-full flex-col px-4">
           <div className="flex items-center justify-between">
             <span className="brand px-3">AFRID</span>
             <button type="button" onClick={closeDrawer} aria-label="Close admin menu" className="btn-secondary w-11 !px-0">
               <FaXmark aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Admin" className="mt-6 flex-1">
+          <nav aria-label="Admin" className="mb-4 mt-6 shrink-0">
             <AdminNav pathname={pathname} onNavigate={closeDrawer} />
           </nav>
           {account}
