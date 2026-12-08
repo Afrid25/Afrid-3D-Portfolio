@@ -38,3 +38,5 @@ next-env.d.ts
 
 # Scratch (never inside the repo; use the OS temp dir)
 .tmp/
+
+.vercel

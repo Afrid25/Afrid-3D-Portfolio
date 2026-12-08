@@ -88,5 +88,5 @@ Sign in at `/admin` with an allowlisted Google account. Projects, skills, journe
 - Add the environment variables above for each environment (Production, Preview).
 - MongoDB Atlas must accept connections from Vercel (Network Access); the build reads the database too.
 - Google OAuth needs `<origin>/api/auth/callback/google` registered for every origin you sign in from. Preview URLs change per deployment, so use a fixed preview domain (or the branch alias) as `BETTER_AUTH_URL` and register that.
-- The production alias `afrid-3d-portfolio.vercel.app` redirects to the main domain (`next.config.mjs`). Preview URLs are not redirected.
+- The production alias `md-afrid-foisal-opu.vercel.app` redirects to the main domain (`next.config.mjs`). Preview URLs are not redirected.
 - Security headers live in `vercel.json`.

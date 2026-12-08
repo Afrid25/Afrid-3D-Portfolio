@@ -4,7 +4,7 @@
 
 Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC, full-stack web developer in progress, founder of Bookeeds, video editor.
 
-- Live: https://md-afrid-foisal-opu.xyz. The production alias afrid-3d-portfolio.vercel.app redirects there (308, `next.config.mjs`); preview URLs are not redirected.
+- Live: https://md-afrid-foisal-opu.xyz. The production alias md-afrid-foisal-opu.vercel.app redirects there (308, `next.config.mjs`); preview URLs are not redirected.
 - Hosting: Vercel
 - Home page sections, in order: Hero → Overview → Projects → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
 - `/video`: video gallery from the `videos` collection. Returns 404 when `showVideoPage` is off, shows "Coming soon" and is `noindex` while there are no published videos, and goes live (indexed, in the sitemap, Video tab in the mobile bar) once there is one.
