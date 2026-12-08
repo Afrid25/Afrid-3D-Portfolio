@@ -57,8 +57,9 @@ lib/
   shareImage.jsx    1200×630 share cards for the opengraph-image routes
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
-scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist)
+scripts/            seed.mjs + seed-data.json, admin.mjs (allowlist), icons.mjs (site icons)
 assets/fonts/       Geist-Bold.ttf + OFL.txt, for the share images only
+assets/icon-source/ portrait.png, the source photo for the site icons
 public/             images, certificates, CV, icons/, seo/, site.webmanifest, browserconfig.xml
 ```
 
@@ -114,7 +115,7 @@ All site content lives in MongoDB (database `portfolio`) and is edited at `/admi
 
 - Metadata: `buildMetadata` in `lib/data/seo.js` (from settings). Pages set their own `title`, `description`, `canonical` and `openGraph`.
 - Share images: `opengraph-image.js` routes render 1200×630 cards with `lib/shareImage.jsx` (name, role line, `settings.seo.ogImage` photo, which must be JPG or PNG). Do not set `openGraph.images` in metadata: it would override them.
-- Icons: a face-centred circular crop of the hero photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Regenerate all of them together if the photo changes.
+- Icons: a face-centred circular crop of the hero photo on navy. `src/app/favicon.ico` (16/32/48), `icon.png` (192, a multiple of 48 as Google asks), `apple-icon.png` (180); manifest icons in `public/icons/` (192, 512, maskable 512 with the face inside the safe zone). Source: `assets/icon-source/portrait.png` (1024×1536); regenerate them all with `npm run icons` (`scripts/icons.mjs`), never by hand.
 - JSON-LD: `buildJsonLd` (Person with every `alternateNames` entry, school, address, socials; WebSite; ProfilePage; intro VideoObject; Bookeeds) in the (site) layout, and `buildVideoPageJsonLd` on /video. A VideoObject needs the real YouTube upload date (`uploadDate` on videos, `introVideoUploadDate` in settings); without it the video is left out. Never invent a date.
 - `src/app/sitemap.js` and `robots.js`: `/` always, `/video` only while live; `/admin` and `/api` disallowed.
 
