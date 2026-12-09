@@ -79,7 +79,7 @@ Names only; see `.env.example` for notes. Never put a secret behind `NEXT_PUBLIC
 
 Sign in at `/admin` with an allowlisted Google account. Projects, skills, journey, certificates, testimonials, videos and site settings (profile, hero, ticker, socials, SEO, intro video, video page switch) are all edited there. Every save is validated on the server and refreshes the affected pages.
 
-- Images are not uploaded: use a path under `/public` or an ImgBB direct link (`https://i.ibb.co/...`).
+- Images are not uploaded: use a path under `/public` or an ImgBB direct link (`https://i.ibb.co/...` or `https://i.ibb.co.com/...`).
 - Videos: paste a YouTube link, Shorts link or embed code. Only the ID is stored and the title fills in automatically. Add the YouTube upload date so the video is included in structured data.
 - Content changed directly in the database (not through `/admin`) stays cached until it is saved once in `/admin` or the build cache is cleared.
 
