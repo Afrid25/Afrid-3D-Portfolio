@@ -293,13 +293,32 @@ textarea {
 /* ---------- Chat panel ---------- */
 
 .chat-panel {
-  /* viewport minus: bottom offset, launcher button + gap (5rem), header clearance */
-  height: min(720px, calc(var(--chat-height, 100dvh) - var(--chat-bottom) - 5rem - var(--nav-clear)));
+  /* Phones: full-screen sheet that follows the visible viewport (above the keyboard). */
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--keyboard-offset, 0px);
+  height: var(--chat-height, 100dvh);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Tablet: floating panel above the launcher. */
 @media (min-width: 768px) {
   .chat-panel {
-    /* 190px = launcher + gaps (~105px) + floating navbar (~85px), so the panel never slides under it */
+    position: relative;
+    inset: auto;
+    width: 420px;
+    margin-bottom: 1rem;
+    padding: 0;
+    height: min(720px, calc(var(--chat-height, 100dvh) - 160px));
+  }
+}
+
+/* Desktop: 190px = launcher + gaps (~105px) + floating navbar (~85px), so the panel never slides under it. */
+@media (min-width: 1024px) {
+  .chat-panel {
+    width: 430px;
     height: min(680px, calc(var(--chat-height, 100dvh) - 190px));
   }
 }

@@ -18,6 +18,7 @@ import {
 } from "react-icons/fa6";
 
 import ChatMarkdown from "@/components/chatbot/ChatMarkdown";
+import ChatMenu from "@/components/chatbot/ChatMenu";
 import { createMessage, getActionIcon, getContactActions, uid } from "@/components/chatbot/chatMessages";
 import TypingIndicator from "@/components/chatbot/TypingIndicator";
 import { useChatPanel } from "@/lib/hooks/useChatPanel";
@@ -35,6 +36,11 @@ import {
 const STORAGE_KEY = "afrid-portfolio-chat";
 const SCROLL_BOTTOM_THRESHOLD = 80;
 const MAX_SERVER_HISTORY = 6;
+const MAX_INPUT_HEIGHT = 140; // 5 lines of 24px text plus padding
+const SUGGESTION_COUNT = 4;
+// Contact links and the resume live in the header menu, not under replies.
+const getFlowActions = (message) =>
+  (message.actions || []).filter((action) => action.type !== "link" && action.type !== "download");
 const MAX_HISTORY = 20;
 const RATE_LIMIT_WINDOW = 60_000;
 const RATE_LIMIT_MAX = 8;
@@ -125,7 +131,7 @@ const PortfolioChatbot = () => {
             if (Array.isArray(parsed) && parsed.length) {
               const repaired = parsed.map((message, index) =>
                 index === 0 && message.role === "assistant"
-                  ? { ...message, actions: getContactActions(data.profile) }
+                  ? { ...message, actions: [] }
                   : message,
               );
               setMessages(repaired);
@@ -141,10 +147,7 @@ const PortfolioChatbot = () => {
           "Hi, I'm Afrid's portfolio assistant. Ask me about his work, projects, skills, CV, or contact details.";
 
         setMessages([
-          createMessage("assistant", greeting, [
-            ...getContactActions(data.profile),
-            { label: "Resume", type: "download", value: data.profile?.resume?.url },
-          ]),
+          createMessage("assistant", greeting),
         ]);
       })
       .catch(() => {
@@ -211,7 +214,7 @@ const PortfolioChatbot = () => {
     }
 
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, MAX_INPUT_HEIGHT)}px`;
   }, []);
 
   /* -------------------- Rate limiter -------------------- */
@@ -456,10 +459,7 @@ const PortfolioChatbot = () => {
       "Hi, I'm Afrid's portfolio assistant. Fresh start. What would you like to know about Afrid?";
     sessionStorage.removeItem(STORAGE_KEY);
     setMessages([
-      createMessage("assistant", greeting, [
-        ...getContactActions(knowledge.profile),
-        { label: "Resume", type: "download", value: knowledge.profile?.resume?.url },
-      ]),
+      createMessage("assistant", greeting),
     ]);
     setError("");
   }, [knowledge]);
@@ -467,6 +467,19 @@ const PortfolioChatbot = () => {
   useEffect(() => {
     submitMessageRef.current = submitMessage;
   }, [submitMessage]);
+
+  const menuActions = knowledge
+    ? [
+        ...getContactActions(knowledge.profile),
+        ...(knowledge.profile?.resume?.url
+          ? [{ label: "Resume", type: "download", value: knowledge.profile.resume.url }]
+          : []),
+      ]
+    : [];
+  const isEmptyChat = messages.length <= 1;
+  const greetingText =
+    messages[0]?.content ||
+    "Hi, I'm Afrid's portfolio assistant. Ask me about his work, projects, skills or CV.";
 
   /* ------------------------------------------------------------------ */
   /*  Styling                                                           */
@@ -482,7 +495,7 @@ const PortfolioChatbot = () => {
   const chatbot = (
     <MotionConfig reducedMotion="user">
       <div
-        className="chat-dock pointer-events-none fixed inset-x-3 z-30 flex flex-col items-end sm:inset-x-auto sm:right-6"
+        className={`chat-dock pointer-events-none fixed inset-x-3 flex flex-col items-end sm:inset-x-auto sm:right-6 ${open ? "z-[60] md:z-30" : "z-30"}`}
         style={{ bottom: "calc(var(--chat-bottom) + var(--keyboard-offset, 0px))" }}
       >
         <AnimatePresence>
@@ -497,63 +510,38 @@ const PortfolioChatbot = () => {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               aria-label="Portfolio assistant chat"
               role="dialog"
-              className="chat-panel pointer-events-auto mb-4 flex w-[calc(100vw-24px)] min-w-0 max-w-[440px] flex-col overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-black/60 sm:w-[420px]"
+              className="chat-panel pointer-events-auto z-10 flex min-w-0 flex-col overflow-hidden bg-surface text-text md:rounded-2xl md:border md:border-border md:shadow-2xl md:shadow-black/60"
             >
               {/* ---------- HEADER ---------- */}
-              <header className="shrink-0 border-b border-border bg-raised px-4 py-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent">
-                      <FaComments aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="text-xs font-bold uppercase tracking-[0.12em] sm:text-sm sm:tracking-[0.16em]">
-                        Portfolio Assistant
-                      </h2>
-                      <p className="text-xs text-muted">
-                        {loading || streamingId ? "Thinking..." : "Online - Ask me anything"}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={resetConversation}
-                      aria-label="Clear conversation"
-                      title="Clear conversation"
-                      className={iconButtonClass}
-                    >
-                      <FaTrash aria-hidden="true" className="text-xs" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={closeChat}
-                      aria-label="Close assistant"
-                      title="Close"
-                      className={iconButtonClass}
-                    >
-                      <FaXmark aria-hidden="true" />
-                    </button>
-                  </div>
+              <header className="flex h-[52px] shrink-0 items-center gap-1.5 border-b border-border bg-raised px-3 md:h-14 md:gap-2 md:px-4">
+                <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent min-[400px]:flex">
+                  <FaComments aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="truncate text-sm font-semibold leading-tight">
+                    <span className="max-md:hidden">Portfolio </span>Assistant
+                  </h2>
+                  <p className="truncate text-xs leading-tight text-muted">
+                    {loading || streamingId ? "Thinking..." : "Online"}
+                  </p>
                 </div>
 
-                {/* Mode toggle */}
                 <div
-                  className="mt-3 grid h-[50px] grid-cols-2 gap-0.5 md:h-9 rounded-lg border border-border bg-surface p-0.5"
-                  role="group"
+                  role="tablist"
                   aria-label="Assistant mode"
+                  className="flex h-11 shrink-0 overflow-hidden rounded-lg bg-surface md:h-8 md:border md:border-border md:p-0.5"
                 >
                   {[
                     { id: "general", label: "General" },
-                    { id: "bookeeds", label: "Ask Bookeeds" },
+                    { id: "bookeeds", label: "Bookeeds" },
                   ].map((item) => (
                     <button
                       key={item.id}
                       type="button"
+                      role="tab"
+                      aria-selected={mode === item.id}
                       onClick={() => setMode(item.id)}
-                      aria-pressed={mode === item.id}
-                      className={`rounded px-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                      className={`px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] md:rounded ${
                         mode === item.id ? "bg-accent text-on-accent" : "text-muted hover:text-text"
                       }`}
                     >
@@ -561,6 +549,22 @@ const PortfolioChatbot = () => {
                     </button>
                   ))}
                 </div>
+
+                <ChatMenu
+                  actions={menuActions}
+                  onAction={runAction}
+                  onClear={resetConversation}
+                  buttonClass={iconButtonClass}
+                />
+                <button
+                  type="button"
+                  onClick={closeChat}
+                  aria-label="Close assistant"
+                  title="Close"
+                  className={iconButtonClass}
+                >
+                  <FaXmark aria-hidden="true" />
+                </button>
               </header>
 
               {/* ---------- MESSAGES ---------- */}
@@ -572,8 +576,29 @@ const PortfolioChatbot = () => {
                 onScroll={handleMessagesScroll}
                 className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [-webkit-overflow-scrolling:touch] sm:px-4 sm:py-5"
               >
+                {isEmptyChat ? (
+                  <div className="flex min-h-full flex-col items-center justify-center gap-5 py-4 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent text-on-accent">
+                      <FaComments aria-hidden="true" className="text-xl" />
+                    </span>
+                    <p className="max-w-sm text-sm text-muted">{greetingText}</p>
+                    <div className="grid w-full grid-cols-1 gap-2 md:grid-cols-2">
+                      {quickPrompts.slice(0, SUGGESTION_COUNT).map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => submitMessage(prompt)}
+                          disabled={loading || !!streamingId}
+                          className="min-h-11 rounded-lg border border-border bg-raised px-3 py-2.5 text-left text-sm font-medium text-text hover:border-accent disabled:opacity-50"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
                 <div className="space-y-4">
-                  {messages.map((message) => {
+                  {messages.slice(1).map((message) => {
                     const assistant = message.role === "assistant";
                     return (
                       <motion.div
@@ -611,9 +636,9 @@ const PortfolioChatbot = () => {
                             {message.time}
                           </div>
 
-                          {assistant && !message.streaming && message.actions?.length ? (
+                          {assistant && !message.streaming && getFlowActions(message).length ? (
                             <div className="mt-2 flex flex-wrap gap-2">
-                              {message.actions.map((action, idx) => (
+                              {getFlowActions(message).map((action, idx) => (
                                 <button
                                   key={`${message.id}-${action.label}-${idx}`}
                                   type="button"
@@ -633,6 +658,7 @@ const PortfolioChatbot = () => {
 
                   {loading && <TypingIndicator />}
                 </div>
+                )}
               </div>
 
               {/* ---------- FOOTER ---------- */}
@@ -648,20 +674,6 @@ const PortfolioChatbot = () => {
                     <FaArrowDown aria-hidden="true" />
                   </button>
                 )}
-                <div className={`mb-2 flex-nowrap gap-2 overflow-x-auto pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] ${messages.length > 1 ? "hidden" : "flex"} [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [touch-action:pan-x] [&::-webkit-scrollbar]:hidden`}>
-                  {quickPrompts.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => submitMessage(prompt)}
-                      disabled={loading || !!streamingId}
-                      className={`${chipClass} font-medium text-muted`}
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-
                 {error && <p className="mb-2 text-xs text-red-300">{error}</p>}
 
                 <form
@@ -688,7 +700,7 @@ const PortfolioChatbot = () => {
                     rows={1}
                     placeholder="Ask anything about Afrid..."
                     aria-label="Type your question"
-                    className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-base text-text outline-none placeholder:text-muted focus-visible:outline-none"
+                    className="min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 max-h-[140px] text-base text-text outline-none placeholder:text-muted focus-visible:outline-none"
                   />
                   {voiceSupported && (
                     <button
