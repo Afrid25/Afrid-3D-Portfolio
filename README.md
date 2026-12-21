@@ -10,7 +10,7 @@ Live: [md-afrid-foisal-opu.xyz](https://md-afrid-foisal-opu.xyz)
 - Tailwind CSS 3, with theme tokens as CSS variables in `src/app/globals.css`
 - MongoDB for all site content, edited in a small admin dashboard
 - Better Auth with Google sign-in, limited to an allowlist of admin emails
-- Gemini for the portfolio chatbot (server-side), with a local fallback engine
+- Gemini for the portfolio chatbot (server-side, streamed), with a local fallback engine
 - EmailJS for the contact form
 - Deployed on Vercel
 
@@ -61,6 +61,7 @@ Names only; see `.env.example` for notes. Never put a secret behind `NEXT_PUBLIC
 | `BETTER_AUTH_TRUSTED_ORIGINS` | server | Optional, comma-separated extra origins (e.g. a preview URL) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | server | Google OAuth for admin sign-in |
 | `GEMINI_API_KEY` | server | Chatbot |
+| `GEMINI_MODEL` | server | Optional Gemini model override (default `gemini-3.5-flash-lite`) |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `_TEMPLATE_ID`, `_PUBLIC_KEY`, `_TO_EMAIL`, `_TO_NAME` | browser | Contact form |
 
 ## Scripts

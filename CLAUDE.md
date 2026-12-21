@@ -27,7 +27,7 @@ Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, phot
 - framer-motion only in `components/certificates/CertificatesSection.jsx` and the chatbot
 - react-icons for icons, `next/image` for every image, `next/font` for Geist (UI) and Geist Mono (eyebrows, tags, stack chips, dates)
 - Contact form: EmailJS from the browser (`NEXT_PUBLIC_EMAILJS_*`)
-- Assistant: `src/app/api/chat/route.js` calls Gemini (model in `lib/chat.js`, `GEMINI_API_KEY` server only). Knowledge is always built on the server by `lib/content/knowledge.js` (database + `lib/knowledge/*.json`), never taken from the browser. The chatbot loads the same knowledge from `/api/knowledge` and falls back to `lib/assistantEngine.js` when the API fails.
+- Assistant: `src/app/api/chat/route.js` streams Gemini replies as newline-delimited JSON events (`delta`, then `done` with actions, or `error`). Model comes from `GEMINI_MODEL` (default in `lib/chat.js`), key from `GEMINI_API_KEY` (server only). Each request sends a short core profile summary plus the top 15 records found by `lib/chat.js`, the last 6 history messages, and a 500-character message cap; knowledge is always built on the server by `lib/content/knowledge.js` (database + `lib/knowledge/*.json`), never taken from the browser. Status codes: 400 bad input, 429 rate limit, 503/504 Gemini failure or timeout. The browser (`lib/chatStream.js`) falls back to `lib/assistantEngine.js` on any error before text arrives; if the stream breaks mid-reply it keeps the partial text and shows a Try again button. Replies may use short markdown, rendered safely by `components/chatbot/ChatMarkdown.jsx`.
 - Database: MongoDB (`MONGODB_URI`, database name in `lib/db-config.js`)
 - Auth: Better Auth + Google (`lib/auth.js`), sessions stored in MongoDB
 
@@ -51,7 +51,7 @@ components/
                     Testimonials, Contact) + IntroVideoButton
   certificates/     CertificatesSection (accordion, timeline and modal)
   video/            VideoGallery (filters, grids, player modal)
-  chatbot/          ChatLauncher (lazy loader) + PortfolioChatbot
+  chatbot/          ChatLauncher (lazy loader), PortfolioChatbot, ChatMarkdown, TypingIndicator, chatMessages
   navbar/  footer/  site chrome (Navbar, MobileTabBar, Footer), rendered by the (site) layout
   shared/           Section, SectionHeading, Reveal
   ui/               small primitives (Card, Modal, LiteYouTube, YouTubeThumbnail)
@@ -61,7 +61,7 @@ lib/
                     images, youtube, collections, revalidate
   data/             static config only: navigation, admin sections, SEO constants and JSON-LD builders
   knowledge/        static chatbot JSON (FAQ, education, experience, achievements, updates, assistant)
-  hooks/            client hooks (useActiveSection)
+  hooks/            client hooks (useActiveSection, useChatPanel)
   auth.js  auth-client.js  auth-guard.js  admins.js  admin-api.js   admin login and checks
   db.js  db-config.js                                               MongoDB client
   shareImage.jsx    1200×630 share cards for the opengraph-image routes
