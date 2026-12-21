@@ -17,9 +17,10 @@ import {
   FaXmark,
 } from "react-icons/fa6";
 
+import ChatMarkdown from "@/components/chatbot/ChatMarkdown";
 import { createLocalAssistantReply } from "@/lib/assistantEngine";
+import { readChatStream } from "@/lib/chatStream";
 import {
-  buildCompactKnowledge,
   flattenKnowledge,
   loadPortfolioKnowledge,
 } from "@/lib/portfolioKnowledge";
@@ -29,6 +30,11 @@ import {
 /* ------------------------------------------------------------------ */
 
 const STORAGE_KEY = "afrid-portfolio-chat";
+const PHONE_QUERY = "(max-width: 767px)";
+const SCROLL_BOTTOM_THRESHOLD = 80;
+const MAX_SERVER_HISTORY = 6;
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const MAX_HISTORY = 20;
 const RATE_LIMIT_WINDOW = 60_000;
 const RATE_LIMIT_MAX = 8;
@@ -144,6 +150,9 @@ const PortfolioChatbot = () => {
   const recognitionRef = useRef(null);
   const abortRef = useRef(null);
   const submitMessageRef = useRef(null);
+  const fabRef = useRef(null);
+  const stickToBottomRef = useRef(true);
+  const [showJump, setShowJump] = useState(false);
 
   const flatKnowledge = useMemo(
     () => (knowledge ? flattenKnowledge(knowledge) : null),
@@ -153,38 +162,73 @@ const PortfolioChatbot = () => {
   const quickPrompts =
     flatKnowledge?.profile?.assistant?.quickPrompts || DEFAULT_QUICK_PROMPTS;
 
-  /* -------------------- Stable mobile viewport -------------------- */
+  /* -------------------- Visible viewport + keyboard offset -------------------- */
+  // The panel height follows the visual viewport, so it shrinks above the on-screen
+  // keyboard instead of running off the top. Falls back to 100dvh in CSS.
   useEffect(() => {
-    const setVh = () => {
-      document.documentElement.style.setProperty("--chat-height", `${window.innerHeight}px`);
+    const viewport = window.visualViewport;
+    const root = document.documentElement;
+
+    const update = () => {
+      const height = viewport ? viewport.height : window.innerHeight;
+      root.style.setProperty("--chat-height", `${height}px`);
+      root.style.setProperty("--keyboard-offset", `${Math.max(0, window.innerHeight - height)}px`);
     };
 
-    setVh();
-    window.addEventListener("resize", setVh);
-
-    return () => window.removeEventListener("resize", setVh);
-  }, []);
-
-  /* -------------------- Mobile keyboard offset -------------------- */
-  useEffect(() => {
-    if (!window.visualViewport) {
-      return undefined;
-    }
-
-    const handler = () => {
-      const offset = Math.max(0, window.innerHeight - window.visualViewport.height);
-      document.documentElement.style.setProperty("--keyboard-offset", `${offset}px`);
-    };
-
-    handler();
-    window.visualViewport.addEventListener("resize", handler);
-    window.visualViewport.addEventListener("scroll", handler);
+    update();
+    window.addEventListener("resize", update);
+    viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
 
     return () => {
-      window.visualViewport.removeEventListener("resize", handler);
-      window.visualViewport.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", update);
+      viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
     };
   }, []);
+
+  /* -------------------- Close, Esc, focus trap, scroll lock -------------------- */
+  const closeChat = useCallback(() => {
+    setOpen(false);
+    fabRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const isPhone = window.matchMedia(PHONE_QUERY).matches;
+    const previousOverflow = document.body.style.overflow;
+    if (isPhone) document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeChat();
+        return;
+      }
+      if (event.key !== "Tab" || !isPhone || !panelRef.current) return;
+
+      // Phones show the chat as a sheet, so keep Tab inside it (panel + launcher button).
+      const focusable = [
+        ...panelRef.current.querySelectorAll(FOCUSABLE_SELECTOR),
+        ...(fabRef.current ? [fabRef.current] : []),
+      ];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, closeChat]);
 
   /* -------------------- Load knowledge + history -------------------- */
   useEffect(() => {
@@ -256,10 +300,30 @@ const PortfolioChatbot = () => {
   }, [open]);
 
   /* -------------------- Auto-scroll -------------------- */
+  // Follow new text only while the reader is at the bottom; otherwise show a jump button.
+  const scrollToBottom = useCallback((behavior = "smooth") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    stickToBottomRef.current = true;
+    setShowJump(false);
+    el.scrollTo({ top: el.scrollHeight, behavior });
+  }, []);
+
+  const handleMessagesScroll = useCallback((event) => {
+    const el = event.currentTarget;
+    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < SCROLL_BOTTOM_THRESHOLD;
+    stickToBottomRef.current = atBottom;
+    setShowJump(!atBottom);
+  }, []);
+
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    if (stickToBottomRef.current) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "auto" });
+    } else {
+      setShowJump(true);
+    }
   }, [messages, loading, open]);
 
   const measureAndResize = useCallback((el) => {
@@ -361,9 +425,10 @@ const PortfolioChatbot = () => {
   }, []);
 
   /* -------------------- API call -------------------- */
-  const requestAssistantReply = async (question, history) => {
-    if (!knowledge) throw new Error("Knowledge not loaded");
-
+  // Streams the reply from /api/chat. Any non-2xx status (429 rate limit, 503 Gemini
+  // failure or timeout, ...) throws before a single chunk arrives, which the caller
+  // answers with the local engine. A break after text arrived throws StreamInterruptedError.
+  const requestAssistantStream = async (question, history, onDelta) => {
     abortRef.current?.abort?.();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -376,20 +441,20 @@ const PortfolioChatbot = () => {
         message: question,
         mode,
         history: history
-          .slice(-8)
+          .slice(-MAX_SERVER_HISTORY)
           .map(({ role, content }) => ({ role, content })),
-        knowledge: buildCompactKnowledge(knowledge),
       }),
     });
 
-    if (!response.ok) throw new Error(`API ${response.status}`);
-    return response.json();
+    if (!response.ok || !response.body) throw new Error(`API ${response.status}`);
+    return readChatStream(response, onDelta);
   };
 
   /* -------------------- Submit -------------------- */
   const submitMessage = useCallback(
-    async (value) => {
-      const question = (value ?? input).trim();
+    // baseMessages lets "Try again" resend a question without duplicating it in the history.
+    async (value, baseMessages = messages) => {
+      const question = (typeof value === "string" ? value : input).trim();
 
       if (!knowledge) {
         setError("Assistant is still loading. Try again in a moment.");
@@ -398,35 +463,85 @@ const PortfolioChatbot = () => {
       if (!question || loading || streamingId) return;
       if (!canSendMessage()) return;
 
-      const userMessage = createMessage("user", question);
-      const nextMessages = [...messages, userMessage];
+      const nextMessages = [...baseMessages, createMessage("user", question)];
       setMessages(nextMessages);
       setInput("");
+      setError("");
       setLoading(true);
+      stickToBottomRef.current = true;
+
+      const replyId = `assistant-${uid()}`;
+      let streamedText = "";
+      let hasStarted = false;
+
+      const handleDelta = (chunk) => {
+        streamedText += chunk;
+        const text = streamedText;
+        if (hasStarted) {
+          setMessages((curr) => curr.map((m) => (m.id === replyId ? { ...m, content: text } : m)));
+          return;
+        }
+        hasStarted = true;
+        setLoading(false);
+        setStreamingId(replyId);
+        setMessages((curr) => [
+          ...curr,
+          createMessage("assistant", text, [], { id: replyId, streaming: true }),
+        ]);
+      };
 
       try {
-        let reply;
-        try {
-          reply = await requestAssistantReply(question, nextMessages);
-        } catch (e) {
-          if (e?.name === "AbortError") return;
-          // Fallback to local engine
-          reply = createLocalAssistantReply({ query: question, knowledge, mode });
-          reply = { answer: reply.text, actions: reply.actions || [] };
+        const { actions } = await requestAssistantStream(question, baseMessages, handleDelta);
+        if (hasStarted) {
+          setMessages((curr) =>
+            curr.map((m) => (m.id === replyId ? { ...m, content: streamedText, actions, streaming: false } : m)),
+          );
+          return;
+        }
+        // Stream finished without any text: treat it like a failure and use the local engine.
+        throw new Error("Empty reply");
+      } catch (e) {
+        if (e?.name === "AbortError") return;
+
+        if (hasStarted) {
+          // Keep what arrived and offer a retry.
+          setMessages((curr) =>
+            curr.map((m) =>
+              m.id === replyId ? { ...m, streaming: false, interrupted: true, retryQuestion: question } : m,
+            ),
+          );
+          return;
         }
 
+        try {
+          const local = createLocalAssistantReply({ query: question, knowledge, mode });
+          setLoading(false);
+          await streamAssistantReply(
+            local.text || "I couldn't find an answer for that. Try asking differently?",
+            local.actions || [],
+          );
+        } catch {
+          setError("Something went wrong. Please try again.");
+        }
+      } finally {
         setLoading(false);
-        await streamAssistantReply(
-          reply.answer || "I couldn't find an answer for that. Try asking differently?",
-          reply.actions || [],
-        );
-      } catch {
-        setLoading(false);
-        setError("Something went wrong. Please try again.");
+        setStreamingId(null);
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [input, knowledge, loading, streamingId, messages, mode],
+  );
+
+  // Drops the interrupted reply and its question, then asks again.
+  const retryInterrupted = useCallback(
+    (message) => {
+      const index = messages.findIndex((m) => m.id === message.id);
+      if (index < 1 || loading || streamingId) return;
+      const base = messages.slice(0, index - 1);
+      setMessages(base);
+      submitMessageRef.current?.(message.retryQuestion, base);
+    },
+    [messages, loading, streamingId],
   );
 
   /* -------------------- Voice input -------------------- */
@@ -506,7 +621,7 @@ const PortfolioChatbot = () => {
               className="chat-panel pointer-events-auto mb-4 flex w-[calc(100vw-24px)] min-w-0 max-w-[440px] flex-col overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-black/60 sm:w-[420px]"
             >
               {/* ---------- HEADER ---------- */}
-              <header className="border-b border-border bg-raised px-4 py-4">
+              <header className="border-b border-border bg-raised px-4 py-3 sm:py-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent">
@@ -534,7 +649,7 @@ const PortfolioChatbot = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setOpen(false)}
+                      onClick={closeChat}
                       aria-label="Close assistant"
                       title="Close"
                       className={iconButtonClass}
@@ -545,7 +660,7 @@ const PortfolioChatbot = () => {
                 </div>
 
                 {/* Mode toggle */}
-                <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Assistant mode">
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4" role="group" aria-label="Assistant mode">
                   {[
                     { id: "general", label: "General" },
                     { id: "bookeeds", label: "Ask Bookeeds" },
@@ -573,7 +688,8 @@ const PortfolioChatbot = () => {
                 role="log"
                 aria-live="polite"
                 aria-label="Conversation"
-                className="flex-1 overflow-y-auto px-3 py-4 [-webkit-overflow-scrolling:touch] sm:px-4 sm:py-5"
+                onScroll={handleMessagesScroll}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [-webkit-overflow-scrolling:touch] sm:px-4 sm:py-5"
               >
                 <div className="space-y-4">
                   {messages.map((message) => {
@@ -588,15 +704,28 @@ const PortfolioChatbot = () => {
                       >
                         <div className="max-w-[92%] sm:max-w-[88%]">
                           <div
-                            className={`whitespace-pre-line break-words rounded-2xl px-3.5 py-3 text-sm leading-6 sm:px-4 ${
+                            className={`[overflow-wrap:anywhere] rounded-2xl px-3.5 py-3 text-sm leading-6 sm:px-4 ${
                               assistant ? "border border-border bg-raised text-text" : "bg-accent text-on-accent"
                             }`}
                           >
-                            {message.content}
+                            {assistant ? <ChatMarkdown text={message.content} /> : <span className="whitespace-pre-line">{message.content}</span>}
                             {message.streaming && (
                               <span className="ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 bg-current" aria-hidden="true" />
                             )}
                           </div>
+                          {message.interrupted && (
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+                              <span>The reply was interrupted.</span>
+                              <button
+                                type="button"
+                                onClick={() => retryInterrupted(message)}
+                                disabled={loading || !!streamingId}
+                                className={chipClass}
+                              >
+                                Try again
+                              </button>
+                            </div>
+                          )}
                           <div className={`mt-1 px-1 text-[11px] text-muted ${assistant ? "" : "text-right"}`}>
                             {message.time}
                           </div>
@@ -626,8 +755,19 @@ const PortfolioChatbot = () => {
               </div>
 
               {/* ---------- FOOTER ---------- */}
-              <div className="border-t border-border bg-raised p-3 sm:p-4">
-                <div className="mb-3 flex flex-nowrap gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [touch-action:pan-x] [&::-webkit-scrollbar]:hidden">
+              <div className="relative border-t border-border bg-raised p-3 sm:p-4">
+                {showJump && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToBottom()}
+                    aria-label="Scroll to latest message"
+                    title="Scroll to latest message"
+                    className="absolute -top-12 left-1/2 inline-flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-surface text-text shadow-lg shadow-black/40 hover:border-accent hover:text-accent"
+                  >
+                    <FaArrowDown aria-hidden="true" />
+                  </button>
+                )}
+                <div className={`mb-3 flex-nowrap gap-2 overflow-x-auto pb-1 ${messages.length > 1 ? "max-sm:hidden sm:flex" : "flex"} [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [touch-action:pan-x] [&::-webkit-scrollbar]:hidden`}>
                   {quickPrompts.map((prompt) => (
                     <button
                       key={prompt}
@@ -667,7 +807,7 @@ const PortfolioChatbot = () => {
                     rows={1}
                     placeholder="Ask anything about Afrid..."
                     aria-label="Type your question"
-                    className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-sm text-text placeholder:text-muted"
+                    className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-base text-text placeholder:text-muted"
                   />
                   {voiceSupported && (
                     <button
@@ -701,7 +841,8 @@ const PortfolioChatbot = () => {
         {/* ---------- FAB ---------- */}
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          ref={fabRef}
+          onClick={() => (open ? closeChat() : setOpen(true))}
           aria-label={open ? "Close assistant" : "Open assistant"}
           aria-controls="portfolio-chat-panel"
           aria-expanded={open}
