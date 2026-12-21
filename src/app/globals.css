@@ -297,6 +297,13 @@ textarea {
   height: min(720px, calc(var(--chat-height, 100dvh) - var(--chat-bottom) - 5rem - var(--nav-clear)));
 }
 
+@media (min-width: 768px) {
+  .chat-panel {
+    /* 190px = launcher + gaps (~105px) + floating navbar (~85px), so the panel never slides under it */
+    height: min(680px, calc(var(--chat-height, 100dvh) - 190px));
+  }
+}
+
 /* ---------- Hero ---------- */
 
 /* The "Up next" ticker sits in the hero grid, directly under the links, so it is on the first screen. */

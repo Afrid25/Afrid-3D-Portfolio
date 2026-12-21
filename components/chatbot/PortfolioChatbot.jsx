@@ -500,7 +500,7 @@ const PortfolioChatbot = () => {
               className="chat-panel pointer-events-auto mb-4 flex w-[calc(100vw-24px)] min-w-0 max-w-[440px] flex-col overflow-hidden rounded-2xl border border-border bg-surface text-text shadow-2xl shadow-black/60 sm:w-[420px]"
             >
               {/* ---------- HEADER ---------- */}
-              <header className="border-b border-border bg-raised px-4 py-3 sm:py-4">
+              <header className="shrink-0 border-b border-border bg-raised px-4 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent">
@@ -539,7 +539,11 @@ const PortfolioChatbot = () => {
                 </div>
 
                 {/* Mode toggle */}
-                <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4" role="group" aria-label="Assistant mode">
+                <div
+                  className="mt-3 grid h-9 grid-cols-2 gap-0.5 rounded-lg border border-border bg-surface p-0.5"
+                  role="group"
+                  aria-label="Assistant mode"
+                >
                   {[
                     { id: "general", label: "General" },
                     { id: "bookeeds", label: "Ask Bookeeds" },
@@ -549,10 +553,8 @@ const PortfolioChatbot = () => {
                       type="button"
                       onClick={() => setMode(item.id)}
                       aria-pressed={mode === item.id}
-                      className={`min-h-11 rounded-full border px-3 text-[11px] font-semibold uppercase tracking-[0.08em] sm:text-xs sm:tracking-[0.14em] ${
-                        mode === item.id
-                          ? "border-accent bg-accent text-on-accent"
-                          : "border-border bg-surface text-muted hover:border-accent hover:text-text"
+                      className={`rounded px-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                        mode === item.id ? "bg-accent text-on-accent" : "text-muted hover:text-text"
                       }`}
                     >
                       {item.label}
@@ -634,7 +636,7 @@ const PortfolioChatbot = () => {
               </div>
 
               {/* ---------- FOOTER ---------- */}
-              <div className="relative border-t border-border bg-raised p-3 sm:p-4">
+              <div className="relative shrink-0 border-t border-border bg-raised p-3">
                 {showJump && (
                   <button
                     type="button"
@@ -646,7 +648,7 @@ const PortfolioChatbot = () => {
                     <FaArrowDown aria-hidden="true" />
                   </button>
                 )}
-                <div className={`mb-3 flex-nowrap gap-2 overflow-x-auto pb-1 ${messages.length > 1 ? "max-sm:hidden sm:flex" : "flex"} [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [touch-action:pan-x] [&::-webkit-scrollbar]:hidden`}>
+                <div className={`mb-2 flex-nowrap gap-2 overflow-x-auto pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] ${messages.length > 1 ? "hidden" : "flex"} [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [touch-action:pan-x] [&::-webkit-scrollbar]:hidden`}>
                   {quickPrompts.map((prompt) => (
                     <button
                       key={prompt}
@@ -667,7 +669,7 @@ const PortfolioChatbot = () => {
                     e.preventDefault();
                     submitMessage();
                   }}
-                  className="flex items-end gap-2 rounded-2xl border border-border bg-surface p-2 focus-within:border-accent"
+                  className="flex items-end gap-2 rounded-2xl border border-border bg-surface p-2 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent"
                 >
                   <textarea
                     ref={(el) => {
@@ -686,7 +688,7 @@ const PortfolioChatbot = () => {
                     rows={1}
                     placeholder="Ask anything about Afrid..."
                     aria-label="Type your question"
-                    className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-base text-text placeholder:text-muted"
+                    className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-base text-text outline-none placeholder:text-muted focus-visible:outline-none"
                   />
                   {voiceSupported && (
                     <button
