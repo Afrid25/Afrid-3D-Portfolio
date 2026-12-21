@@ -540,7 +540,7 @@ const PortfolioChatbot = () => {
 
                 {/* Mode toggle */}
                 <div
-                  className="mt-3 grid h-9 grid-cols-2 gap-0.5 rounded-lg border border-border bg-surface p-0.5"
+                  className="mt-3 grid h-[50px] grid-cols-2 gap-0.5 md:h-9 rounded-lg border border-border bg-surface p-0.5"
                   role="group"
                   aria-label="Assistant mode"
                 >
