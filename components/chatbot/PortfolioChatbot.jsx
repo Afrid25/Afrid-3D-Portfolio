@@ -18,6 +18,9 @@ import {
 } from "react-icons/fa6";
 
 import ChatMarkdown from "@/components/chatbot/ChatMarkdown";
+import { createMessage, getActionIcon, getContactActions, uid } from "@/components/chatbot/chatMessages";
+import TypingIndicator from "@/components/chatbot/TypingIndicator";
+import { useChatPanel } from "@/lib/hooks/useChatPanel";
 import { createLocalAssistantReply } from "@/lib/assistantEngine";
 import { readChatStream } from "@/lib/chatStream";
 import {
@@ -30,11 +33,8 @@ import {
 /* ------------------------------------------------------------------ */
 
 const STORAGE_KEY = "afrid-portfolio-chat";
-const PHONE_QUERY = "(max-width: 767px)";
 const SCROLL_BOTTOM_THRESHOLD = 80;
 const MAX_SERVER_HISTORY = 6;
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const MAX_HISTORY = 20;
 const RATE_LIMIT_WINDOW = 60_000;
 const RATE_LIMIT_MAX = 8;
@@ -53,61 +53,6 @@ const DEFAULT_QUICK_PROMPTS = [
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
-
-const nowTime = () =>
-  new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit" }).format(new Date());
-
-const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-
-const createMessage = (role, content, actions = [], extras = {}) => ({
-  id: `${role}-${uid()}`,
-  role,
-  content,
-  actions,
-  time: nowTime(),
-  ...extras,
-});
-
-// Contact details come from settings.socials (via /api/knowledge); missing ones are skipped.
-const getContactActions = (profile = {}) =>
-  [
-    { label: "WhatsApp", type: "link", value: profile.links?.whatsapp },
-    { label: "Telegram", type: "link", value: profile.links?.telegram },
-    { label: "Email Afrid", type: "link", value: profile.email ? `mailto:${profile.email}` : "" },
-  ].filter((action) => action.value);
-
-const getActionIcon = (action) => {
-  const label = (action.label || "").toLowerCase();
-  if (label.includes("whatsapp")) return <FaWhatsapp aria-hidden="true" />;
-  if (label.includes("telegram")) return <FaTelegram aria-hidden="true" />;
-  if (label.includes("email") || label.includes("mail")) return <FaEnvelope aria-hidden="true" />;
-  if (action.type === "download") return <FaDownload aria-hidden="true" />;
-  if (action.type === "scroll") return <FaArrowDown aria-hidden="true" />;
-  return <FaBriefcase aria-hidden="true" />;
-};
-
-/* ------------------------------------------------------------------ */
-/*  Typing Indicator                                                   */
-/* ------------------------------------------------------------------ */
-
-const TypingIndicator = () => (
-  <div className="flex justify-start">
-    <div
-      className="inline-flex items-center gap-1.5 rounded-2xl border border-border bg-raised px-4 py-3 text-muted"
-      aria-label="Assistant is typing"
-      role="status"
-    >
-      {[0, 1, 2].map((i) => (
-        <motion.span
-          key={i}
-          animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
-          transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.16 }}
-          className="h-1.5 w-1.5 rounded-full bg-muted"
-        />
-      ))}
-    </div>
-  </div>
-);
 
 /* ------------------------------------------------------------------ */
 /*  Main Component                                                     */
@@ -162,73 +107,7 @@ const PortfolioChatbot = () => {
   const quickPrompts =
     flatKnowledge?.profile?.assistant?.quickPrompts || DEFAULT_QUICK_PROMPTS;
 
-  /* -------------------- Visible viewport + keyboard offset -------------------- */
-  // The panel height follows the visual viewport, so it shrinks above the on-screen
-  // keyboard instead of running off the top. Falls back to 100dvh in CSS.
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    const root = document.documentElement;
-
-    const update = () => {
-      const height = viewport ? viewport.height : window.innerHeight;
-      root.style.setProperty("--chat-height", `${height}px`);
-      root.style.setProperty("--keyboard-offset", `${Math.max(0, window.innerHeight - height)}px`);
-    };
-
-    update();
-    window.addEventListener("resize", update);
-    viewport?.addEventListener("resize", update);
-    viewport?.addEventListener("scroll", update);
-
-    return () => {
-      window.removeEventListener("resize", update);
-      viewport?.removeEventListener("resize", update);
-      viewport?.removeEventListener("scroll", update);
-    };
-  }, []);
-
-  /* -------------------- Close, Esc, focus trap, scroll lock -------------------- */
-  const closeChat = useCallback(() => {
-    setOpen(false);
-    fabRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    if (!open) return undefined;
-
-    const isPhone = window.matchMedia(PHONE_QUERY).matches;
-    const previousOverflow = document.body.style.overflow;
-    if (isPhone) document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        closeChat();
-        return;
-      }
-      if (event.key !== "Tab" || !isPhone || !panelRef.current) return;
-
-      // Phones show the chat as a sheet, so keep Tab inside it (panel + launcher button).
-      const focusable = [
-        ...panelRef.current.querySelectorAll(FOCUSABLE_SELECTOR),
-        ...(fabRef.current ? [fabRef.current] : []),
-      ];
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, closeChat]);
+  const { closeChat } = useChatPanel({ open, setOpen, panelRef, fabRef });
 
   /* -------------------- Load knowledge + history -------------------- */
   useEffect(() => {
