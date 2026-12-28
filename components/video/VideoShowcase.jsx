@@ -8,7 +8,7 @@ import VideoModal from "@/components/video/VideoModal"
 import YouTubeThumbnail from "@/components/ui/YouTubeThumbnail"
 
 // Same condition as the pinned layout in globals.css (.edit-stack), plus motion being welcome.
-const PREVIEW_QUERY = "(min-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)"
+const PREVIEW_QUERY = "(min-width: 768px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)"
 // The panel lying across this thin line, 30% down the screen, is the one in front.
 const FRONT_LINE_MARGIN = "-30% 0px -69% 0px"
 const REST_MS = 700

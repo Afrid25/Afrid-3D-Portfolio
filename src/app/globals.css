@@ -800,11 +800,12 @@ dialog.glass {
   A slot is a 16:9 panel (56.25% of the width) plus a 10% gap, so the panel starts to be
   covered 10 / 66.25 ≈ 15% into its own part of the scroll.
 */
-@media (min-width: 768px) and (min-height: 560px) {
+@media (min-width: 768px) and (min-height: 480px) {
   .edit-stack {
+    --panel-w: min(100%, calc((100svh - var(--nav-clear) - 1rem) * 16 / 9)); /* fits under the navbar */
     display: block;
-    width: min(100%, calc((100svh - var(--nav-clear) - 1rem) * 16 / 9));
-    margin: 2rem 0 -10%; /* the last slot's gap is not needed below the section */
+    width: var(--panel-w);
+    margin: 2rem auto calc(var(--panel-w) * -0.1); /* the last slot's gap is not needed below the section */
     padding: 0;
     overflow: visible;
   }
@@ -877,9 +878,26 @@ dialog.glass {
   }
 }
 
+/* Small laptops: the panel is lower, so the text beside a Short gets tighter to stay fully visible. */
+@media (min-width: 768px) and (min-height: 480px) and (max-height: 700px) {
+  .edit-panel-short .edit-caption {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .edit-panel-short .edit-title {
+    font-size: 1.5rem;
+  }
+
+  .edit-panel-short .edit-description {
+    margin-top: 0.75rem;
+    -webkit-line-clamp: 2;
+  }
+}
+
 /* While a panel is being covered it steps back: a little smaller and darker, tied to the scroll. */
 @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
-  @media (min-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 768px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
     .edit-stack {
       view-timeline: --edits block;
       view-timeline-inset: var(--nav-clear) 0px;
