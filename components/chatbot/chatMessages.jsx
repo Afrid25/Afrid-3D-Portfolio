@@ -14,6 +14,9 @@ export const createMessage = (role, content, actions = [], extras = {}) => ({
   ...extras,
 });
 
+export const chipClass =
+  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-border px-4 text-[13px] font-semibold text-text hover:border-accent hover:text-accent disabled:opacity-50";
+
 // Contact details come from settings.socials (via /api/knowledge); missing ones are skipped.
 export const getContactActions = (profile = {}) =>
   [
@@ -31,7 +34,3 @@ export const getActionIcon = (action) => {
   if (action.type === "scroll") return <FaArrowDown aria-hidden="true" />;
   return <FaBriefcase aria-hidden="true" />;
 };
-
-/* ------------------------------------------------------------------ */
-/*  Typing Indicator                                                   */
-/* ------------------------------------------------------------------ */

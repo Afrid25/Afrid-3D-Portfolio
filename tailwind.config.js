@@ -1,3 +1,5 @@
+import plugin from "tailwindcss/plugin"
+
 // Colours come from the CSS variables in src/app/globals.css (single source of truth).
 const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`
 
@@ -35,7 +37,10 @@ const config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Phones in landscape: `short:` styles save height in the chat.
+    plugin(({ addVariant }) => addVariant("short", "@media (max-height: 480px)")),
+  ],
 }
 
 export default config
