@@ -123,7 +123,7 @@
       "technologies",
       "stack"
     ],
-    "answer": "Core skills: React, JavaScript, TypeScript, Tailwind CSS, Node.js, Firebase, modern web APIs, 3D on the web (three.js/react-three-fiber), and AI-assisted development workflows including prompt engineering.",
+    "answer": "Core skills: React, Next.js, JavaScript, TypeScript, Tailwind CSS, Node.js, Express, MongoDB and Firebase, plus AI-assisted development. The first version of this portfolio used react-three-fiber for 3D.",
     "tags": [
       "skills",
       "techstack"
@@ -600,7 +600,7 @@
       "libraries",
       "favorite libs"
     ],
-    "answer": "Common picks: React, Vite, Tailwind, Firebase, and small utility libraries to keep bundles minimal.",
+    "answer": "Common picks: React, Next.js, Tailwind CSS and Express.",
     "tags": [
       "techstack"
     ]
@@ -835,7 +835,7 @@
       "unique",
       "what makes him unique"
     ],
-    "answer": "His uniqueness comes from combining student-centered product thinking with AI-assisted web development and 3D presentation skills.",
+    "answer": "He combines student-centered product thinking, AI-assisted full-stack web development and video editing.",
     "tags": [
       "hiring"
     ]
@@ -1082,7 +1082,7 @@
       "firebase",
       "firestore"
     ],
-    "answer": "He uses Firebase for authentication, real-time data sync, and cloud functions in prototypes.",
+    "answer": "Yes, he has used Firebase Authentication and Firestore in projects.",
     "tags": [
       "skills"
     ]
@@ -1131,7 +1131,7 @@
       "does he use vite?",
       "vite"
     ],
-    "answer": "He likes Vite for fast local development and simple build configuration.",
+    "answer": "He used Vite for the first version of this portfolio and now mostly uses Next.js.",
     "tags": [
       "skills"
     ]
@@ -1183,7 +1183,7 @@
       "database",
       "databases"
     ],
-    "answer": "He works with databases like Firestore and understands basic data modeling and persistence for apps.",
+    "answer": "Yes, he uses MongoDB in most projects, plus MySQL in Bookeeds, PostgreSQL in MATVerse Ecommerce and Firestore in Blood For Life.",
     "tags": [
       "skills"
     ]
@@ -1730,7 +1730,7 @@
       "early stage",
       "beta"
     ],
-    "answer": "Bookeeds is in early-stage development with a focus on validating the core student productivity experience and gathering user feedback.",
+    "answer": "Bookeeds is in development and has no user feedback to report yet.",
     "tags": [
       "product",
       "startup"
@@ -1969,7 +1969,7 @@
       "bookeeds",
       "iteration"
     ],
-    "answer": "He improves Bookeeds through small experiments, user feedback, and analyzing which student workflows are most valuable.",
+    "answer": "Bookeeds is still in development, and he keeps building it himself. There is no user feedback to report yet.",
     "tags": [
       "product"
     ]
