@@ -31,7 +31,7 @@ export default async function SiteLayout({ children }) {
         <MobileTabBar showVideoTab={showVideoTab} />
       </div>
 
-      <Script id="clarity" strategy="afterInteractive">
+      <Script id="clarity-script" strategy="afterInteractive">
         {clarityScript}
       </Script>
     </>
