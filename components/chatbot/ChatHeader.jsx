@@ -12,7 +12,7 @@ const iconButtonClass =
 // into the same row, so messages keep the height.
 export default function ChatHeader({ titleId, status, mode, onModeChange, canClear, onClear, onClose }) {
   return (
-    <header className="flex shrink-0 flex-wrap items-center border-b border-border pl-4 pr-2 pt-1.5 short:pt-0">
+    <header className="chat-header flex shrink-0 flex-wrap items-center border-b pl-4 pr-2 pt-1.5 short:pt-0">
       <div className="min-w-0 flex-1">
         <h2 id={titleId} className="truncate !text-[15px] !font-semibold !leading-tight !tracking-normal">
           Portfolio Assistant

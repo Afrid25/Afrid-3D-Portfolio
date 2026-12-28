@@ -241,16 +241,65 @@ textarea {
   color: rgb(var(--color-accent));
 }
 
+/* ---------- Glass ---------- */
+
+/*
+  Only for layers that float over content: navbar and its menu, phone tab bar, popups, chat
+  header and the text over videos. Cards stay solid. Each opacity keeps its text at 4.5:1 or
+  more even over a pure white image. Solid without backdrop-filter or with reduced transparency.
+*/
+:root {
+  --glass-opacity: 0.86;
+  --glass-opacity-clear: 0.76; /* only white text on it, or a dark backdrop behind it */
+  --glass-blur: blur(12px);
+  --glass-border: rgb(var(--color-text) / 0.14);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-opacity: 1;
+    --glass-opacity-clear: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-opacity: 1;
+    --glass-opacity-clear: 1;
+    --glass-blur: none;
+  }
+}
+
+.site-nav::before,
+.tab-bar,
+.chat-header,
+.glass {
+  border-color: var(--glass-border);
+  background: rgb(var(--color-surface) / var(--glass-opacity));
+  backdrop-filter: var(--glass-blur);
+}
+
+dialog.glass {
+  background: rgb(var(--color-surface) / var(--glass-opacity-clear));
+}
+
 /* ---------- Navbar ---------- */
 
 .site-nav {
   inset: 0.75rem var(--scrollbar-gap, 0px) auto 0;
   margin-inline: auto;
   width: min(calc(100% - 1.5rem - var(--scrollbar-gap, 0px)), 70rem);
-  border: 1px solid rgb(var(--color-border));
+}
+
+/* The glass is a layer of its own: a backdrop-filter on the navbar itself would stop the menu inside it from blurring the page. */
+.site-nav::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-width: 1px;
+  border-style: solid;
   border-radius: var(--radius-md);
-  background: rgb(var(--color-surface) / 0.92);
-  backdrop-filter: blur(12px);
+  content: "";
 }
 
 .nav-inner {
@@ -268,9 +317,12 @@ textarea {
   .site-nav {
     inset: 0 0 auto;
     width: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site-nav::before {
     border-width: 0 0 1px;
     border-radius: 0;
-    padding-top: env(safe-area-inset-top, 0px);
   }
 }
 
@@ -286,9 +338,8 @@ textarea {
   inset: auto 0 0;
   z-index: 40;
   padding-bottom: var(--safe-bottom);
-  border-top: 1px solid rgb(var(--color-border));
-  background: rgb(var(--color-surface) / 0.96);
-  backdrop-filter: blur(12px);
+  border-top-width: 1px;
+  border-top-style: solid;
 }
 
 /* ---------- Chat panel (components/chatbot/ChatPanel.jsx, a native <dialog>) ---------- */
@@ -370,6 +421,7 @@ textarea {
   .chat-panel {
     --chat-hidden: translateX(100%);
     width: 420px;
+    background: none; /* the page shows through the glass header; the rest is solid */
   }
 
   .chat-panel::backdrop {
@@ -379,6 +431,10 @@ textarea {
   .chat-panel-body {
     padding-left: 0;
     border-left: 1px solid rgb(var(--color-border));
+  }
+
+  .chat-panel-body > :not(.chat-header) {
+    background: rgb(var(--color-surface));
   }
 }
 
@@ -642,9 +698,10 @@ textarea {
     inset: auto 1rem 1rem;
     align-items: center;
     padding: 0.9rem 1.1rem;
-    border: 1px solid rgb(var(--color-border));
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
-    background: rgb(var(--color-surface));
+    background: rgb(var(--color-surface) / var(--glass-opacity-clear));
+    backdrop-filter: var(--glass-blur);
   }
 
   .edit-title {
@@ -665,6 +722,7 @@ textarea {
     border: 0;
     border-radius: 0;
     background: none;
+    backdrop-filter: none;
     gap: 1.5rem;
   }
 

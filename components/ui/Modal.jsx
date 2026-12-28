@@ -46,7 +46,7 @@ export default function Modal({ isOpen, onClose, label, labelledBy, className = 
       aria-labelledby={labelledBy}
       onClose={handleClose}
       onClick={handleClick}
-      className={`m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text backdrop:bg-bg/90 ${className}`}
+      className={`m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-hidden glass rounded-2xl border p-0 text-text backdrop:bg-bg/70 ${className}`}
     >
       {isOpen ? children : null}
     </dialog>

@@ -87,7 +87,7 @@ export default function Navbar({ resumeUrl, showVideoPage = false }) {
           ref={panelRef}
           id={PANEL_ID}
           hidden={!isOpen}
-          className="absolute inset-x-3 top-full mt-2 rounded-2xl border border-border bg-surface p-2 shadow-2xl shadow-black/50 md:left-auto md:right-[clamp(1.15rem,3vw,2.5rem)] md:w-64"
+          className="absolute inset-x-3 top-full mt-2 glass rounded-2xl border p-2 shadow-2xl shadow-black/50 md:left-auto md:right-[clamp(1.15rem,3vw,2.5rem)] md:w-64"
         >
           <ul>
             {navLinks.map(({ id, title }) => (
