@@ -66,7 +66,7 @@ const trimHistory = ([greeting, ...rest]) => [greeting, ...rest.slice(1 - MAX_HI
 /*  Main Component                                                     */
 /* ------------------------------------------------------------------ */
 
-const PortfolioChatbot = ({ isOpen, onClose, onReply }) => {
+const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
   const router = useRouter();
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
@@ -104,6 +104,10 @@ const PortfolioChatbot = ({ isOpen, onClose, onReply }) => {
     if (window.matchMedia(MOUSE_QUERY).matches) textarea?.focus({ preventScroll: true });
     else if (document.activeElement !== textarea) dialogRef.current?.focus({ preventScroll: true });
   }, []);
+
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
 
   // Never keep listening after the chat is closed.
   useEffect(() => {
