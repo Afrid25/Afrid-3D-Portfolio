@@ -18,7 +18,7 @@ Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, phot
 ## Navigation
 
 - Desktop (768px+): header with logo, "Video Editing" (while `showVideoPage` is on) and a Menu dropdown holding every section link plus View Resume / Download.
-- Phones (<768px): the header is only the logo and a small Resume button (opens the PDF in a new tab). The bottom tab bar (`components/navbar/MobileTabBar.jsx`, tabs from `getMobileTabs` in `lib/data/navigation.js`) is the only navigation: Home · Projects · Certificates · Video · Contact, with Skills in place of Video while the video page is not live. Five tabs at most, icon + short label. Sections without a tab (Journey, About, Skills while Video shows) are reached by scrolling; the resume download link is in the hero. Never add a menu button back on phones, and keep the chat launcher above the bar (`--chat-bottom`).
+- Phones (<768px): the header is only the logo and a small Resume button (opens the PDF in a new tab). The bottom tab bar (`components/navbar/MobileTabBar.jsx`, tabs from `getMobileTabs` in `lib/data/navigation.js`) is the only navigation: Home · Projects · Certificates · Video · Contact, with Skills in place of Video while the video page is not live. Five tabs at most, icon + short label. Sections without a tab (Journey, About, Skills while Video shows) are reached by scrolling; the resume download link is in the hero. Never add a menu button back on phones, and keep the chat launcher above the bar (`--chat-bottom`). While the assistant is open it covers the header and the tab bar, and Back closes it first.
 
 ## Stack
 
@@ -28,6 +28,7 @@ Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, phot
 - react-icons for icons, `next/image` for every image, `next/font` for Geist (UI) and Geist Mono (eyebrows, tags, stack chips, dates)
 - Contact form: EmailJS from the browser (`NEXT_PUBLIC_EMAILJS_*`)
 - Assistant: `src/app/api/chat/route.js` streams Gemini replies as newline-delimited JSON events (`delta`, then `done` with actions, or `error`). Model comes from `GEMINI_MODEL` (default in `lib/chat.js`), key from `GEMINI_API_KEY` (server only). Each request sends a short core profile summary plus the top 15 records found by `lib/chat.js`, the last 6 history messages, and a 500-character message cap; knowledge is always built on the server by `lib/content/knowledge.js` (database + `lib/knowledge/*.json`), never taken from the browser. Status codes: 400 bad input, 429 rate limit, 503/504 Gemini failure or timeout. The browser (`lib/chatStream.js`) falls back to `lib/assistantEngine.js` on any error before text arrives; if the stream breaks mid-reply it keeps the partial text and shows a Try again button. Replies may use short markdown, rendered safely by `components/chatbot/ChatMarkdown.jsx`.
+- Assistant UI: one native modal `<dialog>` (`ChatPanel.jsx`, `.chat-panel` in `globals.css`): a 420px side panel from 768px, the whole screen below. `ChatLauncher.jsx` owns the open state and the unread badge, and is the only launcher button: it is hidden while the panel is open and takes focus back on close. `lib/hooks/useChatOpen.js` adds one history entry on phones and touch screens so Back closes the chat; `lib/hooks/useChatPanel.js` keeps the panel on the visual viewport (keyboard); `lib/scrollLock.js` (shared with `ui/Modal.jsx`) locks the page without a sideways shift. `PortfolioChatbot.jsx` holds the logic, the other files only UI. A new question scrolls to the top of the view and the list never follows a reply on its own. The text box is focused on opening only with a mouse.
 - Database: MongoDB (`MONGODB_URI`, database name in `lib/db-config.js`)
 - Auth: Better Auth + Google (`lib/auth.js`), sessions stored in MongoDB
 
@@ -51,7 +52,8 @@ components/
                     Testimonials, Contact) + IntroVideoButton
   certificates/     CertificatesSection (accordion, timeline and modal)
   video/            VideoGallery (filters, grids, player modal)
-  chatbot/          ChatLauncher (lazy loader), PortfolioChatbot, ChatMarkdown, TypingIndicator, chatMessages
+  chatbot/          ChatLauncher (button, lazy loader), PortfolioChatbot (logic), ChatPanel, ChatHeader, ChatStart,
+                    MessageList, ChatInput, ChatMarkdown, TypingIndicator, chatMessages
   navbar/  footer/  site chrome (Navbar, MobileTabBar, Footer), rendered by the (site) layout
   shared/           Section, SectionHeading, Reveal
   ui/               small primitives (Card, Modal, LiteYouTube, YouTubeThumbnail)
@@ -61,9 +63,10 @@ lib/
                     images, youtube, collections, revalidate
   data/             static config only: navigation, admin sections, SEO constants and JSON-LD builders
   knowledge/        static chatbot JSON (FAQ, education, experience, achievements, updates, assistant)
-  hooks/            client hooks (useActiveSection, useChatPanel)
+  hooks/            client hooks (useActiveSection, useChatOpen, useChatPanel)
   auth.js  auth-client.js  auth-guard.js  admins.js  admin-api.js   admin login and checks
   db.js  db-config.js                                               MongoDB client
+  scrollLock.js     page scroll lock for modals and the chat
   shareImage.jsx    1200×630 share cards for the opengraph-image routes
   chat.js           server helpers for the assistant API
   assistantEngine.js, portfolioKnowledge.js, styles.js
@@ -105,7 +108,7 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
-- Motion: only `Reveal` and the "Up next" ticker. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
+- Motion: only `Reveal`, the "Up next" ticker and the chat panel opening (transform and opacity, no slide with reduced motion). framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
 
 ## Content (MongoDB)
 

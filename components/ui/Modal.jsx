@@ -2,15 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-const SCROLL_LOCK_CLASS = "modal-open"
-
-function lockScroll() {
-  document.documentElement.classList.add(SCROLL_LOCK_CLASS)
-}
-
-function unlockScroll() {
-  document.documentElement.classList.remove(SCROLL_LOCK_CLASS)
-}
+import { lockScroll, unlockScroll } from "@/lib/scrollLock"
 
 // Accessible modal on the native <dialog>: focus is trapped by the browser,
 // Esc and a backdrop click close it, page scroll is locked, and focus returns

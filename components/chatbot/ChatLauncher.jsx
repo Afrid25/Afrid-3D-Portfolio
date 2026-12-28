@@ -1,33 +1,61 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { FaComments } from "react-icons/fa6"
 
-// The assistant bundle only loads after the first click.
-const PortfolioChatbot = dynamic(() => import("@/components/chatbot/PortfolioChatbot"), {
-  ssr: false,
-  loading: () => <LauncherButton />,
-})
+import { useChatOpen } from "@/lib/hooks/useChatOpen"
 
-function LauncherButton({ onClick }) {
-  return (
-    <button
-      type="button"
-      aria-label="Open assistant"
-      aria-expanded="false"
-      onClick={onClick}
-      style={{ bottom: "var(--chat-bottom)" }}
-      className="fixed right-3 z-30 grid h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-on-accent shadow-lg shadow-black/40 hover:bg-accent-hover sm:right-6 sm:h-16 sm:w-16"
-    >
-      <FaComments aria-hidden="true" />
-    </button>
-  )
-}
+const MAX_BADGE_COUNT = 9
+
+// The assistant bundle only loads after the first click.
+const PortfolioChatbot = dynamic(() => import("@/components/chatbot/PortfolioChatbot"), { ssr: false })
 
 export default function ChatLauncher() {
+  const { isOpen, openChat, closeChat } = useChatOpen()
   const [isActivated, setIsActivated] = useState(false)
+  const [unread, setUnread] = useState(0)
+  const buttonRef = useRef(null)
+  const isOpenRef = useRef(false)
 
-  if (isActivated) return <PortfolioChatbot />
-  return <LauncherButton onClick={() => setIsActivated(true)} />
+  if (isOpen && !isActivated) setIsActivated(true)
+  if (isOpen && unread > 0) setUnread(0)
+
+  // Runs after the panel has closed (child effects run first), so the button can take focus again.
+  useEffect(() => {
+    if (isOpenRef.current && !isOpen) buttonRef.current?.focus({ preventScroll: true })
+    isOpenRef.current = isOpen
+  }, [isOpen])
+
+  const handleReply = useCallback(() => {
+    if (!isOpenRef.current) setUnread((count) => count + 1)
+  }, [])
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={unread > 0 ? `Open assistant, ${unread} unread` : "Open assistant"}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        onClick={openChat}
+        style={{ bottom: "var(--chat-bottom)" }}
+        className={`fixed right-3 z-30 h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-on-accent shadow-lg shadow-black/40 hover:bg-accent-hover sm:right-6 sm:h-16 sm:w-16 grid`}
+      >
+        <FaComments aria-hidden="true" />
+        {unread > 0 ? (
+          <span
+            aria-hidden="true"
+            className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-text px-1 text-[10px] font-bold text-on-accent"
+          >
+            {unread > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : unread}
+          </span>
+        ) : null}
+      </button>
+      {isActivated ? (
+        <PortfolioChatbot isOpen={isOpen} onClose={closeChat} onReply={handleReply} />
+      ) : null}
+    </>
+  )
 }

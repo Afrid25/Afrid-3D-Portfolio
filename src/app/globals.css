@@ -243,9 +243,9 @@ textarea {
 /* ---------- Navbar ---------- */
 
 .site-nav {
-  inset: 0.75rem 0 auto;
+  inset: 0.75rem var(--scrollbar-gap, 0px) auto 0;
   margin-inline: auto;
-  width: min(calc(100% - 1.5rem), 70rem);
+  width: min(calc(100% - 1.5rem - var(--scrollbar-gap, 0px)), 70rem);
   border: 1px solid rgb(var(--color-border));
   border-radius: var(--radius-md);
   background: rgb(var(--color-surface) / 0.92);
@@ -290,36 +290,94 @@ textarea {
   backdrop-filter: blur(12px);
 }
 
-/* ---------- Chat panel ---------- */
+/* ---------- Chat panel (components/chatbot/ChatPanel.jsx, a native <dialog>) ---------- */
 
+/* --chat-top and --chat-height follow the visible viewport (lib/hooks/useChatPanel.js). */
 .chat-panel {
-  /* Phones: full-screen sheet that follows the visible viewport (above the keyboard). */
+  --chat-hidden: translateY(2rem);
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: var(--keyboard-offset, 0px);
+  inset: var(--chat-top, 0px) 0 auto auto;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
   height: var(--chat-height, 100dvh);
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: rgb(var(--color-surface));
+  color: rgb(var(--color-text));
+  opacity: 0;
+  outline: none;
+  transform: var(--chat-hidden);
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.25s ease-out,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
 }
 
-/* Tablet: floating panel above the launcher. */
-@media (min-width: 768px) {
-  .chat-panel {
-    position: relative;
-    inset: auto;
-    width: 420px;
-    margin-bottom: 1rem;
-    padding: 0;
-    height: min(720px, calc(var(--chat-height, 100dvh) - 160px));
+.chat-panel :is([role="log"], textarea) {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-border)) transparent;
+}
+
+.chat-panel::backdrop {
+  background: rgb(var(--color-bg));
+  opacity: 0;
+  transition:
+    opacity 0.25s ease-out,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.chat-panel[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.chat-panel[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .chat-panel[open] {
+    opacity: 0;
+    transform: var(--chat-hidden);
+  }
+
+  .chat-panel[open]::backdrop {
+    opacity: 0;
   }
 }
 
-/* Desktop: 190px = launcher + gaps (~105px) + floating navbar (~85px), so the panel never slides under it. */
-@media (min-width: 1024px) {
+.chat-panel-body {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) var(--safe-bottom)
+    env(safe-area-inset-left, 0px);
+}
+
+/* The keyboard covers the home indicator, so no gap is needed above it. */
+.chat-panel[data-keyboard] .chat-panel-body {
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
   .chat-panel {
-    width: 430px;
-    height: min(680px, calc(var(--chat-height, 100dvh) - 190px));
+    --chat-hidden: translateX(100%);
+    width: 420px;
+  }
+
+  .chat-panel::backdrop {
+    background: rgb(var(--color-bg) / 0.7);
+  }
+
+  .chat-panel-body {
+    padding-left: 0;
+    border-left: 1px solid rgb(var(--color-border));
   }
 }
 
@@ -566,9 +624,13 @@ textarea {
   }
 }
 
-/* ---------- Reduced motion: no ticker, no reveal, no smooth scroll ---------- */
+/* ---------- Reduced motion: no ticker, no reveal, no smooth scroll, no chat slide ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .chat-panel {
+    --chat-hidden: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -593,7 +655,11 @@ textarea {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 
-/* Set by components/ui/Modal.jsx while a modal is open */
+/* Set by lib/scrollLock.js while a modal or the chat is open */
 html.modal-open {
   overflow: hidden;
+}
+
+html.modal-open body {
+  padding-right: var(--scrollbar-gap, 0px);
 }
