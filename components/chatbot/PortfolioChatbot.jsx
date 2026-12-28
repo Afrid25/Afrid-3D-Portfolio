@@ -59,8 +59,8 @@ const repairMessage = (message, index, all) => {
   return { ...message, streaming: false, interrupted: true, retryQuestion: all[index - 1]?.content };
 };
 
-const getStatus = ({ knowledge, error, loading, streamingId }) => {
-  if (!knowledge) return error ? "Unavailable" : "Connecting...";
+const getStatus = ({ knowledge, hasLoadFailed, loading, streamingId }) => {
+  if (!knowledge) return hasLoadFailed ? "Unavailable" : "Connecting...";
   if (loading) return "Thinking...";
   return streamingId ? "Writing..." : "Online";
 };
@@ -82,6 +82,10 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
   const [mode, setMode] = useState("general");
   const [error, setError] = useState(null); // { text, onRetry? }
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
+  // A question asked before the knowledge is ready. Kept out of `messages`, which would
+  // overwrite the saved conversation before it is restored.
+  const [pendingQuestion, setPendingQuestion] = useState(null);
   // Client-only component (loaded with ssr: false), so window is available here.
   const [voiceSupported] = useState(() =>
     Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
@@ -128,7 +132,6 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
       .then((data) => {
         if (!active) return;
         setKnowledge(data);
-        setError(null);
 
         const stored = sessionStorage.getItem(STORAGE_KEY);
         if (stored) {
@@ -160,19 +163,18 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
       })
       .catch(() => {
         if (!active) return;
-        setError({
-          text: "The assistant could not load. Check your connection.",
-          onRetry: () => {
-            setError(null);
-            setLoadAttempt((attempt) => attempt + 1);
-          },
-        });
+        setHasLoadFailed(true);
       });
 
     return () => {
       active = false;
     };
   }, [loadAttempt]);
+
+  const retryLoad = useCallback(() => {
+    setHasLoadFailed(false);
+    setLoadAttempt((attempt) => attempt + 1);
+  }, []);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -312,16 +314,23 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
     async (value, baseMessages = messages) => {
       const question = (typeof value === "string" ? value : input).trim();
 
+      if (!question || loading || streamingId) return;
       if (!knowledge) {
-        setError({ text: "The assistant is still loading. Try again in a moment." });
+        if (pendingQuestion) return;
+        setPendingQuestion(createMessage("user", question));
+        setInput("");
+        setError(null);
+        if (hasLoadFailed) retryLoad();
+        focusChat();
         return;
       }
-      if (!question || loading || streamingId) return;
       if (!canSendMessage()) return;
 
       const nextMessages = [...baseMessages, createMessage("user", question)];
       setMessages(nextMessages);
-      setInput("");
+      setPendingQuestion(null);
+      // A question that did not come from the text box leaves the draft in it alone.
+      if (typeof value !== "string") setInput("");
       setError(null);
       setLoading(true);
       focusChat();
@@ -391,7 +400,7 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [input, knowledge, loading, streamingId, messages, mode, focusChat, onReply],
+    [input, knowledge, pendingQuestion, hasLoadFailed, retryLoad, loading, streamingId, messages, mode, focusChat, onReply],
   );
 
   // Drops the interrupted reply and its question, then asks again.
@@ -455,15 +464,26 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
     submitMessageRef.current = submitMessage;
   }, [submitMessage]);
 
+  // Must stay below the effect above: it needs the submitMessage that has the knowledge
+  // and the restored conversation.
+  useEffect(() => {
+    if (!knowledge || !pendingQuestion) return;
+    submitMessageRef.current(pendingQuestion.content);
+  }, [knowledge, pendingQuestion]);
+
   const contactActions = knowledge
     ? [
         ...getContactActions(knowledge.profile),
         { label: "Resume", type: "download", value: knowledge.profile?.resume?.url },
       ].filter((action) => action.value)
     : [];
-  const isBusy = loading || Boolean(streamingId);
-  const conversation = messages.slice(1); // without the greeting
-  const status = getStatus({ knowledge, error, loading, streamingId });
+  const isBusy = loading || Boolean(streamingId) || Boolean(pendingQuestion);
+  const pastMessages = messages.slice(1); // without the greeting
+  const conversation = pendingQuestion ? [...pastMessages, pendingQuestion] : pastMessages;
+  const status = getStatus({ knowledge, hasLoadFailed, loading, streamingId });
+  const notice = hasLoadFailed
+    ? { text: "The assistant could not load. Check your connection.", onRetry: retryLoad }
+    : error;
 
   /* ------------------------------------------------------------------ */
   /*  UI                                                                 */
@@ -476,7 +496,7 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
           status={status}
           mode={mode}
           onModeChange={setMode}
-          canClear={conversation.length > 0}
+          canClear={pastMessages.length > 0}
           onClear={resetConversation}
           onClose={() => onClose()}
         />
@@ -484,7 +504,7 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
         <MessageList
           isOpen={isOpen}
           messages={conversation}
-          isWaiting={loading}
+          isWaiting={loading || (Boolean(pendingQuestion) && !hasLoadFailed)}
           isBusy={isBusy}
           onAction={runAction}
           onRetry={retryInterrupted}
@@ -498,16 +518,16 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
               onAction={runAction}
             />
           ) : (
-            !error && <TypingIndicator />
+            !hasLoadFailed && <TypingIndicator />
           )}
         </MessageList>
 
         <div className="shrink-0 border-t border-border p-3 short:p-1.5">
-          {error && (
+          {notice && (
             <div role="alert" className="mb-2 flex items-center justify-between gap-3 pl-1 text-sm text-red-300">
-              <span>{error.text}</span>
-              {error.onRetry && (
-                <button type="button" onClick={error.onRetry} className={chipClass}>
+              <span>{notice.text}</span>
+              {notice.onRetry && (
+                <button type="button" onClick={notice.onRetry} className={chipClass}>
                   Try again
                 </button>
               )}
