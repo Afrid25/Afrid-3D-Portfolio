@@ -9,7 +9,7 @@ Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC
 
 ## Current status
 
-Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, photo icons, Geist type) is in production at https://md-afrid-foisal-opu.xyz. Work happens on short-lived branches merged into `main` with a merge commit after the preview build is Ready. The old Vite version and its `VITE_*` env vars are gone.
+Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, photo icons, Geist type, streaming assistant panel, pinned video showcase, glass bars and popups) is in production at https://md-afrid-foisal-opu.xyz. Work happens on short-lived branches merged into `main` with a merge commit after the preview build is Ready. The old Vite version and its `VITE_*` env vars are gone.
 
 - Home page sections, in order: Hero → Overview → Projects → Selected edits (up to 4 published videos, hidden while there are none or `showVideoPage` is off) → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
 - `/video`: video gallery from the `videos` collection. Returns 404 when `showVideoPage` is off, shows "Coming soon" and is `noindex` while there are no published videos, and goes live (indexed, in the sitemap, Video tab in the mobile bar) once there is one.
