@@ -24,6 +24,7 @@ export default async function SiteLayout({ children }) {
       </a>
 
       <div className="site-shell relative z-0 bg-bg">
+        <div aria-hidden="true" className="scroll-progress" />
         <Navbar resumeUrl={settings?.resumeUrl} showVideoPage={Boolean(settings?.showVideoPage)} />
         {children}
         <Footer settings={settings} />

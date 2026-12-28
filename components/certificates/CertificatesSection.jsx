@@ -356,7 +356,7 @@ export default function CertificatesSection({ groups = [] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Section id="certificates">
+      <Section id="certificates" isBand>
         <Reveal className="text-center sm:text-left">
           <p className={styles.sectionSubText}>Verified Credentials</p>
           <h2 className={styles.sectionHeadText}>Certificates & Achievements.</h2>

@@ -17,7 +17,7 @@ Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, phot
 
 ## Navigation
 
-- Desktop (768px+): header with logo, "Video Editing" (while `showVideoPage` is on) and a Menu dropdown holding every section link plus View Resume / Download.
+- Desktop (768px+): header with logo, direct links (Projects, "Video Editing" while `showVideoPage` is on, Contact) and a Menu dropdown holding the other section links plus View Resume / Download. The current section is marked; "Video Editing" also stands for Selected edits, and Menu gets an accent border for a section inside it.
 - Phones (<768px): the header is only the logo and a small Resume button (opens the PDF in a new tab). The bottom tab bar (`components/navbar/MobileTabBar.jsx`, tabs from `getMobileTabs` in `lib/data/navigation.js`) is the only navigation: Home · Projects · Certificates · Video · Contact, with Skills in place of Video while the video page is not live. Five tabs at most, icon + short label. Sections without a tab (Journey, About, Skills while Video shows) are reached by scrolling; the resume download link is in the hero. Never add a menu button back on phones, and keep the chat launcher above the bar (`--chat-bottom`). While the assistant is open it covers the header and the tab bar, and Back closes it first.
 
 ## Stack
@@ -106,10 +106,11 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 | `--color-video` | `video` | #F5A524 | only on /video |
 
 - Type: Geist for all text, Geist Mono (`font-mono` or `.eyebrow`) for eyebrows, small tags, stack chips and dates. The scale (body 15/16px, line-height 1.6; `h1` clamp(2.25rem, 5vw, 3.75rem)/700; `h2` 1.75rem on phones, up to 2.5rem on desktop, /650) lives in the base layer of `globals.css`: don't put size, weight or tracking classes on page and section headings.
+- Rhythm: home sections share `.section-space` and the `.portfolio-wrap` container. Selected edits, Skills and Certificates are full-width bands (`<Section isBand>` / `bg-band`), the others sit on the page background. The first featured project is the large card, the rest an equal grid; the Journey is a timeline, not cards.
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
-- Motion: only `Reveal`, the "Up next" ticker, the chat panel opening (transform and opacity, no slide with reduced motion) and the pinned video showcase.
+- Motion: only `Reveal`, the "Up next" ticker, the chat panel opening (transform and opacity, no slide with reduced motion), the pinned video showcase and the thin scroll progress line (`.scroll-progress`, CSS only, off with reduced motion).
 - Pinned showcase (`.edit-stack` in `globals.css`, `components/video/VideoShowcase.jsx`): from 768px wide and 560px high, panels use `position: sticky` and cover each other; the shrink and dimming are CSS scroll-driven animation inside `@supports`, off with reduced motion. Never add scroll listeners or slow the scroll, and never put `overflow` on a parent (it breaks sticky). The panel in front plays muted after 0.7s: one YouTube iframe at a time, shown only once it really plays, never on phones, with reduced motion or with data saver. Below that size it is a scroll-snap swipe row.
 - Glass: only the navbar (and its menu), phone tab bar, popups (`ui/Modal.jsx`), chat header and the text over videos. Values are the `--glass-*` variables in `globals.css`: translucent navy, blur of 12px or less, thin light border, text at least 4.5:1 even over a white image, solid without `backdrop-filter` or with `prefers-reduced-transparency`. Content cards stay solid. On an element that contains another glass layer, put the blur on a pseudo-element (see `.site-nav::before`).
 - No parallax, cursor effects or 3D. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.

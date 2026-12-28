@@ -26,7 +26,7 @@ export default function Skills({ skills = [] }) {
   if (!tiers.length) return null
 
   return (
-    <Section id="skills">
+    <Section id="skills" isBand>
       <SectionHeading eyebrow="Skills" title="Technologies." />
       <Reveal as="p" delay={0.1} className="mt-4 max-w-3xl text-[16px] leading-8 text-muted">
         A focused toolkit for building responsive interfaces, smooth product flows, and practical web applications

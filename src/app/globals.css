@@ -174,6 +174,17 @@ textarea {
   padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
+/* Vertical room of every home section */
+.section-space {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-space {
+    padding-block: 5rem;
+  }
+}
+
 /* Eyebrow labels: Geist Mono, 12px, uppercase */
 .eyebrow {
   color: rgb(var(--color-accent));
@@ -310,6 +321,55 @@ dialog.glass {
   color: rgb(var(--color-text));
   font-weight: 700;
   letter-spacing: 0.22em;
+}
+
+/* Direct links in the desktop header */
+.nav-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 0.75rem;
+  color: rgb(var(--color-text));
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-underline-offset: 0.5rem;
+  text-decoration-thickness: 2px;
+}
+
+.nav-link:hover {
+  color: rgb(var(--color-accent));
+}
+
+.nav-link[aria-current] {
+  color: rgb(var(--color-accent));
+  text-decoration-line: underline;
+}
+
+/* How far down the page you are: a thin line on the top edge, CSS only */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      display: block;
+      height: 2px;
+      background: rgb(var(--color-accent));
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* Below 768px the navbar is a compact full-width header bar */
@@ -561,6 +621,24 @@ dialog.glass {
   margin-top: auto;
 }
 
+@media (min-width: 768px) {
+  .project-lead .project-name {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+/* Four narrower cards in a row */
+@media (min-width: 1024px) {
+  .project-grid-4 > .project-card {
+    padding: 1rem !important;
+  }
+
+  .project-grid-4 .project-actions a {
+    padding-inline: 0.5rem;
+  }
+}
+
 /* Phones: compact two-column cards (16:10 cover image, one-line title, icon links) */
 @media (max-width: 767px) {
   .project-poster {
@@ -572,6 +650,10 @@ dialog.glass {
     font-size: 0.9rem;
   }
 
+  .project-lead .project-name {
+    font-size: 1.15rem;
+  }
+
   /* The compact card shows icon links instead; the details modal keeps its buttons. */
   .project-card .project-actions,
   .project-card-stack {
@@ -581,6 +663,57 @@ dialog.glass {
 
 .project-actions a {
   flex: 1;
+}
+
+/* ---------- Technical Journey: a timeline ---------- */
+
+.journey-item {
+  position: relative;
+  padding: 0 0 1.5rem 1.75rem;
+}
+
+.journey-item:last-child {
+  padding-bottom: 0;
+}
+
+.journey-item::before,
+.journey-item::after {
+  position: absolute;
+  content: "";
+}
+
+/* The line runs from one dot to the next, so the last stop has none. */
+.journey-item:not(:last-child)::before {
+  inset: 0.5rem auto -0.5rem 5px;
+  width: 1px;
+  background: rgb(var(--color-border));
+}
+
+.journey-item::after {
+  top: 0.3rem;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgb(var(--color-accent));
+  border-radius: 9999px;
+  background: rgb(var(--color-bg));
+}
+
+@media (min-width: 768px) {
+  .journey-item {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    padding: 0 0 3rem 2.5rem;
+  }
+
+  .journey-item::after {
+    top: 0.7rem;
+  }
+
+  .journey-item:not(:last-child)::before {
+    inset-block: 0.9rem -0.9rem;
+  }
 }
 
 /* ---------- Selected edits (components/video/VideoShowcase.jsx) ---------- */
@@ -842,38 +975,6 @@ dialog.glass {
 }
 
 @media (max-width: 639px) {
-  .journey-grid {
-    align-items: start;
-  }
-
-  .journey-grid article {
-    padding: 0.75rem;
-  }
-
-  .journey-grid article > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .journey-grid h3 {
-    margin-top: 0.75rem;
-    font-size: 1rem;
-  }
-
-  .journey-grid details {
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .journey-grid details summary {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    color: rgb(var(--color-accent));
-    cursor: pointer;
-  }
-
   .about-panel {
     padding: 1rem;
   }

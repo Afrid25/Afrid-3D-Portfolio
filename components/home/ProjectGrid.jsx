@@ -15,7 +15,9 @@ const STATUS_STYLES = {
 }
 // Two columns below 768px (~46vw each), two from 768px, three from 1024px.
 const POSTER_SIZES = "(max-width: 767px) 46vw, (max-width: 1023px) 45vw, 360px"
+const LEAD_POSTER_SIZES = "(max-width: 767px) 90vw, 420px"
 const MODAL_POSTER_SIZES = "(max-width: 767px) 90vw, 420px"
+const FOUR_COLUMNS = 4
 const MODAL_TITLE_ID = "project-modal-title"
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" }
 
@@ -104,7 +106,7 @@ function ProjectCard({ project, onOpen }) {
           <Image src={project.image} alt={`${project.title} poster`} fill sizes={POSTER_SIZES} className="object-cover md:object-contain" />
         </div>
       ) : null}
-      <div className="flex min-w-0 items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center justify-between gap-x-2 md:mb-2 md:flex-wrap">
         <h3 className="project-name truncate">{project.title}</h3>
         <span className="hidden md:inline-flex"><StatusLabel status={project.status} /></span>
       </div>
@@ -154,17 +156,55 @@ function ProjectDetails({ project, onClose }) {
   )
 }
 
+// The first project gets the full width: poster on the left, its story on the right.
+// Phones: the compact card, one size up.
+function LeadProject({ project, onOpen }) {
+  return (
+    <Card className="project-card project-lead relative mt-8 flex min-w-0 flex-col !p-2.5 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-8 md:!p-6 lg:gap-12">
+      <button
+        type="button"
+        onClick={() => onOpen(project)}
+        aria-label={`Show details for ${project.title}`}
+        aria-haspopup="dialog"
+        className="absolute inset-0 z-0 rounded-2xl"
+      />
+      {project.image ? (
+        <div className="project-poster relative overflow-hidden">
+          <Image src={project.image} alt={`${project.title} poster`} fill sizes={LEAD_POSTER_SIZES} className="object-cover md:object-contain" />
+        </div>
+      ) : null}
+      <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 items-center gap-3">
+          <h3 className="project-name truncate">{project.title}</h3>
+          <StatusLabel status={project.status} />
+        </div>
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted md:mt-0 md:line-clamp-none md:text-base">{project.summary}</p>
+        {project.outcome ? <p className="mt-4 hidden leading-relaxed text-text lg:block">{project.outcome}</p> : null}
+        <StackChips stack={project.stack} className="project-card-stack mb-8 mt-6" />
+        <IconLinks project={project} />
+        <ButtonLinks project={project} className="md:max-w-xs" />
+      </div>
+    </Card>
+  )
+}
+
 export default function ProjectGrid({ projects }) {
   const [selected, setSelected] = useState(null)
+  const [lead, ...rest] = projects
+  // Four in a row when that fills the rows, so no card is left alone on the last one.
+  const columns = rest.length % FOUR_COLUMNS === 0 ? "project-grid-4 lg:grid-cols-4" : "lg:grid-cols-3"
   const closeModal = () => setSelected(null)
 
   return (
     <>
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} onOpen={setSelected} />
-        ))}
-      </div>
+      <LeadProject project={lead} onOpen={setSelected} />
+      {rest.length ? (
+        <div className={`mt-3 grid grid-cols-2 gap-3 md:mt-5 md:gap-5 ${columns}`}>
+          {rest.map((project) => (
+            <ProjectCard key={project.id} project={project} onOpen={setSelected} />
+          ))}
+        </div>
+      ) : null}
       <Modal isOpen={Boolean(selected)} onClose={closeModal} labelledBy={MODAL_TITLE_ID} className="!max-w-4xl">
         {selected ? <ProjectDetails project={selected} onClose={closeModal} /> : null}
       </Modal>

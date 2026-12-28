@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { FaAward, FaCode, FaEnvelope, FaHouse, FaLayerGroup, FaVideo } from "react-icons/fa6"
 
 import useActiveSection from "@/lib/hooks/useActiveSection"
-import { getMobileTabs, navLinks } from "@/lib/data/navigation"
+import { EDITS_SECTION_ID, getMobileTabs, trackedSectionIds } from "@/lib/data/navigation"
 
 const TAB_ICONS = {
   home: FaHouse,
@@ -15,9 +15,6 @@ const TAB_ICONS = {
   contact: FaEnvelope,
   video: FaVideo,
 }
-
-// Track every section, so no tab lights up while reading one that has no tab (e.g. Journey).
-const sectionIds = navLinks.map((link) => link.id)
 
 function tabHref(tab) {
   return tab.href || `/#${tab.id}`
@@ -29,9 +26,10 @@ export default function MobileTabBar({ showVideoTab = false }) {
   const pathname = usePathname()
   const tabs = getMobileTabs(showVideoTab)
   const isHome = pathname === "/"
-  const activeSection = useActiveSection(sectionIds, isHome)
+  // Every section is tracked, so no tab lights up while reading one that has no tab (e.g. Journey).
+  const activeSection = useActiveSection(trackedSectionIds, isHome)
 
-  const isActive = (tab) => (tab.href ? pathname.startsWith(tab.href) : activeSection === tab.id)
+  const isActive = (tab) => (tab.href ? pathname.startsWith(tab.href) || activeSection === EDITS_SECTION_ID : activeSection === tab.id)
 
   return (
     <nav aria-label="Quick navigation" className="tab-bar md:hidden">
