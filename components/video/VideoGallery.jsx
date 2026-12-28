@@ -1,29 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { FaArrowUpRightFromSquare, FaPlay } from "react-icons/fa6"
+import { FaPlay } from "react-icons/fa6"
 
-import Modal from "@/components/ui/Modal"
 import YouTubeThumbnail from "@/components/ui/YouTubeThumbnail"
+import VideoModal from "@/components/video/VideoModal"
 
 const ALL = "All"
-const MODAL_TITLE_ID = "video-modal-title"
-// Card and modal widths; Shorts also get YouTube sizes (16:9 cropped into 9:16 ≈ 3.2× the box width).
+// Card widths; Shorts also get YouTube sizes (16:9 cropped into 9:16 ≈ 3.2× the box width).
 const SIZES = {
   video: "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px",
   short: "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px",
   shortYoutube: "(max-width: 639px) 142vw, (max-width: 1023px) 105vw, 760px",
-  modalVideo: "(max-width: 767px) 100vw, 896px",
-  modalShort: "384px",
-  modalShortYoutube: "1280px",
-}
-
-function embedUrl(id) {
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
-}
-
-function watchUrl(video) {
-  return video.ratio === "9:16" ? `https://www.youtube.com/shorts/${video.youtubeId}` : `https://www.youtube.com/watch?v=${video.youtubeId}`
 }
 
 function categoriesOf(videos) {
@@ -83,7 +71,6 @@ export default function VideoGallery({ videos }) {
 
   const categories = categoriesOf(videos)
   const visible = category === ALL ? videos : videos.filter((video) => video.category === category)
-  const isShort = playing?.ratio === "9:16"
 
   return (
     <>
@@ -108,43 +95,7 @@ export default function VideoGallery({ videos }) {
       <VideoGrid title="Videos" videos={visible.filter((video) => video.ratio !== "9:16")} onPlay={setPlaying} />
       <VideoGrid title="Shorts" videos={visible.filter((video) => video.ratio === "9:16")} isShort onPlay={setPlaying} />
 
-      <Modal isOpen={Boolean(playing)} onClose={() => setPlaying(null)} labelledBy={MODAL_TITLE_ID} className={isShort ? "!max-w-sm" : "!max-w-4xl"}>
-        {playing ? (
-          // Close comes before the player, so it gets the focus on opening: Esc does not work from inside the YouTube iframe.
-          <div className="flex max-h-[calc(92dvh-2px)] flex-col">
-            <div className="flex shrink-0 items-center justify-between gap-3 p-3 sm:px-5">
-              <h2 id={MODAL_TITLE_ID} className="min-w-0 text-lg font-semibold leading-snug tracking-normal text-text">{playing.title}</h2>
-              <button type="button" onClick={() => setPlaying(null)} className="btn-secondary shrink-0">
-                Close
-              </button>
-            </div>
-            <div className="min-h-0 overflow-y-auto">
-              <div className={`relative w-full bg-bg ${isShort ? "aspect-[9/16] max-h-[70dvh]" : "aspect-video"}`}>
-                <YouTubeThumbnail
-                  id={playing.youtubeId}
-                  src={playing.thumbnail}
-                  sizes={isShort ? SIZES.modalShort : SIZES.modalVideo}
-                  youtubeSizes={isShort ? SIZES.modalShortYoutube : undefined}
-                />
-                <iframe
-                  src={embedUrl(playing.youtubeId)}
-                  title={playing.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full"
-                />
-              </div>
-              <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
-                {playing.description ? <p className="min-w-0 text-sm text-muted">{playing.description}</p> : null}
-                <a href={watchUrl(playing)} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                  Watch on YouTube <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs" />
-                </a>
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </Modal>
+      <VideoModal video={playing} onClose={() => setPlaying(null)} />
     </>
   )
 }

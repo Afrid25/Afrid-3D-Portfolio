@@ -11,7 +11,7 @@ Personal portfolio of MD Afrid Foisal Opu ("Afrid" / "Opu"): CSE student at IIUC
 
 Live on `main`: the Next.js version (admin dashboard, MongoDB content, SEO, photo icons, Geist type) is in production at https://md-afrid-foisal-opu.xyz. Work happens on short-lived branches merged into `main` with a merge commit after the preview build is Ready. The old Vite version and its `VITE_*` env vars are gone.
 
-- Home page sections, in order: Hero → Overview → Projects → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
+- Home page sections, in order: Hero → Overview → Projects → Selected edits (up to 4 published videos, hidden while there are none or `showVideoPage` is off) → Journey → Skills → About → Certificates → Testimonials (hidden while empty) → Contact
 - `/video`: video gallery from the `videos` collection. Returns 404 when `showVideoPage` is off, shows "Coming soon" and is `noindex` while there are no published videos, and goes live (indexed, in the sitemap, Video tab in the mobile bar) once there is one.
 - `/admin`: content dashboard, Google sign-in limited to an allowlist (see Admin below)
 
@@ -48,10 +48,10 @@ src/app/
   admin/            login/, (protected)/ (layout checks the admin, page.jsx, [section]/page.jsx)
   api/              chat/, knowledge/, auth/[...all]/, admin/{content,settings,me,oembed}/
 components/
-  home/             one file per home section (Hero, Overview, Projects, Journey, Skills, About,
+  home/             one file per home section (Hero, Overview, Projects, SelectedEdits, Journey, Skills, About,
                     Testimonials, Contact) + IntroVideoButton
   certificates/     CertificatesSection (accordion, timeline and modal)
-  video/            VideoGallery (filters, grids, player modal)
+  video/            VideoGallery (filters, grids), VideoShowcase (home page panels), MutedPreview, VideoModal (shared player popup)
   chatbot/          ChatLauncher (button, lazy loader), PortfolioChatbot (logic), ChatPanel, ChatHeader, ChatStart,
                     MessageList, ChatInput, ChatMarkdown, TypingIndicator, chatMessages
   navbar/  footer/  site chrome (Navbar, MobileTabBar, Footer), rendered by the (site) layout
@@ -94,6 +94,7 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 | Token | Tailwind | Value | Use |
 |---|---|---|---|
 | `--color-bg` | `bg` | #0b1120 | page background |
+| `--color-band` | `band` | #0e1626 | full-width section bands on the home page |
 | `--color-surface` | `surface` | #111827 | cards, panels, navbar |
 | `--color-raised` | `raised` | #172033 | inputs, chips, nested panels |
 | `--color-border` | `border` | #263449 | borders, dividers |
@@ -108,7 +109,9 @@ Single source of truth: the CSS variables in `src/app/globals.css` (`:root`, sto
 - Radii: 8px (`rounded-lg` / `rounded`), 16px (`rounded-2xl`) or full. Other radius classes do not exist in the Tailwind config.
 - Buttons: exactly two styles, `.btn-primary` and `.btn-secondary` (globals.css). Min height 44px.
 - Small text must keep at least 4.5:1 contrast: use `text` or `muted`, never translucent white.
-- Motion: only `Reveal`, the "Up next" ticker and the chat panel opening (transform and opacity, no slide with reduced motion). framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
+- Motion: only `Reveal`, the "Up next" ticker, the chat panel opening (transform and opacity, no slide with reduced motion) and the pinned video showcase.
+- Pinned showcase (`.edit-stack` in `globals.css`, `components/video/VideoShowcase.jsx`): from 768px wide and 560px high, panels use `position: sticky` and cover each other; the shrink and dimming are CSS scroll-driven animation inside `@supports`, off with reduced motion. Never add scroll listeners or slow the scroll, and never put `overflow` on a parent (it breaks sticky). The panel in front plays muted after 0.7s: one YouTube iframe at a time, shown only once it really plays, never on phones, with reduced motion or with data saver. Below that size it is a scroll-snap swipe row.
+- No parallax, cursor effects or 3D. framer-motion parts sit inside `<MotionConfig reducedMotion="user">`. No hover lifts, glows, gradients or looping decoration.
 
 ## Content (MongoDB)
 

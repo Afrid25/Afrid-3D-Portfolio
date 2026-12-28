@@ -19,6 +19,7 @@ const config = {
       colors: {
         bg: token("bg"),
         surface: token("surface"),
+        band: token("band"),
         raised: token("raised"),
         border: token("border"),
         text: token("text"),
