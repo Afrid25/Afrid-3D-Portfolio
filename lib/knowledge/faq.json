@@ -8,7 +8,7 @@
       "yourself",
       "about"
     ],
-    "answer": "Md Afrid Foisal Opu is a Computer Science and Engineering student at International Islamic University Chittagong (IIUC). He specializes in frontend engineering, product development, AI-assisted workflows, and startup-focused software projects. He is the founder of Bookeeds and maintains this portfolio to showcase projects, skills, and contact information.",
+    "answer": "Md Afrid Foisal Opu is a Computer Science and Engineering student at International Islamic University Chittagong (IIUC). He builds full-stack web apps with Node.js, Express, Next.js and MongoDB, and uses AI-assisted workflows. He is the founder of Bookeeds and maintains this portfolio to showcase projects, skills, and contact information.",
     "tags": [
       "identity",
       "bio"
@@ -151,7 +151,7 @@
       "backend",
       "server"
     ],
-    "answer": "For backend work, Afrid uses Node.js and lightweight serverless functions (e.g., Vercel Serverless) for APIs, prototyping features, and integrating AI services.",
+    "answer": "Afrid builds full-stack apps with Node.js, Express, Next.js and MongoDB. CaterPro, Rentora and ImpactHub all use this stack.",
     "tags": [
       "skills",
       "backend"
@@ -293,7 +293,7 @@
       "contribute",
       "repo"
     ],
-    "answer": "Afrid contributes to small open-source projects and occasionally shares prototypes on GitHub. Check the portfolio links for repository links or request specific code samples by contacting him.",
+    "answer": "His own projects are public on GitHub at https://github.com/Afrid25.",
     "tags": [
       "open-source"
     ]
@@ -382,7 +382,7 @@
       "awards",
       "honors"
     ],
-    "answer": "Includes academic achievements and project milestones; see certificates and achievements JSON files in the knowledge folder.",
+    "answer": "See the Certificates section of this site for his certificates, and the Projects section for the projects he has built.",
     "tags": [
       "credentials"
     ]
@@ -394,7 +394,7 @@
       "certificates",
       "course completion"
     ],
-    "answer": "Certificates and course details are available under the site's knowledge folder; contact for specific verification links.",
+    "answer": "His certificates are in the Certificates section of this site.",
     "tags": [
       "credentials"
     ]
@@ -454,7 +454,7 @@
       "volunteering",
       "community work"
     ],
-    "answer": "Occasionally volunteers for community workshops and open-source documentation contributions.",
+    "answer": "There is no published record of this on the portfolio. Contact him for details.",
     "tags": [
       "community"
     ]
@@ -466,7 +466,7 @@
       "workshop",
       "mentor"
     ],
-    "answer": "Runs occasional short workshops on frontend basics and product thinking when time allows.",
+    "answer": "There is no published record of this on the portfolio. Contact him for details.",
     "tags": [
       "community",
       "teaching"
@@ -491,7 +491,7 @@
       "reviews",
       "client feedback"
     ],
-    "answer": "Selected testimonials and feedback are shown on relevant project pages or provided on request.",
+    "answer": "Feedback can be requested through the contact section of this site.",
     "tags": [
       "social proof"
     ]
@@ -503,7 +503,7 @@
       "worked with",
       "customers"
     ],
-    "answer": "Has worked with individual collaborators and small teams on product-focused prototypes and freelance tasks.",
+    "answer": "There is no published record of client or freelance work on the portfolio. Contact him for details.",
     "tags": [
       "projects"
     ]
@@ -539,7 +539,7 @@
       "portfolio sample",
       "example code"
     ],
-    "answer": "Sample links and demos are available per project page; request runnable examples by contacting via email.",
+    "answer": "Live demo and code links are on the project cards in the Projects section. For anything else, contact him by email.",
     "tags": [
       "projects"
     ]
@@ -576,7 +576,7 @@
       "blog",
       "articles"
     ],
-    "answer": "Occasional blog posts and project write-ups appear in the portfolio; reach out for links to specific posts.",
+    "answer": "There are no published blog posts or articles on the portfolio. Contact him for details.",
     "tags": [
       "content"
     ]
@@ -874,7 +874,7 @@
       "choose him",
       "why him"
     ],
-    "answer": "Choose him for a developer who also thinks like a founder and prioritizes product clarity, speed, and learning from user feedback.",
+    "answer": "Choose him for a developer who also thinks like a founder and prioritizes product clarity and speed.",
     "tags": [
       "hiring"
     ]
@@ -1069,7 +1069,7 @@
       "node",
       "nodejs"
     ],
-    "answer": "He uses Node.js for backend logic, serverless APIs, and build tooling integration.",
+    "answer": "Yes, he builds full-stack apps with Node.js, Express, Next.js and MongoDB.",
     "tags": [
       "skills"
     ]
@@ -1170,7 +1170,7 @@
       "backend work",
       "backend"
     ],
-    "answer": "He can prototype backend logic and APIs using Node.js and serverless functions, especially for product MVPs.",
+    "answer": "Yes, he builds full-stack apps with Node.js, Express, Next.js and MongoDB, including CaterPro, Rentora and ImpactHub.",
     "tags": [
       "skills"
     ]
@@ -1195,7 +1195,7 @@
       "does he implement analytics?",
       "analytics"
     ],
-    "answer": "Yes, he adds lightweight analytics to measure feature impact while being mindful of privacy.",
+    "answer": "There is no published record of this on the portfolio. Contact him for details.",
     "tags": [
       "skills"
     ]
@@ -1247,7 +1247,7 @@
       "approach project",
       "project approach"
     ],
-    "answer": "He starts with a problem, validates with a prototype, and iterates based on early feedback and usability.",
+    "answer": "He starts with a clear problem, builds a working version, and improves it step by step.",
     "tags": [
       "projects"
     ]
@@ -1388,246 +1388,6 @@
     ]
   },
   {
-    "intent": "personal_story",
-    "question": "Generated question 279 for personal_story?",
-    "keywords": [
-      "personal_story",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "personal_story"
-    ]
-  },
-  {
-    "intent": "career_goal",
-    "question": "Generated question 280 for career_goal?",
-    "keywords": [
-      "career_goal",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "career_goal"
-    ]
-  },
-  {
-    "intent": "hiring",
-    "question": "Generated question 281 for hiring?",
-    "keywords": [
-      "hiring",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "hiring"
-    ]
-  },
-  {
-    "intent": "contact",
-    "question": "Generated question 282 for contact?",
-    "keywords": [
-      "contact",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "contact"
-    ]
-  },
-  {
-    "intent": "education",
-    "question": "Generated question 283 for education?",
-    "keywords": [
-      "education",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "education"
-    ]
-  },
-  {
-    "intent": "skills",
-    "question": "Generated question 284 for skills?",
-    "keywords": [
-      "skills",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "skills"
-    ]
-  },
-  {
-    "intent": "projects",
-    "question": "Generated question 285 for projects?",
-    "keywords": [
-      "projects",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "projects"
-    ]
-  },
-  {
-    "intent": "faq_general",
-    "question": "Generated question 287 for faq_general?",
-    "keywords": [
-      "faq_general",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "faq_general"
-    ]
-  },
-  {
-    "intent": "personal_story",
-    "question": "Generated question 288 for personal_story?",
-    "keywords": [
-      "personal_story",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "personal_story"
-    ]
-  },
-  {
-    "intent": "career_goal",
-    "question": "Generated question 289 for career_goal?",
-    "keywords": [
-      "career_goal",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "career_goal"
-    ]
-  },
-  {
-    "intent": "hiring",
-    "question": "Generated question 290 for hiring?",
-    "keywords": [
-      "hiring",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "hiring"
-    ]
-  },
-  {
-    "intent": "contact",
-    "question": "Generated question 291 for contact?",
-    "keywords": [
-      "contact",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "contact"
-    ]
-  },
-  {
-    "intent": "education",
-    "question": "Generated question 292 for education?",
-    "keywords": [
-      "education",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "education"
-    ]
-  },
-  {
-    "intent": "skills",
-    "question": "Generated question 293 for skills?",
-    "keywords": [
-      "skills",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "skills"
-    ]
-  },
-  {
-    "intent": "projects",
-    "question": "Generated question 294 for projects?",
-    "keywords": [
-      "projects",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "projects"
-    ]
-  },
-  {
-    "intent": "faq_general",
-    "question": "Generated question 296 for faq_general?",
-    "keywords": [
-      "faq_general",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "faq_general"
-    ]
-  },
-  {
-    "intent": "personal_story",
-    "question": "Generated question 297 for personal_story?",
-    "keywords": [
-      "personal_story",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "personal_story"
-    ]
-  },
-  {
-    "intent": "career_goal",
-    "question": "Generated question 298 for career_goal?",
-    "keywords": [
-      "career_goal",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "career_goal"
-    ]
-  },
-  {
-    "intent": "hiring",
-    "question": "Generated question 299 for hiring?",
-    "keywords": [
-      "hiring",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "hiring"
-    ]
-  },
-  {
-    "intent": "contact",
-    "question": "Generated question 300 for contact?",
-    "keywords": [
-      "contact",
-      "afrid"
-    ],
-    "answer": "This is a generated response for additional coverage of Afrid in the portfolio knowledge base.",
-    "tags": [
-      "contact"
-    ]
-  },
-  {
     "intent": "founder_story",
     "question": "What company did he found?",
     "keywords": [
@@ -1758,7 +1518,7 @@
       "product thinking",
       "vision"
     ],
-    "answer": "He believes in solving one clear student problem well, shipping fast prototypes, and iterating based on real user feedback.",
+    "answer": "He believes in solving one clear student problem well and keeping the product simple. Bookeeds has no user feedback yet; he plans to collect it and improve the product from it.",
     "tags": [
       "product"
     ]
@@ -1826,7 +1586,7 @@
       "go to market",
       "launch"
     ],
-    "answer": "He focuses on validating core workflows with early users, iterating quickly, and building a product that students find genuinely useful.",
+    "answer": "Bookeeds has not launched commercially yet. The plan is to finish the core features first, then test them with early users and improve from their feedback.",
     "tags": [
       "startup",
       "strategy"
@@ -1878,7 +1638,7 @@
       "product ideas",
       "feedback"
     ],
-    "answer": "He validates ideas with early user feedback, quick prototypes, and testing whether students find features immediately useful.",
+    "answer": "Bookeeds has not been validated with users yet. He plans to test it with students and collect their feedback once the core features are ready.",
     "tags": [
       "product"
     ]
@@ -1904,7 +1664,7 @@
       "impact",
       "metrics"
     ],
-    "answer": "He measures impact by student engagement, feature adoption, and whether the platform helps students stay focused longer.",
+    "answer": "There are no impact numbers for Bookeeds yet. The plan is to look at student engagement, feature use and whether it helps students stay focused.",
     "tags": [
       "product",
       "metrics"
@@ -1956,7 +1716,7 @@
       "product-market fit",
       "pmf"
     ],
-    "answer": "Yes, he focuses on product-market fit by ensuring the platform solves real student pain points before scaling further.",
+    "answer": "Bookeeds is still in development, so product-market fit has not been tested yet. The plan is to check that it solves a real student problem before scaling.",
     "tags": [
       "strategy"
     ]
@@ -2097,7 +1857,7 @@
       "customer focused",
       "user focused"
     ],
-    "answer": "The startup is very customer-focused, emphasizing student needs and feedback over flashy feature sets.",
+    "answer": "Bookeeds is designed around student needs. It has no user feedback yet; collecting it from students is planned.",
     "tags": [
       "product",
       "customer"
@@ -2151,7 +1911,7 @@
       "user research",
       "feedback"
     ],
-    "answer": "He conducts light user research through surveys, discussions, and prototype testing with students.",
+    "answer": "Not yet. There have been no surveys or user tests for Bookeeds so far; he plans to do them with students later.",
     "tags": [
       "product",
       "research"
@@ -2326,7 +2086,7 @@
       "agile",
       "startup style"
     ],
-    "answer": "His startup is agile, with fast iterations, lean experiments, and a focus on learning quickly from users.",
+    "answer": "Agile: he builds Bookeeds himself in small steps. Learning from users is planned for when the product is ready for them.",
     "tags": [
       "startup"
     ]
