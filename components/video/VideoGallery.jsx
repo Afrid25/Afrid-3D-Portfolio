@@ -38,9 +38,9 @@ function VideoCard({ video, onPlay }) {
         type="button"
         onClick={() => onPlay(video)}
         aria-label={`Play ${video.title}`}
-        className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-video"
+        className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-video"
       >
-        <span className={`relative block ${isShort ? "aspect-[9/16]" : "aspect-video"} bg-raised`}>
+        <span className={`relative block w-full shrink-0 ${isShort ? "aspect-[9/16]" : "aspect-video"} bg-raised`}>
           <YouTubeThumbnail
             id={video.youtubeId}
             src={video.thumbnail}
@@ -55,8 +55,8 @@ function VideoCard({ video, onPlay }) {
         </span>
         <span className="block p-4">
           {video.category ? <span className="text-xs font-semibold font-mono uppercase tracking-[0.12em] text-video">{video.category}</span> : null}
-          <span className="mt-1 block font-semibold text-text">{video.title}</span>
-          {video.description && !isShort ? <span className="mt-1 line-clamp-2 block text-sm text-muted">{video.description}</span> : null}
+          <span className="mt-1 line-clamp-2 min-h-[2lh] font-semibold text-text">{video.title}</span>
+          {video.description && !isShort ? <span className="mt-1 line-clamp-2 text-sm text-muted">{video.description}</span> : null}
         </span>
       </button>
     </li>
