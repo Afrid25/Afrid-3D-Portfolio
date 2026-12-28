@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { FaYoutube } from "react-icons/fa6"
 
-import { isYoutubeThumb, thumbnailCandidates, YOUTUBE_PLACEHOLDER_MAX_WIDTH } from "@/lib/content/thumbnails"
+import { isYoutubeThumb, thumbnailCandidates, YOUTUBE_PLACEHOLDER_MAX_WIDTH, youtubeThumbUrl } from "@/lib/content/thumbnails"
 
 // Video thumbnail with automatic fallbacks. `src` is the thumbnail chosen on the server
 // (custom → maxres → sd → hq, lib/content/thumbnails.server.js); if it fails to load, or
@@ -14,6 +14,8 @@ import { isYoutubeThumb, thumbnailCandidates, YOUTUBE_PLACEHOLDER_MAX_WIDTH } fr
 // fixed aspect ratio. YouTube thumbnails are always 16:9, so in a 9:16 box (Shorts) the
 // cover crop renders them ~3.2× wider than the box: pass that in `youtubeSizes` so the
 // browser fetches a sharp enough file. Custom thumbnails use `sizes`.
+// A custom thumbnail on another host can hang for seconds before it fails, so YouTube's own
+// thumbnail lies under it: the box is never empty while waiting.
 export default function YouTubeThumbnail({ id, src, sizes, youtubeSizes, alt = "" }) {
   const candidates = thumbnailCandidates(id, src)
   const sourceKey = candidates.join("|")
@@ -37,5 +39,12 @@ export default function YouTubeThumbnail({ id, src, sizes, youtubeSizes, alt = "
     )
   }
 
-  return <Image key={current} src={current} alt={alt} fill sizes={imageSizes} className="object-cover" onError={tryNext} onLoad={handleLoad} />
+  const isRemoteCustom = !isYoutubeThumb(current) && !current.startsWith("/")
+
+  return (
+    <>
+      {isRemoteCustom ? <Image src={youtubeThumbUrl(id)} alt="" fill sizes={youtubeSizes || sizes} className="object-cover" /> : null}
+      <Image key={current} src={current} alt={alt} fill sizes={imageSizes} className="object-cover" onError={tryNext} onLoad={handleLoad} />
+    </>
+  )
 }

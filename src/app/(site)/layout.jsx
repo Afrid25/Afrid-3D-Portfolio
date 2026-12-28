@@ -24,6 +24,7 @@ export default async function SiteLayout({ children }) {
       </a>
 
       <div className="site-shell relative z-0 bg-bg">
+        <div aria-hidden="true" className="scroll-progress" />
         <Navbar resumeUrl={settings?.resumeUrl} showVideoPage={Boolean(settings?.showVideoPage)} />
         {children}
         <Footer settings={settings} />
@@ -31,7 +32,7 @@ export default async function SiteLayout({ children }) {
         <MobileTabBar showVideoTab={showVideoTab} />
       </div>
 
-      <Script id="clarity" strategy="afterInteractive">
+      <Script id="clarity-script" strategy="afterInteractive">
         {clarityScript}
       </Script>
     </>

@@ -1,14 +1,15 @@
-import { styles } from "@/lib/styles"
-
-// Same container, spacing and anchor offset for every home section that used SectionWrapper.
-export default function Section({ id, className = "", children }) {
+// Same container, spacing and anchor offset for every home section below the projects.
+// isBand paints a full-width band in a slightly lighter navy.
+export default function Section({ id, isBand = false, className = "", children }) {
   return (
-    <section className={`${styles.padding} relative z-0 mx-auto max-w-7xl scroll-mt-24 ${className}`.trim()}>
-      <span className="hash-span" id={id}>
-        &nbsp;
-      </span>
+    <section className={`section-space relative z-0 ${isBand ? "bg-band" : ""}`.trim()}>
+      <div className={`portfolio-wrap ${className}`.trim()}>
+        <span className="hash-span" id={id}>
+          &nbsp;
+        </span>
 
-      {children}
+        {children}
+      </div>
     </section>
   )
 }

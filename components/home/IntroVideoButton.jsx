@@ -21,14 +21,15 @@ export default function IntroVideoButton({ youtubeId, thumbnail, name }) {
       </button>
 
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} labelledBy={MODAL_TITLE_ID} className="!max-w-4xl">
+        {/* Close comes before the player so it gets the focus on opening and Esc works. */}
         <div className="p-3 sm:p-4">
-          <LiteYouTube id={youtubeId} title={title} thumbnail={thumbnail} isAutoPlay />
-          <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="mb-3 flex items-center justify-between gap-3">
             <h2 id={MODAL_TITLE_ID} className="font-semibold text-text">{title}</h2>
             <button type="button" onClick={() => setIsOpen(false)} className="btn-secondary">
               Close
             </button>
           </div>
+          <LiteYouTube id={youtubeId} title={title} thumbnail={thumbnail} isAutoPlay />
         </div>
       </Modal>
     </>

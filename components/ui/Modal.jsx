@@ -2,15 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-const SCROLL_LOCK_CLASS = "modal-open"
-
-function lockScroll() {
-  document.documentElement.classList.add(SCROLL_LOCK_CLASS)
-}
-
-function unlockScroll() {
-  document.documentElement.classList.remove(SCROLL_LOCK_CLASS)
-}
+import { lockScroll, unlockScroll } from "@/lib/scrollLock"
 
 // Accessible modal on the native <dialog>: focus is trapped by the browser,
 // Esc and a backdrop click close it, page scroll is locked, and focus returns
@@ -54,7 +46,7 @@ export default function Modal({ isOpen, onClose, label, labelledBy, className = 
       aria-labelledby={labelledBy}
       onClose={handleClose}
       onClick={handleClick}
-      className={`m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text backdrop:bg-bg/90 ${className}`}
+      className={`m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-hidden glass rounded-2xl border p-0 text-text backdrop:bg-bg/70 ${className}`}
     >
       {isOpen ? children : null}
     </dialog>
