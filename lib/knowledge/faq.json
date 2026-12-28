@@ -137,7 +137,7 @@
       "frontend",
       "react native?"
     ],
-    "answer": "Afrid uses React for component-driven UI, combined with Tailwind CSS for rapid styling and maintainable design systems. He builds interactive experiences and uses react-three-fiber for WebGL/3D components in the portfolio.",
+    "answer": "Afrid uses React for component-driven UI, combined with Tailwind CSS for rapid styling and maintainable design systems. His React projects include CaterPro, Rentora, ImpactHub, Bazar Dor and MATVerse Ecommerce.",
     "tags": [
       "skills",
       "react"
@@ -211,7 +211,7 @@
       "case study",
       "show me projects"
     ],
-    "answer": "The portfolio highlights projects like Bookeeds, AI Controller prototypes, and interactive 3D experiences. Each project page includes tech details, role, links, and outcomes.",
+    "answer": "The portfolio highlights projects like CaterPro, Rentora, ImpactHub, Bazar Dor and Bookeeds. The Projects section shows the tech stack and links for each one.",
     "tags": [
       "projects"
     ]
@@ -356,7 +356,7 @@
       "bookeeds stack",
       "bookeeds tech"
     ],
-    "answer": "The current Bookeeds build uses PHP, JavaScript, HTML and CSS. The live version is at https://bookofdeeds.great-site.net/ and the code is on GitHub at https://github.com/Afrid25/BOOK-OF-DEEDS-update-.",
+    "answer": "Bookeeds is built with PHP, MySQL, JavaScript, HTML, CSS, Bootstrap and the OpenAI API. The live version is at https://bookofdeeds.great-site.net/ and the code is on GitHub at https://github.com/Afrid25/BOOK-OF-DEEDS-update-.",
     "tags": [
       "project",
       "bookeeds"
@@ -369,7 +369,7 @@
       "what did you do in bookeeds",
       "bookeeds responsibilities"
     ],
-    "answer": "Founder and developer: he designs and builds Bookeeds himself. The current version uses PHP, JavaScript, HTML and CSS.",
+    "answer": "Founder and developer: he designs and builds Bookeeds himself. It uses PHP, MySQL, JavaScript, HTML, CSS, Bootstrap and the OpenAI API.",
     "tags": [
       "project",
       "bookeeds"
@@ -1119,7 +1119,7 @@
       "nextjs",
       "next"
     ],
-    "answer": "He can use Next.js for server-rendered pages and optimized React apps when the project needs it.",
+    "answer": "Yes, he uses Next.js in CaterPro, Rentora, ImpactHub, Bazar Dor and MATVerse Ecommerce.",
     "tags": [
       "skills"
     ]
@@ -1208,7 +1208,7 @@
       "how many projects",
       "projects completed"
     ],
-    "answer": "He has completed multiple portfolio projects across productivity, AI, and 3D web experiences, showcasing both product thinking and frontend execution.",
+    "answer": "He has completed multiple portfolio projects, including web platforms for catering, equipment rental, volunteering and price comparison, showcasing both product thinking and frontend execution.",
     "tags": [
       "projects"
     ]
@@ -1302,7 +1302,7 @@
       "bookeeds tech",
       "bookeeds technology"
     ],
-    "answer": "Bookeeds uses a modern web stack with React, Tailwind CSS, and serverless backend patterns for fast, maintainable development.",
+    "answer": "Bookeeds uses PHP, MySQL, JavaScript, HTML, CSS, Bootstrap and the OpenAI API.",
     "tags": [
       "projects",
       "bookeeds"
