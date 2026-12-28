@@ -32,6 +32,12 @@ const RATE_LIMIT_WINDOW = 60_000;
 const RATE_LIMIT_MAX = 8;
 const TYPING_SPEED = 14; // ms per character for streaming illusion
 
+const VOICE_ERRORS = {
+  "not-allowed": "Microphone access is blocked. Allow it in your browser settings, or type your question.",
+  "service-not-allowed": "Voice input is not available in this browser. Please type your question.",
+  "audio-capture": "No microphone was found. Please type your question.",
+};
+
 const DEFAULT_QUICK_PROMPTS = [
   "Quick chat with Afrid",
   "Who is Afrid?",
@@ -416,12 +422,17 @@ const PortfolioChatbot = ({ isOpen, onClose, onReady, onReply }) => {
     recognition.maxAlternatives = 1;
     recognition.onstart = () => setListening(true);
     recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
+    recognition.onerror = (event) => {
+      setListening(false);
+      const text = VOICE_ERRORS[event.error];
+      if (text) setError({ text });
+    };
     recognition.onresult = (event) => {
       const transcript = event.results?.[0]?.[0]?.transcript || "";
       setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
     };
     recognitionRef.current = recognition;
+    setError(null);
     recognition.start();
   }, [listening]);
 
